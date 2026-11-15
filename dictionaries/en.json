@@ -3,7 +3,12 @@
     "title": "BE HERITAGE | Luxury Concierge & VIP Travel in Marrakech",
     "description": "Private jets, Sahara VIP trips, car rental with chauffeur, 5-star hotels, events and luxury concierge in Marrakech and across Morocco."
   },
-  "nav": { "services": "Services", "sahara": "Sahara", "contact": "Contact", "book": "Book now" },
+  "nav": {
+    "services": "Services",
+    "sahara": "Sahara",
+    "contact": "Contact",
+    "book": "Book now"
+  },
   "hero": {
     "eyebrow": "The key of luxury concierge",
     "title": "Lifestyle management & luxury travel in Morocco",
@@ -17,29 +22,102 @@
     "intro": "From the runway to the desert, one team looks after every detail.",
     "ask": "Ask about this",
     "groups": [
-      { "id": "aviation", "title": "Private aviation", "items": [
-        { "id": "jets", "name": "Private jet flights", "text": "Access to over 3,000 jets around the world." },
-        { "id": "charter", "name": "Morocco jet charter", "text": "Private jet departures from Morocco." }
-      ]},
-      { "id": "cars", "title": "Cars & chauffeurs", "items": [
-        { "id": "suv", "name": "SUV car rental", "text": "New-model SUVs, such as the Audi Q5.", "price": "From €150 / day" },
-        { "id": "city", "name": "City car rental", "text": "New automatic cars, such as the Fiat 500." },
-        { "id": "vip", "name": "Luxury vehicles & VIP transfers", "text": "VIP vans and premium vehicles for your transfers." },
-        { "id": "drivers", "name": "Gentlemen drivers", "text": "Professional chauffeurs at your service." }
-      ]},
-      { "id": "experiences", "title": "Experiences & excursions", "items": [
-        { "id": "agafay", "name": "Agafay Desert package", "text": "ATV and buggy adventures in the Agafay desert." },
-        { "id": "excursions", "name": "Excursions & activities", "text": "Book your day trip: quads, desert and more." },
-        { "id": "tours", "name": "Guided city tours", "text": "Discover Marrakech and Morocco with a guide." }
-      ]},
-      { "id": "stay", "title": "Stay & dine", "items": [
-        { "id": "hotels", "name": "5-star hotels", "text": "A selection of the best luxury hotels in Marrakech." },
-        { "id": "restaurants", "name": "Restaurant booking", "text": "The best tables in Marrakech, reserved for you." }
-      ]},
-      { "id": "events", "title": "Events & concierge", "items": [
-        { "id": "events", "name": "BE HERITAGE Events", "text": "Private events and receptions in exceptional venues such as Palais Azalée." },
-        { "id": "concierge", "name": "Lifestyle management", "text": "A luxury concierge for every request, from hot-air balloon rides to tailor-made plans." }
-      ]}
+      {
+        "id": "aviation",
+        "title": "Private aviation",
+        "items": [
+          {
+            "id": "jets",
+            "name": "Private jet flights",
+            "text": "Access to over 3,000 jets around the world."
+          },
+          {
+            "id": "charter",
+            "name": "Morocco jet charter",
+            "text": "Private jet departures from Morocco."
+          }
+        ]
+      },
+      {
+        "id": "cars",
+        "title": "Cars & chauffeurs",
+        "items": [
+          {
+            "id": "suv",
+            "name": "SUV car rental",
+            "text": "New-model SUVs, such as the Audi Q5.",
+            "price": "From €150 / day"
+          },
+          {
+            "id": "city",
+            "name": "City car rental",
+            "text": "New automatic cars, such as the Fiat 500."
+          },
+          {
+            "id": "vip",
+            "name": "Luxury vehicles & VIP transfers",
+            "text": "VIP vans and premium vehicles for your transfers."
+          },
+          {
+            "id": "drivers",
+            "name": "Gentlemen drivers",
+            "text": "Professional chauffeurs at your service."
+          }
+        ]
+      },
+      {
+        "id": "experiences",
+        "title": "Experiences & excursions",
+        "items": [
+          {
+            "id": "agafay",
+            "name": "Agafay Desert package",
+            "text": "ATV and buggy adventures in the Agafay desert."
+          },
+          {
+            "id": "excursions",
+            "name": "Excursions & activities",
+            "text": "Book your day trip: quads, desert and more."
+          },
+          {
+            "id": "tours",
+            "name": "Guided city tours",
+            "text": "Discover Marrakech and Morocco with a guide."
+          }
+        ]
+      },
+      {
+        "id": "stay",
+        "title": "Stay & dine",
+        "items": [
+          {
+            "id": "hotels",
+            "name": "5-star hotels",
+            "text": "A selection of the best luxury hotels in Marrakech."
+          },
+          {
+            "id": "restaurants",
+            "name": "Restaurant booking",
+            "text": "The best tables in Marrakech, reserved for you."
+          }
+        ]
+      },
+      {
+        "id": "events",
+        "title": "Events & concierge",
+        "items": [
+          {
+            "id": "events",
+            "name": "BE HERITAGE Events",
+            "text": "Private events and receptions in exceptional venues such as Palais Azalée."
+          },
+          {
+            "id": "concierge",
+            "name": "Lifestyle management",
+            "text": "A luxury concierge for every request, from hot-air balloon rides to tailor-made plans."
+          }
+        ]
+      }
     ]
   },
   "sahara": {
@@ -67,5 +145,23 @@
     "message": "Hello BE HERITAGE, I would like to know more about:",
     "general": "Hello BE HERITAGE, I would like to plan a trip."
   },
-  "footer": { "tagline": "Lifestyle management & luxury travel service", "rights": "All rights reserved." }
+  "footer": {
+    "tagline": "Lifestyle management & luxury travel service",
+    "rights": "All rights reserved."
+  },
+  "morocco": {
+    "station": "Morocco",
+    "eyebrow": "Our destination",
+    "title": "Every service, one destination: Morocco",
+    "text": "From Marrakech to the Sahara, BE HERITAGE arranges your stay across Morocco. Wherever you are travelling from, your journey begins here.",
+    "country": "Morocco",
+    "alt": "Map of Europe and North Africa with Morocco highlighted, and Marrakech and Ouarzazate marked",
+    "cities": {
+      "london": "London",
+      "paris": "Paris",
+      "madrid": "Madrid",
+      "marrakech": "Marrakech",
+      "ouarzazate": "Ouarzazate"
+    }
+  }
 }

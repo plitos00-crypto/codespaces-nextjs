@@ -3,7 +3,12 @@
     "title": "BE HERITAGE | Conciergerie de luxe & voyages VIP à Marrakech",
     "description": "Jets privés, voyages VIP dans le Sahara, location de voitures avec chauffeur, hôtels 5 étoiles, événements et conciergerie de luxe à Marrakech et partout au Maroc."
   },
-  "nav": { "services": "Services", "sahara": "Sahara", "contact": "Contact", "book": "Réserver" },
+  "nav": {
+    "services": "Services",
+    "sahara": "Sahara",
+    "contact": "Contact",
+    "book": "Réserver"
+  },
   "hero": {
     "eyebrow": "La clé de la conciergerie de luxe",
     "title": "Lifestyle management et voyages de luxe au Maroc",
@@ -17,29 +22,102 @@
     "intro": "De la piste d'envol au désert, une seule équipe s'occupe de chaque détail.",
     "ask": "Me renseigner",
     "groups": [
-      { "id": "aviation", "title": "Aviation privée", "items": [
-        { "id": "jets", "name": "Vols en jet privé", "text": "Accès à plus de 3 000 jets dans le monde entier." },
-        { "id": "charter", "name": "Affrètement de jet au Maroc", "text": "Départs en jet privé depuis le Maroc." }
-      ]},
-      { "id": "cars", "title": "Voitures & chauffeurs", "items": [
-        { "id": "suv", "name": "Location de SUV", "text": "SUV neufs, comme l'Audi Q5.", "price": "Dès 150 € / jour" },
-        { "id": "city", "name": "Location de voitures de ville", "text": "Voitures neuves et automatiques, comme la Fiat 500." },
-        { "id": "vip", "name": "Véhicules de luxe & transferts VIP", "text": "Vans VIP et véhicules haut de gamme pour vos transferts." },
-        { "id": "drivers", "name": "Chauffeurs gentlemen", "text": "Des chauffeurs professionnels à votre service." }
-      ]},
-      { "id": "experiences", "title": "Expériences & excursions", "items": [
-        { "id": "agafay", "name": "Forfait désert d'Agafay", "text": "Quad et buggy dans le désert d'Agafay." },
-        { "id": "excursions", "name": "Excursions & activités", "text": "Réservez votre excursion d'une journée : quad, désert et plus encore." },
-        { "id": "tours", "name": "Visites guidées de la ville", "text": "Découvrez Marrakech et le Maroc avec un guide." }
-      ]},
-      { "id": "stay", "title": "Séjour & gastronomie", "items": [
-        { "id": "hotels", "name": "Hôtels 5 étoiles", "text": "Une sélection des meilleurs hôtels de luxe de Marrakech." },
-        { "id": "restaurants", "name": "Réservation de restaurants", "text": "Les meilleures tables de Marrakech, réservées pour vous." }
-      ]},
-      { "id": "events", "title": "Événements & conciergerie", "items": [
-        { "id": "events", "name": "Événements BE HERITAGE", "text": "Réceptions et événements privés dans des lieux d'exception comme le Palais Azalée." },
-        { "id": "concierge", "name": "Lifestyle management", "text": "Une conciergerie de luxe pour chaque demande, du vol en montgolfière aux projets sur mesure." }
-      ]}
+      {
+        "id": "aviation",
+        "title": "Aviation privée",
+        "items": [
+          {
+            "id": "jets",
+            "name": "Vols en jet privé",
+            "text": "Accès à plus de 3 000 jets dans le monde entier."
+          },
+          {
+            "id": "charter",
+            "name": "Affrètement de jet au Maroc",
+            "text": "Départs en jet privé depuis le Maroc."
+          }
+        ]
+      },
+      {
+        "id": "cars",
+        "title": "Voitures & chauffeurs",
+        "items": [
+          {
+            "id": "suv",
+            "name": "Location de SUV",
+            "text": "SUV neufs, comme l'Audi Q5.",
+            "price": "Dès 150 € / jour"
+          },
+          {
+            "id": "city",
+            "name": "Location de voitures de ville",
+            "text": "Voitures neuves et automatiques, comme la Fiat 500."
+          },
+          {
+            "id": "vip",
+            "name": "Véhicules de luxe & transferts VIP",
+            "text": "Vans VIP et véhicules haut de gamme pour vos transferts."
+          },
+          {
+            "id": "drivers",
+            "name": "Chauffeurs gentlemen",
+            "text": "Des chauffeurs professionnels à votre service."
+          }
+        ]
+      },
+      {
+        "id": "experiences",
+        "title": "Expériences & excursions",
+        "items": [
+          {
+            "id": "agafay",
+            "name": "Forfait désert d'Agafay",
+            "text": "Quad et buggy dans le désert d'Agafay."
+          },
+          {
+            "id": "excursions",
+            "name": "Excursions & activités",
+            "text": "Réservez votre excursion d'une journée : quad, désert et plus encore."
+          },
+          {
+            "id": "tours",
+            "name": "Visites guidées de la ville",
+            "text": "Découvrez Marrakech et le Maroc avec un guide."
+          }
+        ]
+      },
+      {
+        "id": "stay",
+        "title": "Séjour & gastronomie",
+        "items": [
+          {
+            "id": "hotels",
+            "name": "Hôtels 5 étoiles",
+            "text": "Une sélection des meilleurs hôtels de luxe de Marrakech."
+          },
+          {
+            "id": "restaurants",
+            "name": "Réservation de restaurants",
+            "text": "Les meilleures tables de Marrakech, réservées pour vous."
+          }
+        ]
+      },
+      {
+        "id": "events",
+        "title": "Événements & conciergerie",
+        "items": [
+          {
+            "id": "events",
+            "name": "Événements BE HERITAGE",
+            "text": "Réceptions et événements privés dans des lieux d'exception comme le Palais Azalée."
+          },
+          {
+            "id": "concierge",
+            "name": "Lifestyle management",
+            "text": "Une conciergerie de luxe pour chaque demande, du vol en montgolfière aux projets sur mesure."
+          }
+        ]
+      }
     ]
   },
   "sahara": {
@@ -67,5 +145,23 @@
     "message": "Bonjour BE HERITAGE, je souhaite en savoir plus sur :",
     "general": "Bonjour BE HERITAGE, je souhaite organiser un voyage."
   },
-  "footer": { "tagline": "Lifestyle management & service de voyage de luxe", "rights": "Tous droits réservés." }
+  "footer": {
+    "tagline": "Lifestyle management & service de voyage de luxe",
+    "rights": "Tous droits réservés."
+  },
+  "morocco": {
+    "station": "Maroc",
+    "eyebrow": "Notre destination",
+    "title": "Tous nos services, une seule destination : le Maroc",
+    "text": "De Marrakech au Sahara, BE HERITAGE organise votre séjour partout au Maroc. D'où que vous veniez, votre voyage commence ici.",
+    "country": "Maroc",
+    "alt": "Carte de l'Europe et de l'Afrique du Nord avec le Maroc en évidence, et Marrakech et Ouarzazate repérées",
+    "cities": {
+      "london": "Londres",
+      "paris": "Paris",
+      "madrid": "Madrid",
+      "marrakech": "Marrakech",
+      "ouarzazate": "Ouarzazate"
+    }
+  }
 }
