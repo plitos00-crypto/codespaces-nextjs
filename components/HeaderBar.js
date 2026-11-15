@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import logo from "../lib/logo.json";
 import LanguageSwitcher from "./LanguageSwitcher";
 import CtaButton from "./CtaButton";
 
@@ -96,21 +98,18 @@ export default function HeaderBar({ lang, locales, nav, message }) {
         } ${glass ? "border-champagne/15 bg-ink/70 py-3 backdrop-blur-xl" : "border-transparent bg-transparent py-5"}`}
       >
         <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-6 md:grid-cols-[1fr_auto_1fr]">
-          <Link href={`/${lang}`} aria-label="BE HERITAGE" className="group flex items-center gap-3 justify-self-start">
-            <span
-              aria-hidden="true"
-              className="hidden h-10 w-10 items-center justify-center rounded-full border border-champagne/60 font-display text-sm tracking-widest text-champagne transition-colors duration-300 group-hover:bg-champagne group-hover:text-ink sm:flex"
-            >
-              BH
-            </span>
-            <span className="flex flex-col leading-none">
-              <span className="font-display text-base tracking-[0.22em] text-white sm:text-xl sm:tracking-[0.3em]">
-                BE <span className="text-champagne">HERITAGE</span>
-              </span>
-              <span className="mt-1.5 hidden text-[9px] uppercase tracking-[0.55em] text-white/50 sm:block">
-                Marrakech
-              </span>
-            </span>
+          <Link href={`/${lang}`} aria-label="BE HERITAGE" className="flex items-center justify-self-start">
+            <Image
+              src={logo.src}
+              alt="BE HERITAGE"
+              width={logo.width}
+              height={logo.height}
+              priority
+              sizes="200px"
+              className={`w-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] transition-all duration-500 ${
+                glass ? "h-10 sm:h-12" : "h-12 sm:h-16"
+              }`}
+            />
           </Link>
 
           <nav className="hidden items-center gap-10 md:flex">
