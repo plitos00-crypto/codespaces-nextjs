@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bordeaux: #7a1f3d;
+  --color-bordeaux-dark: #5a1530;
+  --color-champagne: #e6d0a1;
+  --color-champagne-light: #f4ead2;
+  --color-ink: #0a0a0a;
+
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--color-champagne);
+  color: var(--color-ink);
+}
