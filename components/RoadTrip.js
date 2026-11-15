@@ -247,7 +247,7 @@ export default function RoadTrip({ children }) {
 
           {geo.pts.slice(0, -1).map((p, i) => (
             <g key={i} data-marker-y={p.y} style={{ opacity: 0.35, transition: "opacity .5s" }}>
-              <circle data-ring cx={p.x} cy={p.y} r="9" fill="none" stroke="#b02a52" strokeWidth="1.6" opacity="0" />
+              <circle data-ring cx={p.x} cy={p.y} r="9" fill="none" stroke="#7a1f3d" strokeWidth="1.6" opacity="0" />
               <circle cx={p.x} cy={p.y} r="9" fill={C.ink} stroke={C.champagne} strokeWidth="2" />
               <circle cx={p.x} cy={p.y} r="3.5" fill={C.champagne} />
               {geo.showLabels && p.label ? (
@@ -277,32 +277,32 @@ export default function RoadTrip({ children }) {
           <g ref={carRef}>
             <defs>
               <linearGradient id="van-paint" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#3a3e46" />
-                <stop offset="0.18" stopColor="#14161a" />
-                <stop offset="0.5" stopColor="#23262c" />
-                <stop offset="0.82" stopColor="#0d0e11" />
-                <stop offset="1" stopColor="#30343b" />
+                <stop offset="0" stopColor="#3a3a3a" />
+                <stop offset="0.18" stopColor="#141414" />
+                <stop offset="0.5" stopColor="#232323" />
+                <stop offset="0.82" stopColor="#0d0d0d" />
+                <stop offset="1" stopColor="#303030" />
               </linearGradient>
               <linearGradient id="van-roof" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#2a2e35" />
-                <stop offset="1" stopColor="#0b0c0f" />
+                <stop offset="0" stopColor="#2a2a2a" />
+                <stop offset="1" stopColor="#0b0b0b" />
               </linearGradient>
               <linearGradient id="van-glass" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#3b4a5a" />
-                <stop offset="0.5" stopColor="#0f161d" />
-                <stop offset="1" stopColor="#05070a" />
+                <stop offset="0" stopColor="#3a3a3a" />
+                <stop offset="0.5" stopColor="#0f0f0f" />
+                <stop offset="1" stopColor="#050505" />
               </linearGradient>
               <linearGradient id="van-beam" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#f4f8ff" stopOpacity="0.6" />
-                <stop offset="1" stopColor="#f4f8ff" stopOpacity="0" />
+                <stop offset="0" stopColor="#f4ead2" stopOpacity="0.6" />
+                <stop offset="1" stopColor="#f4ead2" stopOpacity="0" />
               </linearGradient>
               <radialGradient id="van-shadow" cx="50%" cy="50%" r="50%">
                 <stop offset="0" stopColor="#000000" stopOpacity="0.65" />
                 <stop offset="1" stopColor="#000000" stopOpacity="0" />
               </radialGradient>
               <radialGradient id="van-tailglow" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stopColor="#ff2d1f" stopOpacity="0.5" />
-                <stop offset="1" stopColor="#ff2d1f" stopOpacity="0" />
+                <stop offset="0" stopColor="#7a1f3d" stopOpacity="0.5" />
+                <stop offset="1" stopColor="#7a1f3d" stopOpacity="0" />
               </radialGradient>
             </defs>
 
@@ -315,23 +315,23 @@ export default function RoadTrip({ children }) {
               </g>
               <ellipse cx="-34" cy="0" rx="8" ry="13" fill="url(#van-tailglow)" />
 
-              <rect x="13.5" y="-14" width="11" height="4.6" rx="1.8" fill="#050505" stroke="#2b2f36" strokeWidth="0.5" />
-              <rect x="13.5" y="9.4" width="11" height="4.6" rx="1.8" fill="#050505" stroke="#2b2f36" strokeWidth="0.5" />
-              <rect x="-25" y="-14" width="11" height="4.6" rx="1.8" fill="#050505" stroke="#2b2f36" strokeWidth="0.5" />
-              <rect x="-25" y="9.4" width="11" height="4.6" rx="1.8" fill="#050505" stroke="#2b2f36" strokeWidth="0.5" />
+              <rect x="13.5" y="-14" width="11" height="4.6" rx="1.8" fill="#050505" stroke="#2a2a2a" strokeWidth="0.5" />
+              <rect x="13.5" y="9.4" width="11" height="4.6" rx="1.8" fill="#050505" stroke="#2a2a2a" strokeWidth="0.5" />
+              <rect x="-25" y="-14" width="11" height="4.6" rx="1.8" fill="#050505" stroke="#2a2a2a" strokeWidth="0.5" />
+              <rect x="-25" y="9.4" width="11" height="4.6" rx="1.8" fill="#050505" stroke="#2a2a2a" strokeWidth="0.5" />
 
-              <path d="M 10 -11.5 L 13 -15 L 8.6 -15.3 L 7.8 -11.8 Z" fill="#0c0d10" stroke="#b9bec7" strokeOpacity="0.55" strokeWidth="0.4" />
-              <path d="M 10 11.5 L 13 15 L 8.6 15.3 L 7.8 11.8 Z" fill="#0c0d10" stroke="#b9bec7" strokeOpacity="0.55" strokeWidth="0.4" />
+              <path d="M 10 -11.5 L 13 -15 L 8.6 -15.3 L 7.8 -11.8 Z" fill="#0a0a0a" stroke="#e6d0a1" strokeOpacity="0.55" strokeWidth="0.4" />
+              <path d="M 10 11.5 L 13 15 L 8.6 15.3 L 7.8 11.8 Z" fill="#0a0a0a" stroke="#e6d0a1" strokeOpacity="0.55" strokeWidth="0.4" />
 
               <path
                 d="M -32 -9.5 C -32 -11.5 -30.5 -12 -28 -12 L 14 -12 C 22 -12 28 -10.5 31 -7 C 32.5 -5 33 -2.5 33 0 C 33 2.5 32.5 5 31 7 C 28 10.5 22 12 14 12 L -28 12 C -30.5 12 -32 11.5 -32 9.5 Z"
                 fill="url(#van-paint)"
-                stroke="#8b929d"
+                stroke="#e6d0a1"
                 strokeOpacity="0.55"
                 strokeWidth="0.6"
                 strokeLinejoin="round"
               />
-              <path d="M -27 -11.2 L 12 -11.2 M -27 11.2 L 12 11.2" stroke="#c4c9d1" strokeOpacity="0.35" strokeWidth="0.5" fill="none" />
+              <path d="M -27 -11.2 L 12 -11.2 M -27 11.2 L 12 11.2" stroke="#e6d0a1" strokeOpacity="0.35" strokeWidth="0.5" fill="none" />
 
               <path d="M 18 -4.8 C 23 -5.3 27 -4.2 30 -2.2 M 18 4.8 C 23 5.3 27 4.2 30 2.2" fill="none" stroke="#ffffff" strokeOpacity="0.14" strokeWidth="0.6" strokeLinecap="round" />
               <path d="M 16 -9.5 C 22 -9.5 27 -8 29.5 -5.5" fill="none" stroke="#ffffff" strokeOpacity="0.18" strokeWidth="0.7" strokeLinecap="round" />
@@ -339,23 +339,23 @@ export default function RoadTrip({ children }) {
               <path d="M 15.6 -9.3 C 17.4 -5 17.4 5 15.6 9.3 L 7.6 9.9 L 7.6 -9.9 Z" fill="url(#van-glass)" stroke="#000000" strokeOpacity="0.6" strokeWidth="0.5" />
               <path d="M 14.6 -8.4 L 9.2 -8.8 L 9 -3.4 L 15 -2.4 Z" fill="#ffffff" opacity="0.16" />
 
-              <rect x="-30" y="-9.8" width="37.6" height="19.6" rx="2.6" fill="url(#van-roof)" stroke="#aab0ba" strokeOpacity="0.25" strokeWidth="0.5" />
+              <rect x="-30" y="-9.8" width="37.6" height="19.6" rx="2.6" fill="url(#van-roof)" stroke="#e6d0a1" strokeOpacity="0.25" strokeWidth="0.5" />
               <rect x="-19" y="-5.6" width="21" height="11.2" rx="2.2" fill="url(#van-glass)" stroke="#000000" strokeOpacity="0.5" strokeWidth="0.5" />
               <path d="M -16 -4.6 L -4 -4.9 L -5 -1.2 L -16.5 -1 Z" fill="#ffffff" opacity="0.14" />
-              <path d="M -29 -8.7 L 6.4 -8.7 M -29 8.7 L 6.4 8.7" stroke="#c9ced6" strokeOpacity="0.8" strokeWidth="0.9" strokeLinecap="round" fill="none" />
+              <path d="M -29 -8.7 L 6.4 -8.7 M -29 8.7 L 6.4 8.7" stroke="#e6d0a1" strokeOpacity="0.8" strokeWidth="0.9" strokeLinecap="round" fill="none" />
               <path d="M -27 -7 L 5 -7.2" stroke="#ffffff" strokeOpacity="0.1" strokeWidth="0.7" strokeLinecap="round" fill="none" />
 
               <path d="M -30 -8.6 L -31.7 -8 L -31.7 8 L -30 8.6 Z" fill="url(#van-glass)" />
 
-              <path d="M 27.6 -7.6 L 31.6 -4.6 L 30.8 -3.5 L 26.8 -6.1 Z" fill="#f4f8ff" />
-              <path d="M 27.6 7.6 L 31.6 4.6 L 30.8 3.5 L 26.8 6.1 Z" fill="#f4f8ff" />
-              <circle cx="29" cy="-5.8" r="3.2" fill="#eaf2ff" opacity="0.28" />
-              <circle cx="29" cy="5.8" r="3.2" fill="#eaf2ff" opacity="0.28" />
-              <rect x="32.1" y="-2.6" width="0.9" height="5.2" rx="0.4" fill="#cfd4dc" />
+              <path d="M 27.6 -7.6 L 31.6 -4.6 L 30.8 -3.5 L 26.8 -6.1 Z" fill="#f4ead2" />
+              <path d="M 27.6 7.6 L 31.6 4.6 L 30.8 3.5 L 26.8 6.1 Z" fill="#f4ead2" />
+              <circle cx="29" cy="-5.8" r="3.2" fill="#f4ead2" opacity="0.28" />
+              <circle cx="29" cy="5.8" r="3.2" fill="#f4ead2" opacity="0.28" />
+              <rect x="32.1" y="-2.6" width="0.9" height="5.2" rx="0.4" fill="#e6d0a1" />
 
-              <rect x="-32.5" y="-10.6" width="1.4" height="4.8" rx="0.6" fill="#ff2d1f" />
-              <rect x="-32.5" y="5.8" width="1.4" height="4.8" rx="0.6" fill="#ff2d1f" />
-              <rect x="-32.3" y="-5.8" width="0.9" height="11.6" fill="#ff2d1f" opacity="0.45" />
+              <rect x="-32.5" y="-10.6" width="1.4" height="4.8" rx="0.6" fill="#7a1f3d" />
+              <rect x="-32.5" y="5.8" width="1.4" height="4.8" rx="0.6" fill="#7a1f3d" />
+              <rect x="-32.3" y="-5.8" width="0.9" height="11.6" fill="#7a1f3d" opacity="0.45" />
             </g>
           </g>
         </svg>
