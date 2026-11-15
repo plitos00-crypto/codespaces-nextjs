@@ -16,7 +16,9 @@ function buildGeometry(container) {
   const edge = Math.max(26, W * 0.045);
   const left = edge;
   const right = W - edge;
-  const yStart = vh * 0.84;
+  const startEl = container.querySelector("[data-road-start]");
+  const startRect = startEl ? startEl.getBoundingClientRect() : null;
+  const yStart = startRect ? startRect.top - cTop + startRect.height / 2 : vh * 0.84;
   const yEnd = Math.max(yStart + 300, H - vh * 0.4);
 
   const stations = [...container.querySelectorAll("[data-station]")]

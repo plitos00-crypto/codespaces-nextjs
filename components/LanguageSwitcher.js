@@ -47,7 +47,7 @@ export default function LanguageSwitcher({ lang, locales }) {
         aria-expanded={open}
         aria-controls="lang-menu"
         aria-label={`${current.label}: ${current.name}`}
-        className="flex items-center gap-2 rounded-full border border-champagne/70 bg-white py-1.5 pl-2.5 pr-2 text-xs font-medium uppercase tracking-widest text-ink transition-colors hover:border-bordeaux focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux"
+        className="flex items-center gap-2 rounded-full border border-champagne/50 bg-transparent py-1.5 pl-2.5 pr-2 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:border-champagne focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
       >
         <Flag code={lang} />
         <span>{lang}</span>
