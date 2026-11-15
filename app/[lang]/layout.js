@@ -5,6 +5,7 @@ import { locales, hasLocale, getDictionary } from "../../lib/i18n";
 import { siteConfig } from "../../lib/config";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import SmoothScroll from "../../components/SmoothScroll";
 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -37,6 +38,7 @@ export default async function RootLayout({ children, params }) {
   return (
     <html lang={lang} className={`${playfair.variable} ${inter.variable}`}>
       <body className="bg-white text-ink font-sans antialiased">
+        <SmoothScroll />
         <Header lang={lang} dict={dict} />
         {children}
         <Footer dict={dict} />

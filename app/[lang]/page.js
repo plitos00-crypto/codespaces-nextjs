@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { hasLocale, getDictionary } from "../../lib/i18n";
+import RoadTrip from "../../components/RoadTrip";
 import Hero from "../../components/Hero";
 import Services from "../../components/Services";
 import Sahara from "../../components/Sahara";
@@ -12,10 +13,12 @@ export default async function Home({ params }) {
 
   return (
     <main>
-      <Hero dict={dict} />
-      <Services dict={dict} />
-      <Sahara dict={dict} />
-      <Contact dict={dict} />
+      <RoadTrip>
+        <Hero dict={dict} />
+        <Services dict={dict} />
+        <Sahara dict={dict} />
+        <Contact dict={dict} />
+      </RoadTrip>
     </main>
   );
 }
