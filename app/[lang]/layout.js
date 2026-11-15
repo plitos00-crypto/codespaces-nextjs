@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
     description: dict.meta.description,
     alternates: {
       canonical: `/${lang}`,
-      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}`])), "x-default": "/en" },
+      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}`])), "x-default": "/fr" },
     },
     openGraph: { title: dict.meta.title, description: dict.meta.description, type: "website" },
   };

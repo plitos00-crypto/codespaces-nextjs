@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
 
-const locales = ["en", "fr", "es"];
-const defaultLocale = "en";
+const locales = ["fr", "en", "es"];
+const defaultLocale = "fr";
+// true: لغة متصفح الزائر أولاً، والفرنسية إن لم تُدعم. false: الجميع يفتحون بالفرنسية.
+const autoDetect = true;
 
 function getLocale(request) {
+  if (!autoDetect) return defaultLocale;
   const header = request.headers.get("accept-language") || "";
   const prefs = header
     .split(",")
@@ -11,7 +14,7 @@ function getLocale(request) {
       const [tag, q] = part.trim().split(";q=");
       return { lang: tag.toLowerCase().split("-")[0], q: q ? parseFloat(q) : 1 };
     })
-    .filter((p) => !Number.isNaN(p.q))
+    .filter((p) => p.q > 0)
     .sort((a, b) => b.q - a.q);
   for (const p of prefs) {
     if (locales.includes(p.lang)) return p.lang;
