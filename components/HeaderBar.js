@@ -95,7 +95,7 @@ export default function HeaderBar({ lang, locales, nav, message }) {
       <header
         className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ease-out ${
           hidden && !open ? "-translate-y-full" : "translate-y-0"
-        } ${glass ? "border-champagne/15 bg-ink/70 py-3 backdrop-blur-xl" : "border-transparent bg-transparent py-5"}`}
+        } ${glass ? "border-champagne/15 bg-ink/85 py-3 backdrop-blur-md" : "border-transparent bg-transparent py-5"}`}
       >
         <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-6 md:grid-cols-[1fr_auto_1fr]">
           <Link href={`/${lang}`} aria-label="BE HERITAGE" className="block shrink-0 justify-self-start">
@@ -175,7 +175,7 @@ export default function HeaderBar({ lang, locales, nav, message }) {
         id="mobile-menu"
         data-lenis-prevent
         aria-hidden={!open}
-        className={`fixed inset-0 z-40 bg-ink/95 backdrop-blur-xl transition-[opacity,visibility] duration-500 md:hidden ${
+        className={`fixed inset-0 z-40 bg-ink/95 backdrop-blur-md transition-[opacity,visibility] duration-500 md:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >

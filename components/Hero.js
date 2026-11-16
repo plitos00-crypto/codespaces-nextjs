@@ -89,6 +89,8 @@ export default function Hero({ dict }) {
 
   // Entree + parallaxe
   useEffect(() => {
+    const conn = navigator.connection;
+    if (conn && (conn.saveData || /2g$/.test(conn.effectiveType || ""))) setReduced(true);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setReduced(true);
       return;
@@ -97,11 +99,6 @@ export default function Hero({ dict }) {
       gsap.from("[data-hero-word]", { yPercent: 115, duration: 1.2, ease: "power4.out", stagger: 0.07, delay: 0.3 });
       gsap.from("[data-hero-fade]", { y: 24, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.12, delay: 0.8 });
       gsap.from("[data-hero-bg]", { scale: 1.1, duration: 2.4, ease: "power3.out" });
-      gsap.to("[data-hero-bg]", {
-        yPercent: 8,
-        ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
-      });
     }, root);
     return () => ctx.revert();
   }, []);
@@ -222,8 +219,8 @@ export default function Hero({ dict }) {
                 loop={COUNT === 1}
                 disablePictureInPicture
                 tabIndex={-1}
-                preload={k === active || k === (active + 1) % COUNT ? "auto" : "metadata"}
-                className="absolute inset-0 h-full w-full object-cover saturate-[.65] contrast-[1.05]"
+                preload={k === active ? "auto" : "metadata"}
+                className="absolute inset-0 h-full w-full object-cover"
                 onTimeUpdate={(e) => {
                   if (k !== active) return;
                   const v = e.currentTarget;
@@ -243,7 +240,7 @@ export default function Hero({ dict }) {
                   priority={k === 0}
                   quality={85}
                   sizes="100vw"
-                  className="object-cover saturate-[.65] contrast-[1.05]"
+                  className="object-cover"
                 />
               </div>
             ) : (
@@ -254,8 +251,8 @@ export default function Hero({ dict }) {
       </div>
 
       {/* Etalonnage aux couleurs de la marque + lisibilite */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-bordeaux/30 mix-blend-multiply" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-champagne/10 mix-blend-soft-light" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-bordeaux/35" />
+      
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/30 to-transparent" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/10 to-transparent" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/75 to-transparent" />

@@ -98,7 +98,7 @@ export default function RoadTrip({ children }) {
     if (!path || !trail || !under || !car || !svg) return;
 
     const total = path.getTotalLength();
-    const N = 1200;
+    const N = 600;
     const pts = [];
     for (let i = 0; i <= N; i++) {
       const l = (total * i) / N;
@@ -136,8 +136,8 @@ export default function RoadTrip({ children }) {
       const y = a.y + (b.y - a.y) * t;
       const l = a.l + (b.l - a.l) * t;
 
-      const p0 = pts[Math.max(i - 4, 0)];
-      const p1 = pts[Math.min(i + 3, N)];
+      const p0 = pts[Math.max(i - 2, 0)];
+      const p1 = pts[Math.min(i + 2, N)];
       const angle = (Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180) / Math.PI;
 
       car.setAttribute("transform", `translate(${x} ${y}) rotate(${angle}) scale(${geo.carScale})`);
@@ -242,7 +242,7 @@ export default function RoadTrip({ children }) {
             stroke={C.champagne}
             strokeWidth="3"
             strokeLinecap="round"
-            style={{ filter: "drop-shadow(0 0 2px rgba(122,31,61,0.9))" }}
+            
           />
 
           {geo.pts.slice(0, -1).map((p, i) => (
