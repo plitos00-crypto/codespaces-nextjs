@@ -1,1 +1,13 @@
-{"slides":[]}
+{
+  "slides": [
+    {
+      "video": "/videos/hero-1.mp4"
+    },
+    {
+      "video": "/videos/hero-2.mp4"
+    },
+    {
+      "video": "/videos/hero-3.mp4"
+    }
+  ]
+}
