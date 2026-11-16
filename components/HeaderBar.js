@@ -98,18 +98,20 @@ export default function HeaderBar({ lang, locales, nav, message }) {
         } ${glass ? "border-champagne/15 bg-ink/70 py-3 backdrop-blur-xl" : "border-transparent bg-transparent py-5"}`}
       >
         <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-6 md:grid-cols-[1fr_auto_1fr]">
-          <Link href={`/${lang}`} aria-label="BE HERITAGE" className="flex items-center justify-self-start">
-            <Image
-              src={logo.src}
-              alt="BE HERITAGE"
-              width={logo.width}
-              height={logo.height}
-              priority
-              sizes="200px"
-              className={`w-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] transition-all duration-500 ${
-                glass ? "h-10 sm:h-12" : "h-12 sm:h-16"
-              }`}
-            />
+          <Link href={`/${lang}`} aria-label="BE HERITAGE" className="block shrink-0 justify-self-start">
+            <span
+              className={`relative block transition-[height] duration-500 ${glass ? "h-10 sm:h-12" : "h-12 sm:h-16"}`}
+              style={{ aspectRatio: `${logo.width} / ${logo.height}` }}
+            >
+              <Image
+                src={logo.src}
+                alt="BE HERITAGE"
+                fill
+                priority
+                sizes="160px"
+                className="object-contain object-left drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
+              />
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-10 md:flex">
