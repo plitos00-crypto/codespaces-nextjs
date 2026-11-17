@@ -199,5 +199,25 @@
     "lDate": "Date d'arrivée",
     "lGuests": "Voyageurs",
     "lNotes": "Précisions"
+  },
+  "how": {
+    "eyebrow": "Comment ça marche",
+    "title": "Un voyage, trois étapes",
+    "text": "Simple et rapide, du premier message à votre arrivée.",
+    "steps": [
+      {
+        "title": "Contactez-nous",
+        "text": "Écrivez-nous sur WhatsApp ou via le formulaire : vos dates, vos envies et le nombre de voyageurs."
+      },
+      {
+        "title": "Recevez votre proposition",
+        "text": "Nous revenons vers vous en quelques heures avec une offre personnalisée et un prix clair."
+      },
+      {
+        "title": "Nous organisons tout",
+        "text": "Vols, voitures, hôtels, excursions : nous réservons et coordonnons chaque détail jusqu'à votre départ."
+      }
+    ],
+    "cta": "Commencer ma demande"
   }
 }

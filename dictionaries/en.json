@@ -199,5 +199,25 @@
     "lDate": "Arrival date",
     "lGuests": "Travellers",
     "lNotes": "Details"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "One journey, three steps",
+    "text": "Simple and fast, from your first message to your arrival.",
+    "steps": [
+      {
+        "title": "Get in touch",
+        "text": "Message us on WhatsApp or through the form: your dates, your wishes and the number of travellers."
+      },
+      {
+        "title": "Receive your proposal",
+        "text": "We reply within a few hours with a personalised offer and a clear price."
+      },
+      {
+        "title": "We arrange everything",
+        "text": "Flights, cars, hotels, excursions: we book and coordinate every detail until you depart."
+      }
+    ],
+    "cta": "Start my request"
   }
 }
