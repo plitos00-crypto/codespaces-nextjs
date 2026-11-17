@@ -7,6 +7,7 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import SmoothScroll from "../../components/SmoothScroll";
 import JsonLd from "../../components/JsonLd";
+import FaviconAnimator from "../../components/FaviconAnimator";
 import BottomNav from "../../components/BottomNav";
 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap" });
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }) {
       canonical: `/${lang}`,
       languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}`])), "x-default": "/fr" },
     },
+    icons: { icon: "/icon.png", apple: "/apple-touch-icon.png" },
     openGraph: { title: dict.meta.title, description: dict.meta.description, type: "website" },
   };
 }
@@ -43,6 +45,7 @@ export default async function RootLayout({ children, params }) {
     <html lang={lang} className={`${playfair.variable} ${inter.variable}`}>
       <body className="bg-white text-ink font-sans antialiased max-md:pb-16">
         <JsonLd />
+        <FaviconAnimator />
         <SmoothScroll />
         <Header lang={lang} dict={dict} />
         {children}
