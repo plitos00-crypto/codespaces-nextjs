@@ -32,7 +32,21 @@ export async function generateMetadata({ params }) {
       languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}`])), "x-default": "/fr" },
     },
     icons: { icon: "/icon.png", apple: "/apple-touch-icon.png" },
-    openGraph: { title: dict.meta.title, description: dict.meta.description, type: "website" },
+    openGraph: {
+      title: dict.meta.title,
+      description: dict.meta.description,
+      type: "website",
+      siteName: "BE HERITAGE",
+      url: `/${lang}`,
+      locale: { fr: "fr_FR", en: "en_US", es: "es_ES" }[lang],
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "BE HERITAGE - Marrakech" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: dict.meta.title,
+      description: dict.meta.description,
+      images: ["/og.jpg"],
+    },
   };
 }
 
