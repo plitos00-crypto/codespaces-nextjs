@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { PAGES, getPageContent } from "../lib/pages";
 import logo from "../lib/logo.json";
 import { siteConfig } from "../lib/config";
 import Icon from "./Icons";
@@ -7,11 +9,12 @@ const link = "transition-colors hover:text-champagne focus-visible:outline focus
 const social =
   "flex h-10 w-10 items-center justify-center rounded-full border border-champagne/40 text-champagne transition-colors hover:bg-champagne hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne";
 
-export default function Footer({ dict }) {
+export default function Footer({ dict, lang }) {
   const c = dict.contact;
+  const { ui, pages } = getPageContent(lang);
   return (
     <footer className="border-t border-champagne/20 bg-ink px-6 pb-8 pt-16 text-sm text-white/60">
-      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1.2fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div className="text-center md:text-left">
           <Image
             src={logo.src}
@@ -22,6 +25,19 @@ export default function Footer({ dict }) {
             className="mx-auto h-20 w-auto md:mx-0"
           />
           <p className="mt-5 max-w-xs text-white/60 md:mx-0">{dict.footer.tagline}</p>
+        </div>
+
+        <div className="text-center md:text-left">
+          <p className="text-[11px] uppercase tracking-[0.35em] text-champagne/80">{ui.trips}</p>
+          <ul className="mt-5 space-y-3">
+            {PAGES.map((pg) => (
+              <li key={pg.slug}>
+                <Link href={`/${lang}/${pg.slug}`} className={link}>
+                  {pages[pg.slug].nav}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="text-center md:text-left">

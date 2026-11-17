@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import logo from "../lib/logo.json";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -16,6 +17,8 @@ export default function HeaderBar({ lang, locales, nav, message }) {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("");
   const bar = useRef(null);
+  const pathname = usePathname();
+  const hrefFor = (id) => (pathname === `/${lang}` ? `#${id}` : `/${lang}#${id}`);
 
   const links = [
     ["services", nav.services],
@@ -118,7 +121,7 @@ export default function HeaderBar({ lang, locales, nav, message }) {
             {links.map(([id, label]) => (
               <a
                 key={id}
-                href={`#${id}`}
+                href={hrefFor(id)}
                 className={`group relative py-2 text-[11px] font-medium uppercase tracking-[0.25em] transition-colors duration-300 ${
                   current === id ? "text-champagne" : "text-white/80 hover:text-champagne"
                 }`}
@@ -188,7 +191,7 @@ export default function HeaderBar({ lang, locales, nav, message }) {
             {links.map(([id, label], i) => (
               <a
                 key={id}
-                href={`#${id}`}
+                href={hrefFor(id)}
                 onClick={() => setOpen(false)}
                 style={{ transitionDelay: open ? `${150 + i * 80}ms` : "0ms" }}
                 className={`border-b border-champagne/15 py-5 font-display text-4xl transition-[opacity,transform] duration-700 ${

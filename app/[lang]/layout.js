@@ -63,7 +63,7 @@ export default async function RootLayout({ children, params }) {
         <SmoothScroll />
         <Header lang={lang} dict={dict} />
         {children}
-        <Footer dict={dict} />
+        <Footer dict={dict} lang={lang} />
         <BottomNav lang={lang} nav={dict.nav} message={dict.contact.general} />
       </body>
     </html>

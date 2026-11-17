@@ -6,6 +6,7 @@ import MoroccoMap from "../../components/MoroccoMap";
 import Services from "../../components/Services";
 import Sahara from "../../components/Sahara";
 import Reviews from "../../components/Reviews";
+import HowItWorks from "../../components/HowItWorks";
 import Contact from "../../components/Contact";
 
 export default async function Home({ params }) {
@@ -19,8 +20,9 @@ export default async function Home({ params }) {
         <Hero dict={dict} />
         <MoroccoMap dict={dict} />
         <Services dict={dict} />
-        <Sahara dict={dict} />
+        <Sahara dict={dict} lang={lang} />
         <Reviews dict={dict} />
+        <HowItWorks dict={dict} />
         <Contact dict={dict} />
       </RoadTrip>
     </main>

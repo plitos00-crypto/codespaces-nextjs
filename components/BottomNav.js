@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { whatsappLink } from "../lib/config";
 
 const HOME = { fr: "Accueil", en: "Home", es: "Inicio" };
@@ -23,6 +24,9 @@ function Icon({ name }) {
 
 export default function BottomNav({ lang, nav, message }) {
   const [current, setCurrent] = useState("home");
+  const pathname = usePathname();
+  const isHome = pathname === `/${lang}`;
+  const go = (id) => (isHome ? `#${id}` : `/${lang}#${id}`);
 
   useEffect(() => {
     let raf = 0;
@@ -63,7 +67,7 @@ export default function BottomNav({ lang, nav, message }) {
       <div className="mx-auto flex h-16 max-w-md items-stretch px-1">
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => (isHome ? window.scrollTo({ top: 0, behavior: "smooth" }) : (window.location.href = `/${lang}`))}
           aria-current={current === "home" ? "page" : undefined}
           className={item("home")}
         >
@@ -71,7 +75,7 @@ export default function BottomNav({ lang, nav, message }) {
           <span>{HOME[lang] || HOME.en}</span>
         </button>
 
-        <a href="#services" aria-current={current === "services" ? "page" : undefined} className={item("services")}>
+        <a href={go("services")} aria-current={current === "services" ? "page" : undefined} className={item("services")}>
           <Icon name="services" />
           <span>{nav.services}</span>
         </a>
@@ -90,12 +94,12 @@ export default function BottomNav({ lang, nav, message }) {
           <span className="mt-auto pb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-champagne">{nav.book}</span>
         </div>
 
-        <a href="#sahara" aria-current={current === "sahara" ? "page" : undefined} className={item("sahara")}>
+        <a href={go("sahara")} aria-current={current === "sahara" ? "page" : undefined} className={item("sahara")}>
           <Icon name="sahara" />
           <span>{nav.sahara}</span>
         </a>
 
-        <a href="#contact" aria-current={current === "contact" ? "page" : undefined} className={item("contact")}>
+        <a href={go("contact")} aria-current={current === "contact" ? "page" : undefined} className={item("contact")}>
           <Icon name="contact" />
           <span>{nav.contact}</span>
         </a>

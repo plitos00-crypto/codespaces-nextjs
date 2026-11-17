@@ -1,4 +1,6 @@
+import Link from "next/link";
 import CtaButton from "./CtaButton";
+import { getPageContent } from "../lib/pages";
 import Reveal from "./Reveal";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -36,7 +38,7 @@ function Dunes() {
   );
 }
 
-export default function Sahara({ dict }) {
+export default function Sahara({ dict, lang }) {
   const s = dict.sahara;
   const items = s.includes || [];
   const last = items.length - 1;
@@ -110,6 +112,12 @@ export default function Sahara({ dict }) {
               <CtaButton message={`${dict.contact.message} ${s.title}`} className="mt-9 min-h-12 w-full sm:w-auto">
                 {s.cta}
               </CtaButton>
+              <Link
+                href={`/${lang}/sahara-vip-trip`}
+                className="mt-6 block text-[11px] uppercase tracking-[0.3em] text-champagne/80 underline-offset-4 transition-colors hover:text-champagne hover:underline"
+              >
+                {getPageContent(lang).ui.learn}
+              </Link>
             </div>
           </div>
         </Reveal>
