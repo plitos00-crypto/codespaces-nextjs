@@ -3,12 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CtaButton from "./CtaButton";
 import { siteConfig } from "../lib/config";
 import media from "../lib/hero-media.json";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const IMAGE_MS = 7000;
 const FALLBACK_MS = 16000;
@@ -76,6 +73,8 @@ export default function Hero({ dict }) {
 
   const [active, setActive] = useState(0);
   const [reduced, setReduced] = useState(false);
+  const [small, setSmall] = useState(null); // null tant que l'appareil n'est pas connu
+  const [warm, setWarm] = useState(false); // vrai des que la 1re video joue
 
   const h = dict.hero;
   const groups = (dict.services && dict.services.groups) || [];
@@ -87,18 +86,21 @@ export default function Hero({ dict }) {
     reducedRef.current = reduced;
   });
 
-  // Entree + parallaxe
+  // Appareil : taille d'ecran, economie de donnees, reduction de mouvement
   useEffect(() => {
     const conn = navigator.connection;
-    if (conn && (conn.saveData || /2g$/.test(conn.effectiveType || ""))) setReduced(true);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setReduced(true);
-      return;
-    }
+    const slow = conn && (conn.saveData || /2g$/.test(conn.effectiveType || ""));
+    const noMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (slow || noMotion) setReduced(true);
+    setSmall(window.matchMedia("(max-width: 767px)").matches);
+  }, []);
+
+  // Animation d'entree
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       gsap.from("[data-hero-word]", { yPercent: 115, duration: 1.2, ease: "power4.out", stagger: 0.07, delay: 0.3 });
       gsap.from("[data-hero-fade]", { y: 24, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.12, delay: 0.8 });
-      gsap.from("[data-hero-bg]", { scale: 1.1, duration: 2.4, ease: "power3.out" });
     }, root);
     return () => ctx.revert();
   }, []);
@@ -126,11 +128,11 @@ export default function Hero({ dict }) {
     return () => io.disconnect();
   }, []);
 
-  // Lecture de la video active
+  // Lecture de la video active (relancee quand la source est connue)
   useEffect(() => {
     const vs = videos.current;
     const cur = vs[active];
-    if (cur && !reduced) {
+    if (cur && !reduced && small !== null) {
       cur.muted = true;
       try {
         cur.currentTime = 0;
@@ -146,7 +148,7 @@ export default function Hero({ dict }) {
       });
     }, 1800);
     return () => clearTimeout(t);
-  }, [active, reduced]);
+  }, [active, reduced, small]);
 
   // Progression et passage a la suite
   useEffect(() => {
@@ -200,65 +202,77 @@ export default function Hero({ dict }) {
       className="relative isolate flex min-h-svh items-end overflow-hidden bg-ink text-white"
     >
       {/* Fond plein ecran */}
-      <div data-hero-bg aria-hidden="true" className="absolute inset-x-0 -top-[8%] h-[116%]">
-        {SLIDES.map((s, k) => (
-          <div
-            key={k}
-            className="absolute inset-0 transition-opacity duration-[1600ms] ease-in-out"
-            style={{ opacity: k === active ? 1 : 0 }}
-          >
-            {s.video ? (
-              <video
-                ref={(el) => {
-                  videos.current[k] = el;
-                }}
-                src={s.video}
-                poster={s.poster}
-                muted
-                playsInline
-                loop={COUNT === 1}
-                disablePictureInPicture
-                tabIndex={-1}
-                preload={k === active ? "auto" : "metadata"}
-                className="absolute inset-0 h-full w-full object-cover"
-                onTimeUpdate={(e) => {
-                  if (k !== active) return;
-                  const v = e.currentTarget;
-                  const b = bars.current[k];
-                  if (b && v.duration) b.style.transform = `scaleX(${Math.min(v.currentTime / v.duration, 1)})`;
-                }}
-                onEnded={() => {
-                  if (k === active) go(1);
-                }}
-              />
-            ) : s.image ? (
-              <div className={`relative h-full w-full ${k === active ? "hero-kb" : ""}`}>
-                <Image
-                  src={s.image}
-                  alt=""
-                  fill
-                  priority={k === 0}
-                  quality={85}
-                  sizes="100vw"
-                  className="object-cover"
-                />
-              </div>
-            ) : (
-              <Scene id={k} sun={SUNS[k % SUNS.length]} />
-            )}
-          </div>
-        ))}
+      <div aria-hidden="true" className="absolute inset-0">
+        {SLIDES.map((s, k) => {
+          const videoSrc = s.video && !reduced && small !== null ? (small && s.videoSm) || s.video : undefined;
+          const next = k === (active + 1) % COUNT;
+          return (
+            <div
+              key={k}
+              className="absolute inset-0 transition-opacity duration-[1200ms] ease-in-out"
+              style={{ opacity: k === active ? 1 : 0 }}
+            >
+              {s.video ? (
+                <>
+                  {s.poster ? (
+                    <Image
+                      src={s.poster}
+                      alt=""
+                      fill
+                      priority={k === 0}
+                      quality={70}
+                      sizes="100vw"
+                      className="object-cover"
+                    />
+                  ) : null}
+                  <video
+                    ref={(el) => {
+                      videos.current[k] = el;
+                    }}
+                    src={videoSrc}
+                    muted
+                    playsInline
+                    loop={COUNT === 1}
+                    disablePictureInPicture
+                    tabIndex={-1}
+                    preload={k === active ? "auto" : warm && next ? "auto" : "none"}
+                    className="absolute inset-0 h-full w-full object-cover"
+                    style={{ opacity: 0, transition: "opacity 700ms ease" }}
+                    onPlaying={(e) => {
+                      e.currentTarget.style.opacity = "1";
+                      setWarm(true);
+                    }}
+                    onTimeUpdate={(e) => {
+                      if (k !== active) return;
+                      const v = e.currentTarget;
+                      const b = bars.current[k];
+                      if (b && v.duration) b.style.transform = `scaleX(${Math.min(v.currentTime / v.duration, 1)})`;
+                    }}
+                    onEnded={() => {
+                      if (k === active) go(1);
+                    }}
+                  />
+                </>
+              ) : s.image ? (
+                <div className={`relative h-full w-full ${k === active ? "hero-kb" : ""}`}>
+                  <Image src={s.image} alt="" fill priority={k === 0} quality={80} sizes="100vw" className="object-cover" />
+                </div>
+              ) : (
+                <Scene id={k} sun={SUNS[k % SUNS.length]} />
+              )}
+            </div>
+          );
+        })}
       </div>
 
-      {/* Etalonnage aux couleurs de la marque + lisibilite */}
+      {/* Teinte de marque + lisibilite */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-bordeaux/35" />
-      
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/30 to-transparent" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/10 to-transparent" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/75 to-transparent" />
 
       {/* Texte */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-40 pt-32 sm:pb-36">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-56 pt-28 md:pb-36 md:pt-32">
         <div className="max-w-3xl text-left">
           <p data-hero-fade className="flex items-center gap-4 font-display text-base italic text-champagne md:text-lg">
             <span aria-hidden="true" className="h-px w-8 bg-champagne sm:w-10" />
@@ -294,7 +308,7 @@ export default function Hero({ dict }) {
       </div>
 
       {/* Chapitres */}
-      <div className="absolute inset-x-0 bottom-0 z-20 px-6 pb-6 sm:pb-8">
+      <div className="absolute inset-x-0 bottom-0 z-20 px-6 pb-24 md:pb-8">
         <div className="mx-auto max-w-6xl">
           <p data-hero-fade className="mb-1 font-display text-sm italic text-champagne md:hidden">
             {pad(active + 1)} — {label(active)}

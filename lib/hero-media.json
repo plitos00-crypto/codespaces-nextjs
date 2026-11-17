@@ -1,13 +1,7 @@
 {
   "slides": [
-    {
-      "video": "/videos/hero-1.mp4"
-    },
-    {
-      "video": "/videos/hero-2.mp4"
-    },
-    {
-      "video": "/videos/hero-3.mp4"
-    }
+    { "video": "/videos/hero-1.mp4", "videoSm": "/videos/hero-1-m.mp4", "poster": "/videos/hero-1.jpg" },
+    { "video": "/videos/hero-2.mp4", "videoSm": "/videos/hero-2-m.mp4", "poster": "/videos/hero-2.jpg" },
+    { "video": "/videos/hero-3.mp4", "videoSm": "/videos/hero-3-m.mp4", "poster": "/videos/hero-3.jpg" }
   ]
 }

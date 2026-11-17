@@ -6,9 +6,12 @@ import { siteConfig } from "../../lib/config";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import SmoothScroll from "../../components/SmoothScroll";
+import BottomNav from "../../components/BottomNav";
 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+
+export const viewport = { viewportFit: "cover", themeColor: "#0a0a0a" };
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -37,11 +40,12 @@ export default async function RootLayout({ children, params }) {
 
   return (
     <html lang={lang} className={`${playfair.variable} ${inter.variable}`}>
-      <body className="bg-white text-ink font-sans antialiased">
+      <body className="bg-white text-ink font-sans antialiased max-md:pb-16">
         <SmoothScroll />
         <Header lang={lang} dict={dict} />
         {children}
         <Footer dict={dict} />
+        <BottomNav lang={lang} nav={dict.nav} message={dict.contact.general} />
       </body>
     </html>
   );

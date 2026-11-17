@@ -72,15 +72,15 @@ export default function RoadTrip({ children }) {
     const el = containerRef.current;
     let raf = 0;
     const measure = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setGeo(buildGeometry(el)));
+      clearTimeout(raf);
+      raf = window.setTimeout(() => setGeo(buildGeometry(el)), 150);
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     window.addEventListener("load", measure);
     return () => {
-      cancelAnimationFrame(raf);
+      clearTimeout(raf);
       ro.disconnect();
       window.removeEventListener("load", measure);
     };
@@ -98,6 +98,7 @@ export default function RoadTrip({ children }) {
     if (!path || !trail || !under || !car || !svg) return;
 
     const total = path.getTotalLength();
+    const docTop = el.getBoundingClientRect().top + window.scrollY;
     const N = 600;
     const pts = [];
     for (let i = 0; i <= N; i++) {
@@ -120,7 +121,7 @@ export default function RoadTrip({ children }) {
     let isDark = null;
 
     const update = () => {
-      const target = window.innerHeight * 0.6 - el.getBoundingClientRect().top;
+      const target = window.innerHeight * 0.6 - (docTop - window.scrollY);
       let lo = 0;
       let hi = N;
       while (lo < hi) {

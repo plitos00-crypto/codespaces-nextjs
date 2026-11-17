@@ -145,7 +145,7 @@ export default function HeaderBar({ lang, locales, nav, message }) {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={MENU_LABEL[lang] || "Menu"}
-              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-champagne/50 transition-colors hover:border-champagne focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne md:hidden"
+              className="relative hidden h-10 w-10 items-center justify-center rounded-full border border-champagne/50 transition-colors hover:border-champagne focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne md:hidden"
             >
               <span
                 className={`absolute h-px w-4 bg-champagne transition-transform duration-300 ${
