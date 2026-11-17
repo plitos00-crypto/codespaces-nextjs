@@ -167,5 +167,13 @@
       "marrakech": "Marrakech",
       "ouarzazate": "Uarzazate"
     }
+  },
+  "reviews": {
+    "eyebrow": "Opiniones",
+    "title": "La confianza de nuestros viajeros",
+    "text": "Nuestra valoración en Google Maps, dada por viajeros reales.",
+    "count": "reseñas en Google",
+    "read": "Leer las reseñas",
+    "write": "Dejar una reseña"
   }
 }
