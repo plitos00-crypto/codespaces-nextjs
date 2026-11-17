@@ -175,5 +175,29 @@
     "count": "reviews on Google",
     "read": "Read the reviews",
     "write": "Leave a review"
+  },
+  "booking": {
+    "locale": "en-GB",
+    "eyebrow": "Tailor-made request",
+    "title": "Plan your stay",
+    "text": "A few details, and we reply with a personalised proposal.",
+    "name": "Full name",
+    "service": "Service",
+    "choose": "Choose a service",
+    "other": "Other request",
+    "date": "Arrival date",
+    "guests": "Travellers",
+    "notes": "Details (optional)",
+    "notesPh": "Timings, flight, special wishes...",
+    "submit": "Send on WhatsApp",
+    "hint": "The message opens in WhatsApp, ready to send.",
+    "less": "Fewer",
+    "more": "More",
+    "hello": "Hello BE HERITAGE, here is my request:",
+    "lName": "Name",
+    "lService": "Service",
+    "lDate": "Arrival date",
+    "lGuests": "Travellers",
+    "lNotes": "Details"
   }
 }

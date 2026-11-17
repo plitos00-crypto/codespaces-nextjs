@@ -175,5 +175,29 @@
     "count": "reseñas en Google",
     "read": "Leer las reseñas",
     "write": "Dejar una reseña"
+  },
+  "booking": {
+    "locale": "es-ES",
+    "eyebrow": "Solicitud a medida",
+    "title": "Organice su estancia",
+    "text": "Unos detalles y le respondemos con una propuesta personalizada.",
+    "name": "Nombre completo",
+    "service": "Servicio",
+    "choose": "Elegir un servicio",
+    "other": "Otra solicitud",
+    "date": "Fecha de llegada",
+    "guests": "Viajeros",
+    "notes": "Detalles (opcional)",
+    "notesPh": "Horarios, vuelo, deseos especiales...",
+    "submit": "Enviar por WhatsApp",
+    "hint": "El mensaje se abre en WhatsApp, listo para enviar.",
+    "less": "Menos",
+    "more": "Más",
+    "hello": "Hola BE HERITAGE, esta es mi solicitud:",
+    "lName": "Nombre",
+    "lService": "Servicio",
+    "lDate": "Fecha de llegada",
+    "lGuests": "Viajeros",
+    "lNotes": "Detalles"
   }
 }

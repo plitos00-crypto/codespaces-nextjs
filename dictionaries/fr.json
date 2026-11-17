@@ -175,5 +175,29 @@
     "count": "avis sur Google",
     "read": "Lire les avis",
     "write": "Laisser un avis"
+  },
+  "booking": {
+    "locale": "fr-FR",
+    "eyebrow": "Demande sur mesure",
+    "title": "Composez votre séjour",
+    "text": "Quelques détails, et nous revenons vers vous avec une proposition personnalisée.",
+    "name": "Nom complet",
+    "service": "Service souhaité",
+    "choose": "Choisir un service",
+    "other": "Autre demande",
+    "date": "Date d'arrivée",
+    "guests": "Voyageurs",
+    "notes": "Précisions (facultatif)",
+    "notesPh": "Horaires, vol, envies particulières...",
+    "submit": "Envoyer sur WhatsApp",
+    "hint": "Le message s'ouvre dans WhatsApp, prêt à envoyer.",
+    "less": "Moins",
+    "more": "Plus",
+    "hello": "Bonjour BE HERITAGE, voici ma demande :",
+    "lName": "Nom",
+    "lService": "Service",
+    "lDate": "Date d'arrivée",
+    "lGuests": "Voyageurs",
+    "lNotes": "Précisions"
   }
 }

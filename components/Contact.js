@@ -2,6 +2,7 @@ import { siteConfig } from "../lib/config";
 import CtaButton from "./CtaButton";
 import Reveal from "./Reveal";
 import Icon from "./Icons";
+import BookingForm from "./BookingForm";
 
 const cell = "bg-ink p-8 text-left sm:p-10";
 const label = "text-[11px] uppercase tracking-[0.35em] text-champagne/80";
@@ -34,6 +35,14 @@ export default function Contact({ dict }) {
               {siteConfig.phone}
             </a>
           </div>
+        </Reveal>
+
+        <Reveal>
+          <BookingForm
+            b={dict.booking}
+            sahara={dict.sahara.title}
+            groups={dict.services.groups.map((g) => ({ title: g.title, items: g.items.map((i) => i.name) }))}
+          />
         </Reveal>
 
         <Reveal delay={0.1}>
