@@ -143,7 +143,11 @@
     "email": "Escribirnos",
     "soon": "Datos de contacto próximamente.",
     "message": "Hola BE HERITAGE, quisiera más información sobre:",
-    "general": "Hola BE HERITAGE, quisiera organizar un viaje."
+    "general": "Hola BE HERITAGE, quisiera organizar un viaje.",
+    "call": "Teléfono y WhatsApp",
+    "address": "Dirección",
+    "follow": "Síguenos",
+    "directions": "Cómo llegar"
   },
   "footer": {
     "tagline": "Lifestyle management y servicio de viajes de lujo",

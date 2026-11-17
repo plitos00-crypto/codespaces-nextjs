@@ -6,6 +6,7 @@ import { siteConfig } from "../../lib/config";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import SmoothScroll from "../../components/SmoothScroll";
+import JsonLd from "../../components/JsonLd";
 import BottomNav from "../../components/BottomNav";
 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap" });
@@ -41,6 +42,7 @@ export default async function RootLayout({ children, params }) {
   return (
     <html lang={lang} className={`${playfair.variable} ${inter.variable}`}>
       <body className="bg-white text-ink font-sans antialiased max-md:pb-16">
+        <JsonLd />
         <SmoothScroll />
         <Header lang={lang} dict={dict} />
         {children}

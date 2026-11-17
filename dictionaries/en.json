@@ -143,7 +143,11 @@
     "email": "Email us",
     "soon": "Contact details coming soon.",
     "message": "Hello BE HERITAGE, I would like to know more about:",
-    "general": "Hello BE HERITAGE, I would like to plan a trip."
+    "general": "Hello BE HERITAGE, I would like to plan a trip.",
+    "call": "Phone & WhatsApp",
+    "address": "Address",
+    "follow": "Follow us",
+    "directions": "Get directions"
   },
   "footer": {
     "tagline": "Lifestyle management & luxury travel service",
