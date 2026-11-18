@@ -18,9 +18,10 @@ export default function HeaderBar({ lang, locales, nav, message }) {
   const [current, setCurrent] = useState("");
   const bar = useRef(null);
   const pathname = usePathname();
-  const hrefFor = (id) => (pathname === `/${lang}` ? `#${id}` : `/${lang}#${id}`);
+  const hrefFor = (id) => (id === "events" ? `/${lang}/events` : pathname === `/${lang}` ? `#${id}` : `/${lang}#${id}`);
 
   const links = [
+    ["events", nav.events],
     ["services", nav.services],
     ["sahara", nav.sahara],
     ["contact", nav.contact],

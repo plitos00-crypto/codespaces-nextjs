@@ -7,10 +7,11 @@
     "services": "Servicios",
     "sahara": "Sahara",
     "contact": "Contacto",
-    "book": "Reservar"
+    "book": "Reservar",
+    "events": "Eventos"
   },
   "hero": {
-    "eyebrow": "La llave de la conserjería de lujo",
+    "eyebrow": "El arte de crear eventos excepcionales en Marrakech y más allá.",
     "title": "Lifestyle management y viajes de lujo en Marruecos",
     "subtitle": "Jets privados, viajes VIP por el desierto, coches con chófer y estancias a medida, organizados con discreción.",
     "cta": "Planificar mi viaje",

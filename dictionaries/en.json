@@ -7,10 +7,11 @@
     "services": "Services",
     "sahara": "Sahara",
     "contact": "Contact",
-    "book": "Book now"
+    "book": "Book now",
+    "events": "Events"
   },
   "hero": {
-    "eyebrow": "The key of luxury concierge",
+    "eyebrow": "The art of creating exceptional events in Marrakech and beyond.",
     "title": "Lifestyle management & luxury travel in Morocco",
     "subtitle": "Private jets, VIP desert journeys, chauffeur-driven cars and tailor-made stays, arranged with discretion.",
     "cta": "Plan my trip",
