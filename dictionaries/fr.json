@@ -24,6 +24,22 @@
     "ask": "Me renseigner",
     "groups": [
       {
+        "id": "events",
+        "title": "Événements & conciergerie",
+        "items": [
+          {
+            "id": "events",
+            "name": "BE Heritage Event Agency",
+            "text": "Des événements d'exception à Marrakech et au-delà, conçus et coordonnés du début à la fin."
+          },
+          {
+            "id": "concierge",
+            "name": "Lifestyle management",
+            "text": "Une conciergerie de luxe pour chaque demande, du vol en montgolfière aux projets sur mesure."
+          }
+        ]
+      },
+      {
         "id": "aviation",
         "title": "Aviation privée",
         "items": [
@@ -100,22 +116,6 @@
             "id": "restaurants",
             "name": "Réservation de restaurants",
             "text": "Les meilleures tables de Marrakech, réservées pour vous."
-          }
-        ]
-      },
-      {
-        "id": "events",
-        "title": "Événements & conciergerie",
-        "items": [
-          {
-            "id": "events",
-            "name": "Événements BE HERITAGE",
-            "text": "Réceptions et événements privés dans des lieux d'exception comme le Palais Azalée."
-          },
-          {
-            "id": "concierge",
-            "name": "Lifestyle management",
-            "text": "Une conciergerie de luxe pour chaque demande, du vol en montgolfière aux projets sur mesure."
           }
         ]
       }

@@ -24,6 +24,22 @@
     "ask": "Quiero más información",
     "groups": [
       {
+        "id": "events",
+        "title": "Eventos y conserjería",
+        "items": [
+          {
+            "id": "events",
+            "name": "BE Heritage Event Agency",
+            "text": "Eventos excepcionales en Marrakech y más allá, diseñados y coordinados de principio a fin."
+          },
+          {
+            "id": "concierge",
+            "name": "Lifestyle management",
+            "text": "Una conserjería de lujo para cada petición, desde vuelos en globo hasta planes a medida."
+          }
+        ]
+      },
+      {
         "id": "aviation",
         "title": "Aviación privada",
         "items": [
@@ -100,22 +116,6 @@
             "id": "restaurants",
             "name": "Reserva de restaurantes",
             "text": "Las mejores mesas de Marrakech, reservadas para usted."
-          }
-        ]
-      },
-      {
-        "id": "events",
-        "title": "Eventos y conserjería",
-        "items": [
-          {
-            "id": "events",
-            "name": "Eventos BE HERITAGE",
-            "text": "Recepciones y eventos privados en lugares excepcionales como el Palais Azalée."
-          },
-          {
-            "id": "concierge",
-            "name": "Lifestyle management",
-            "text": "Una conserjería de lujo para cada petición, desde vuelos en globo hasta planes a medida."
           }
         ]
       }

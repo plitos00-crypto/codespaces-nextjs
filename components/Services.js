@@ -1,10 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
 import Reveal from "./Reveal";
 import { whatsappLink } from "../lib/config";
 
 // Images des cartes : ajoutez "id-du-service": "/images/fichier.jpg"
 // ids : jets, charter, suv, city, vip, drivers, agafay, excursions, tours, hotels, restaurants, events, concierge
-const IMAGES = {};
+const IMAGES = {
+  events: "/images/events/01-t.webp",
+};
 
 const COLS = {
   1: "sm:grid-cols-1 sm:max-w-md",
@@ -31,10 +34,11 @@ function Placeholder() {
   );
 }
 
-function Card({ item, number, dict, ask }) {
+function Card({ item, number, dict, ask, lang }) {
   const src = IMAGES[item.id];
-  const href = whatsappLink(`${dict.contact.message} ${item.name}`);
-  const external = href.startsWith("http");
+  const eventsHref = item.id === "events" ? `/${lang}/events` : null;
+  const href = eventsHref || whatsappLink(`${dict.contact.message} ${item.name}`);
+  const external = !eventsHref && href.startsWith("http");
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden bg-white ring-1 ring-champagne/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_28px_50px_-22px_rgba(122,31,61,0.4)] hover:ring-bordeaux/40">
@@ -84,7 +88,7 @@ function Card({ item, number, dict, ask }) {
   );
 }
 
-export default function Services({ dict }) {
+export default function Services({ dict, lang }) {
   const s = dict.services;
   return (
     <section id="services" className="scroll-mt-20 bg-champagne-light/35 px-6 py-28">
@@ -114,7 +118,7 @@ export default function Services({ dict }) {
             <div className={`mt-8 grid gap-6 ${COLS[group.items.length] || COLS[3]}`}>
               {group.items.map((item, idx) => (
                 <Reveal key={item.id} delay={(idx % 4) * 0.08} className="h-full">
-                  <Card item={item} number={pad(idx + 1)} dict={dict} ask={s.ask} />
+                  <Card item={item} number={pad(idx + 1)} dict={dict} ask={s.ask} lang={lang} />
                 </Reveal>
               ))}
             </div>

@@ -21,7 +21,7 @@ export default async function Home({ params }) {
         <Hero dict={dict} />
         <MoroccoMap dict={dict} />
         <EventsTeaser dict={dict} lang={lang} />
-        <Services dict={dict} />
+        <Services dict={dict} lang={lang} />
         <Sahara dict={dict} lang={lang} />
         <Reviews dict={dict} />
         <HowItWorks dict={dict} />

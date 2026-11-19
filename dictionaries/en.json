@@ -24,6 +24,22 @@
     "ask": "Ask about this",
     "groups": [
       {
+        "id": "events",
+        "title": "Events & concierge",
+        "items": [
+          {
+            "id": "events",
+            "name": "BE Heritage Event Agency",
+            "text": "Exceptional events in Marrakech and beyond, designed and coordinated from start to finish."
+          },
+          {
+            "id": "concierge",
+            "name": "Lifestyle management",
+            "text": "A luxury concierge for every request, from hot-air balloon rides to tailor-made plans."
+          }
+        ]
+      },
+      {
         "id": "aviation",
         "title": "Private aviation",
         "items": [
@@ -100,22 +116,6 @@
             "id": "restaurants",
             "name": "Restaurant booking",
             "text": "The best tables in Marrakech, reserved for you."
-          }
-        ]
-      },
-      {
-        "id": "events",
-        "title": "Events & concierge",
-        "items": [
-          {
-            "id": "events",
-            "name": "BE HERITAGE Events",
-            "text": "Private events and receptions in exceptional venues such as Palais Azalée."
-          },
-          {
-            "id": "concierge",
-            "name": "Lifestyle management",
-            "text": "A luxury concierge for every request, from hot-air balloon rides to tailor-made plans."
           }
         ]
       }
