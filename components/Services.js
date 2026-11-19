@@ -6,6 +6,11 @@ import { whatsappLink } from "../lib/config";
 // Images des cartes : ajoutez "id-du-service": "/images/fichier.jpg"
 // ids : jets, charter, suv, city, vip, drivers, agafay, excursions, tours, hotels, restaurants, events, concierge
 const IMAGES = {
+  suv: "/images/fleet/audi-q5.webp",
+  city: "/images/fleet/fiat-500.webp",
+  vip: "/images/fleet/range-rover-vogue.webp",
+  drivers: "/images/fleet/range-rover-sport.webp",
+
   events: "/images/events/01-t.webp",
 };
 
@@ -36,7 +41,9 @@ function Placeholder() {
 
 function Card({ item, number, dict, ask, lang }) {
   const src = IMAGES[item.id];
-  const eventsHref = item.id === "events" ? `/${lang}/events` : null;
+  const CARS = ["suv", "city", "vip", "drivers"];
+  const carsHref = CARS.includes(item.id) ? `/${lang}/car-rental-marrakech#fleet` : null;
+  const eventsHref = item.id === "events" ? `/${lang}/events` : carsHref;
   const href = eventsHref || whatsappLink(`${dict.contact.message} ${item.name}`);
   const external = !eventsHref && href.startsWith("http");
 
