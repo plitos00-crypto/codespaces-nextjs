@@ -7,6 +7,10 @@ import { PAGES, getPageContent } from "../../../lib/pages";
 import CtaButton from "../../../components/CtaButton";
 import Reveal from "../../../components/Reveal";
 import Icon from "../../../components/Icons";
+import FleetGrid from "../../../components/FleetGrid";
+import { FLEET } from "../../../lib/fleet";
+import { getFleetUi } from "../../../lib/fleet-ui";
+import fleetImages from "../../../lib/fleet-images.json";
 
 export const dynamicParams = false;
 
@@ -188,6 +192,18 @@ export default async function ServicePage({ params }) {
           </div>
         </div>
       </section>
+
+      {slug === "car-rental-marrakech" ? (
+        <section id="fleet" className="scroll-mt-20 bg-champagne-light/35 px-6 py-24">
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="mb-10 max-w-2xl">
+              <h2 className="font-display text-3xl md:text-5xl">{getFleetUi(lang).title}</h2>
+              <p className="mt-4 text-ink/65">{getFleetUi(lang).text}</p>
+            </Reveal>
+            <FleetGrid cars={FLEET} have={fleetImages.ids} ui={getFleetUi(lang)} lang={lang} message={dict.contact.message} />
+          </div>
+        </section>
+      ) : null}
 
       {/* Inclus + prix */}
       <section className="bg-champagne-light/35 px-6 py-24">

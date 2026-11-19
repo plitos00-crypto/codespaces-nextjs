@@ -38,3 +38,5 @@ next-env.d.ts
 videos-src/
 
 events-src/
+
+fleet-src/
