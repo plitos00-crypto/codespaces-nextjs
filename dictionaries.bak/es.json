@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "title": "BE HERITAGE | Conserjería de lujo y viajes VIP en Marrakech",
+    "description": "Jets privados, viajes VIP al Sahara, alquiler de coches con chófer, hoteles de 5 estrellas, eventos y conserjería de lujo en Marrakech y todo Marruecos."
+  },
+  "nav": {
+    "services": "Servicios",
+    "sahara": "Sahara",
+    "contact": "Contacto",
+    "book": "Reservar"
+  },
+  "hero": {
+    "eyebrow": "La llave de la conserjería de lujo",
+    "title": "Lifestyle management y viajes de lujo en Marruecos",
+    "subtitle": "Jets privados, viajes VIP por el desierto, coches con chófer y estancias a medida, organizados con discreción.",
+    "cta": "Planificar mi viaje",
+    "cta2": "Descubrir nuestros servicios"
+  },
+  "services": {
+    "eyebrow": "Nuestros servicios",
+    "title": "Todo para una estancia sin esfuerzo",
+    "intro": "De la pista de aterrizaje al desierto, un único equipo cuida cada detalle.",
+    "ask": "Quiero más información",
+    "groups": [
+      {
+        "id": "aviation",
+        "title": "Aviación privada",
+        "items": [
+          {
+            "id": "jets",
+            "name": "Vuelos en jet privado",
+            "text": "Acceso a más de 3.000 jets en todo el mundo."
+          },
+          {
+            "id": "charter",
+            "name": "Chárter de jets en Marruecos",
+            "text": "Salidas en jet privado desde Marruecos."
+          }
+        ]
+      },
+      {
+        "id": "cars",
+        "title": "Coches y chóferes",
+        "items": [
+          {
+            "id": "suv",
+            "name": "Alquiler de SUV",
+            "text": "SUV de último modelo, como el Audi Q5.",
+            "price": "Desde 150 € / día"
+          },
+          {
+            "id": "city",
+            "name": "Alquiler de coches urbanos",
+            "text": "Coches nuevos y automáticos, como el Fiat 500."
+          },
+          {
+            "id": "vip",
+            "name": "Vehículos de lujo y traslados VIP",
+            "text": "Furgonetas VIP y vehículos premium para sus traslados."
+          },
+          {
+            "id": "drivers",
+            "name": "Chóferes gentleman",
+            "text": "Chóferes profesionales a su servicio."
+          }
+        ]
+      },
+      {
+        "id": "experiences",
+        "title": "Experiencias y excursiones",
+        "items": [
+          {
+            "id": "agafay",
+            "name": "Paquete desierto de Agafay",
+            "text": "Aventuras en quad y buggy en el desierto de Agafay."
+          },
+          {
+            "id": "excursions",
+            "name": "Excursiones y actividades",
+            "text": "Reserve su excursión de un día: quad, desierto y mucho más."
+          },
+          {
+            "id": "tours",
+            "name": "Visitas guiadas por la ciudad",
+            "text": "Descubra Marrakech y Marruecos con un guía."
+          }
+        ]
+      },
+      {
+        "id": "stay",
+        "title": "Alojamiento y gastronomía",
+        "items": [
+          {
+            "id": "hotels",
+            "name": "Hoteles de 5 estrellas",
+            "text": "Una selección de los mejores hoteles de lujo de Marrakech."
+          },
+          {
+            "id": "restaurants",
+            "name": "Reserva de restaurantes",
+            "text": "Las mejores mesas de Marrakech, reservadas para usted."
+          }
+        ]
+      },
+      {
+        "id": "events",
+        "title": "Eventos y conserjería",
+        "items": [
+          {
+            "id": "events",
+            "name": "Eventos BE HERITAGE",
+            "text": "Recepciones y eventos privados en lugares excepcionales como el Palais Azalée."
+          },
+          {
+            "id": "concierge",
+            "name": "Lifestyle management",
+            "text": "Una conserjería de lujo para cada petición, desde vuelos en globo hasta planes a medida."
+          }
+        ]
+      }
+    ]
+  },
+  "sahara": {
+    "eyebrow": "Viaje exclusivo",
+    "title": "Viaje VIP al Sahara",
+    "subtitle": "Dunas doradas, todo incluido",
+    "price": "1.500 €",
+    "priceNote": "para 3 personas",
+    "includes": [
+      "2 noches: casa de huéspedes y campamento de lujo en el desierto",
+      "Almuerzo y cena con espectáculo en el desierto",
+      "SUV 4x4 VIP con WiFi y agua a bordo",
+      "Visita a los estudios de cine de Uarzazate",
+      "Chófer gentleman que habla español, francés e inglés",
+      "Todo incluido"
+    ],
+    "cta": "Pedir detalles"
+  },
+  "contact": {
+    "title": "Organicemos su estancia",
+    "text": "Cuéntenos sus fechas y deseos. Le responderemos con una propuesta a medida.",
+    "whatsapp": "Escribir por WhatsApp",
+    "email": "Escribirnos",
+    "soon": "Datos de contacto próximamente.",
+    "message": "Hola BE HERITAGE, quisiera más información sobre:",
+    "general": "Hola BE HERITAGE, quisiera organizar un viaje.",
+    "call": "Teléfono y WhatsApp",
+    "address": "Dirección",
+    "follow": "Síguenos",
+    "directions": "Cómo llegar"
+  },
+  "footer": {
+    "tagline": "Lifestyle management y servicio de viajes de lujo",
+    "rights": "Todos los derechos reservados."
+  },
+  "morocco": {
+    "station": "Marruecos",
+    "eyebrow": "Nuestro destino",
+    "title": "Todos nuestros servicios, un único destino: Marruecos",
+    "text": "De Marrakech al Sahara, BE HERITAGE organiza su estancia en todo Marruecos. Venga de donde venga, su viaje empieza aquí.",
+    "country": "Marruecos",
+    "alt": "Mapa de Europa y el norte de África con Marruecos destacado, y Marrakech y Uarzazate señaladas",
+    "cities": {
+      "london": "Londres",
+      "paris": "París",
+      "madrid": "Madrid",
+      "marrakech": "Marrakech",
+      "ouarzazate": "Uarzazate"
+    }
+  },
+  "reviews": {
+    "eyebrow": "Opiniones",
+    "title": "La confianza de nuestros viajeros",
+    "text": "Nuestra valoración en Google Maps, dada por viajeros reales.",
+    "count": "reseñas en Google",
+    "read": "Leer las reseñas",
+    "write": "Dejar una reseña"
+  },
+  "booking": {
+    "locale": "es-ES",
+    "eyebrow": "Solicitud a medida",
+    "title": "Organice su estancia",
+    "text": "Unos detalles y le respondemos con una propuesta personalizada.",
+    "name": "Nombre completo",
+    "service": "Servicio",
+    "choose": "Elegir un servicio",
+    "other": "Otra solicitud",
+    "date": "Fecha de llegada",
+    "guests": "Viajeros",
+    "notes": "Detalles (opcional)",
+    "notesPh": "Horarios, vuelo, deseos especiales...",
+    "submit": "Enviar por WhatsApp",
+    "hint": "El mensaje se abre en WhatsApp, listo para enviar.",
+    "less": "Menos",
+    "more": "Más",
+    "hello": "Hola BE HERITAGE, esta es mi solicitud:",
+    "lName": "Nombre",
+    "lService": "Servicio",
+    "lDate": "Fecha de llegada",
+    "lGuests": "Viajeros",
+    "lNotes": "Detalles"
+  },
+  "how": {
+    "eyebrow": "Cómo funciona",
+    "title": "Un viaje, tres pasos",
+    "text": "Sencillo y rápido, desde el primer mensaje hasta su llegada.",
+    "steps": [
+      {
+        "title": "Contáctenos",
+        "text": "Escríbanos por WhatsApp o con el formulario: sus fechas, sus deseos y el número de viajeros."
+      },
+      {
+        "title": "Reciba su propuesta",
+        "text": "Le respondemos en pocas horas con una oferta personalizada y un precio claro."
+      },
+      {
+        "title": "Organizamos todo",
+        "text": "Vuelos, coches, hoteles, excursiones: reservamos y coordinamos cada detalle hasta su partida."
+      }
+    ],
+    "cta": "Empezar mi solicitud"
+  }
+}

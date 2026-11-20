@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "title": "BE HERITAGE | Luxury Concierge & VIP Travel in Marrakech",
+    "description": "Private jets, Sahara VIP trips, car rental with chauffeur, 5-star hotels, events and luxury concierge in Marrakech and across Morocco."
+  },
+  "nav": {
+    "services": "Services",
+    "sahara": "Sahara",
+    "contact": "Contact",
+    "book": "Book now",
+    "events": "Events"
+  },
+  "hero": {
+    "eyebrow": "The art of creating exceptional events in Marrakech and beyond.",
+    "title": "Lifestyle management & luxury travel in Morocco",
+    "subtitle": "Private jets, VIP desert journeys, chauffeur-driven cars and tailor-made stays, arranged with discretion.",
+    "cta": "Plan my trip",
+    "cta2": "Discover our services"
+  },
+  "services": {
+    "eyebrow": "Our services",
+    "title": "Everything for an effortless stay",
+    "intro": "From the runway to the desert, one team looks after every detail.",
+    "ask": "Ask about this",
+    "groups": [
+      {
+        "id": "events",
+        "title": "Events & concierge",
+        "items": [
+          {
+            "id": "events",
+            "name": "BE Heritage Event Agency",
+            "text": "Exceptional events in Marrakech and beyond, designed and coordinated from start to finish."
+          },
+          {
+            "id": "concierge",
+            "name": "Lifestyle management",
+            "text": "A luxury concierge for every request, from hot-air balloon rides to tailor-made plans."
+          }
+        ]
+      },
+      {
+        "id": "aviation",
+        "title": "Private aviation",
+        "items": [
+          {
+            "id": "jets",
+            "name": "Private jet flights",
+            "text": "Access to over 3,000 jets around the world."
+          },
+          {
+            "id": "charter",
+            "name": "Morocco jet charter",
+            "text": "Private jet departures from Morocco."
+          }
+        ]
+      },
+      {
+        "id": "cars",
+        "title": "Cars & chauffeurs",
+        "items": [
+          {
+            "id": "suv",
+            "name": "SUV car rental",
+            "text": "New-model SUVs, such as the Audi Q5.",
+            "price": "From €150 / day"
+          },
+          {
+            "id": "city",
+            "name": "City car rental",
+            "text": "New automatic cars, such as the Fiat 500."
+          },
+          {
+            "id": "vip",
+            "name": "Luxury vehicles & VIP transfers",
+            "text": "VIP vans and premium vehicles for your transfers."
+          },
+          {
+            "id": "drivers",
+            "name": "Gentlemen drivers",
+            "text": "Professional chauffeurs at your service."
+          }
+        ]
+      },
+      {
+        "id": "experiences",
+        "title": "Experiences & excursions",
+        "items": [
+          {
+            "id": "agafay",
+            "name": "Agafay Desert package",
+            "text": "ATV and buggy adventures in the Agafay desert."
+          },
+          {
+            "id": "excursions",
+            "name": "Excursions & activities",
+            "text": "Book your day trip: quads, desert and more."
+          },
+          {
+            "id": "tours",
+            "name": "Guided city tours",
+            "text": "Discover Marrakech and Morocco with a guide."
+          }
+        ]
+      },
+      {
+        "id": "stay",
+        "title": "Stay & dine",
+        "items": [
+          {
+            "id": "hotels",
+            "name": "5-star hotels",
+            "text": "A selection of the best luxury hotels in Marrakech."
+          },
+          {
+            "id": "restaurants",
+            "name": "Restaurant booking",
+            "text": "The best tables in Marrakech, reserved for you."
+          }
+        ]
+      }
+    ]
+  },
+  "sahara": {
+    "eyebrow": "Signature trip",
+    "title": "Sahara VIP Trip",
+    "subtitle": "Golden dunes, all inclusive",
+    "price": "€1,500",
+    "priceNote": "for 3 persons",
+    "includes": [
+      "2 nights: guest house and luxury desert camp",
+      "Lunch and dinner with a show in the desert",
+      "VIP 4x4 SUV with WiFi and water on board",
+      "Visit to the Ouarzazate film studios",
+      "Gentleman driver speaking Spanish, French and English",
+      "All inclusive"
+    ],
+    "cta": "Ask for details"
+  },
+  "contact": {
+    "title": "Let's plan your stay",
+    "text": "Tell us your dates and wishes. We reply with a tailor-made proposal.",
+    "whatsapp": "Chat on WhatsApp",
+    "email": "Email us",
+    "soon": "Contact details coming soon.",
+    "message": "Hello BE HERITAGE, I would like to know more about:",
+    "general": "Hello BE HERITAGE, I would like to plan a trip.",
+    "call": "Phone & WhatsApp",
+    "address": "Address",
+    "follow": "Follow us",
+    "directions": "Get directions"
+  },
+  "footer": {
+    "tagline": "Lifestyle management & luxury travel service",
+    "rights": "All rights reserved."
+  },
+  "morocco": {
+    "station": "Morocco",
+    "eyebrow": "Our destination",
+    "title": "Every service, one destination: Morocco",
+    "text": "From Marrakech to the Sahara, BE HERITAGE arranges your stay across Morocco. Wherever you are travelling from, your journey begins here.",
+    "country": "Morocco",
+    "alt": "Map of Europe and North Africa with Morocco highlighted, and Marrakech and Ouarzazate marked",
+    "cities": {
+      "london": "London",
+      "paris": "Paris",
+      "madrid": "Madrid",
+      "marrakech": "Marrakech",
+      "ouarzazate": "Ouarzazate"
+    }
+  },
+  "reviews": {
+    "eyebrow": "Guest reviews",
+    "title": "Trusted by our guests",
+    "text": "Our rating on Google Maps, given by real travellers.",
+    "count": "reviews on Google",
+    "read": "Read the reviews",
+    "write": "Leave a review"
+  },
+  "booking": {
+    "locale": "en-GB",
+    "eyebrow": "Tailor-made request",
+    "title": "Plan your stay",
+    "text": "A few details, and we reply with a personalised proposal.",
+    "name": "Full name",
+    "service": "Service",
+    "choose": "Choose a service",
+    "other": "Other request",
+    "date": "Arrival date",
+    "guests": "Travellers",
+    "notes": "Details (optional)",
+    "notesPh": "Timings, flight, special wishes...",
+    "submit": "Send on WhatsApp",
+    "hint": "The message opens in WhatsApp, ready to send.",
+    "less": "Fewer",
+    "more": "More",
+    "hello": "Hello BE HERITAGE, here is my request:",
+    "lName": "Name",
+    "lService": "Service",
+    "lDate": "Arrival date",
+    "lGuests": "Travellers",
+    "lNotes": "Details"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "One journey, three steps",
+    "text": "Simple and fast, from your first message to your arrival.",
+    "steps": [
+      {
+        "title": "Get in touch",
+        "text": "Message us on WhatsApp or through the form: your dates, your wishes and the number of travellers."
+      },
+      {
+        "title": "Receive your proposal",
+        "text": "We reply within a few hours with a personalised offer and a clear price."
+      },
+      {
+        "title": "We arrange everything",
+        "text": "Flights, cars, hotels, excursions: we book and coordinate every detail until you depart."
+      }
+    ],
+    "cta": "Start my request"
+  }
+}

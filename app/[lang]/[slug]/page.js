@@ -83,19 +83,19 @@ function Arch({ src, wide }) {
 }
 
 function Showroom({ src, label, price, note }) {
-  const mask = "[mask-image:radial-gradient(ellipse_72%_68%_at_50%_50%,#000_42%,transparent_78%)] [-webkit-mask-image:radial-gradient(ellipse_72%_68%_at_50%_50%,#000_42%,transparent_78%)]";
   return (
-    <div className="relative mx-auto w-full lg:-mr-16 lg:w-[calc(100%+4rem)]">
-      <div className={`relative aspect-[4/3] ${mask}`}>
-        <Image src={src} alt="" fill priority sizes="(min-width: 1024px) 640px, 92vw" className="object-cover" />
-        <div aria-hidden="true" className="absolute inset-0 bg-bordeaux/35 mix-blend-multiply" />
+    <div className="relative mx-auto mb-8 w-full max-w-xl lg:max-w-none">
+      <div aria-hidden="true" className="absolute -bottom-4 -right-4 h-full w-full border border-champagne/60" />
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#d9d9d9]">
+        <Image src={src} alt="" fill priority sizes="(min-width: 1024px) 560px, 92vw" className="object-cover" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent" />
       </div>
       {price ? (
-        <div className="absolute bottom-2 left-4 border border-champagne/50 bg-ink/70 px-5 py-3 text-white backdrop-blur-sm sm:left-10">
+        <div className="absolute -bottom-6 left-6 bg-bordeaux px-6 py-4 text-white shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)]">
           {label ? <p className="text-[10px] uppercase tracking-[0.35em] text-champagne/80">{label}</p> : null}
           <p className="mt-1 flex items-baseline gap-2">
             <span className="font-display text-3xl text-champagne">{price}</span>
-            <span className="text-[11px] uppercase tracking-[0.2em] text-white/70">{note}</span>
+            <span className="text-[11px] uppercase tracking-[0.2em] text-white/75">{note}</span>
           </p>
         </div>
       ) : null}
@@ -144,7 +144,7 @@ export default async function ServicePage({ params }) {
   };
 
   const outline =
-    "inline-flex min-h-12 w-full items-center justify-center gap-3 border border-champagne px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] text-champagne transition-colors hover:bg-champagne hover:text-ink sm:w-auto";
+    "inline-flex min-h-12 w-full items-center justify-center gap-3 whitespace-nowrap border border-champagne px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] text-champagne transition-colors hover:bg-champagne hover:text-ink sm:w-auto";
 
   return (
     <main>
@@ -159,7 +159,7 @@ export default async function ServicePage({ params }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_30%,rgba(122,31,61,0.6),transparent_62%)]"
         />
-        <div className={`relative mx-auto grid max-w-6xl items-center gap-14 ${wideHero ? "lg:grid-cols-[0.9fr_1.1fr]" : "lg:grid-cols-[1.2fr_0.8fr]"}`}>
+        <div className={`relative mx-auto grid max-w-6xl items-center gap-14 ${wideHero ? "lg:grid-cols-[1fr_1fr]" : "lg:grid-cols-[1.2fr_0.8fr]"}`}>
           <div>
             <nav aria-label="Breadcrumb" className="text-[11px] uppercase tracking-[0.25em] text-white/55">
               <ol className="flex flex-wrap items-center gap-2">
@@ -178,13 +178,13 @@ export default async function ServicePage({ params }) {
               <span aria-hidden="true" className="h-px w-10 bg-champagne" />
               {p.eyebrow}
             </p>
-            <h1 className="mt-5 font-display text-[length:clamp(2.2rem,4.8vw,4.4rem)] leading-[1.05] tracking-[-0.02em]">
+            <h1 className="mt-5 font-display text-[length:clamp(2.1rem,4.2vw,3.9rem)] leading-[1.05] tracking-[-0.02em]">
               {p.title}
             </h1>
             <p className="mt-4 font-display text-xl italic text-champagne/90">{p.subtitle}</p>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">{p.intro}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
-              <CtaButton message={message} className="min-h-12 w-full sm:w-auto">
+              <CtaButton message={message} className="min-h-12 w-full whitespace-nowrap sm:w-auto">
                 {ui.whatsapp}
               </CtaButton>
               <Link href={`/${lang}#booking`} className={outline}>
