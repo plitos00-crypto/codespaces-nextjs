@@ -62,7 +62,7 @@
           {
             "id": "suv",
             "name": "Alquiler de SUV",
-            "text": "SUV de último modelo, como el Audi Q5.",
+            "text": "SUV para todos los presupuestos, del Dacia Duster al Audi Q5.",
             "price": "Desde 45 € / día"
           },
           {
@@ -119,7 +119,9 @@
           }
         ]
       }
-    ]
+    ],
+    "moreCars": "Ver toda la flota (20)",
+    "fleetCta": "Ver precios"
   },
   "sahara": {
     "eyebrow": "Viaje exclusivo",

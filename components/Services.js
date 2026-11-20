@@ -6,7 +6,7 @@ import { whatsappLink } from "../lib/config";
 // Images des cartes : ajoutez "id-du-service": "/images/fichier.jpg"
 // ids : jets, charter, suv, city, vip, drivers, agafay, excursions, tours, hotels, restaurants, events, concierge
 const IMAGES = {
-  suv: "/images/fleet/audi-q5.webp",
+  suv: "/images/fleet/dacia-duster.webp",
   city: "/images/fleet/fiat-500.webp",
   vip: "/images/fleet/range-rover-vogue.webp",
   drivers: "/images/fleet/range-rover-sport.webp",
@@ -116,16 +116,27 @@ export default function Services({ dict, lang }) {
         {s.groups.map((group, gi) => (
           <div key={group.id} data-station={group.title} className="mt-20 first-of-type:mt-16">
             <Reveal>
-              <div className="flex items-end gap-5 border-b border-champagne pb-4">
+              <div className="flex flex-wrap items-end gap-x-5 gap-y-3 border-b border-champagne pb-4">
                 <span className="font-display text-4xl leading-none text-bordeaux/25 md:text-5xl">{pad(gi + 1)}</span>
                 <h3 className="font-display text-2xl text-bordeaux md:text-3xl">{group.title}</h3>
+                {group.id === "cars" ? (
+                  <Link
+                    href={`/${lang}/car-rental-marrakech#fleet`}
+                    className="group/more ml-auto inline-flex items-center gap-3 pb-1 text-[11px] font-medium uppercase tracking-[0.22em] text-bordeaux focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux"
+                  >
+                    {s.moreCars}
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover/more:translate-x-1.5">
+                      <path d="M3 10h13M11 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </Link>
+                ) : null}
               </div>
             </Reveal>
 
             <div className={`mt-8 grid gap-6 ${COLS[group.items.length] || COLS[3]}`}>
               {group.items.map((item, idx) => (
                 <Reveal key={item.id} delay={(idx % 4) * 0.08} className="h-full">
-                  <Card item={item} number={pad(idx + 1)} dict={dict} ask={s.ask} lang={lang} />
+                  <Card item={item} number={pad(idx + 1)} dict={dict} ask={["suv", "city", "vip", "drivers"].includes(item.id) ? s.fleetCta : s.ask} lang={lang} />
                 </Reveal>
               ))}
             </div>

@@ -62,7 +62,7 @@
           {
             "id": "suv",
             "name": "SUV car rental",
-            "text": "New-model SUVs, such as the Audi Q5.",
+            "text": "SUVs for every budget, from the Dacia Duster to the Audi Q5.",
             "price": "From €45 / day"
           },
           {
@@ -119,7 +119,9 @@
           }
         ]
       }
-    ]
+    ],
+    "moreCars": "View the full fleet (20)",
+    "fleetCta": "See prices"
   },
   "sahara": {
     "eyebrow": "Signature trip",

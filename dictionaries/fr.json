@@ -62,7 +62,7 @@
           {
             "id": "suv",
             "name": "Location de SUV",
-            "text": "SUV neufs, comme l'Audi Q5.",
+            "text": "Des SUV pour tous les budgets, de la Dacia Duster à l'Audi Q5.",
             "price": "Dès 45 € / jour"
           },
           {
@@ -119,7 +119,9 @@
           }
         ]
       }
-    ]
+    ],
+    "moreCars": "Voir toute la flotte (20)",
+    "fleetCta": "Voir les tarifs"
   },
   "sahara": {
     "eyebrow": "Voyage signature",

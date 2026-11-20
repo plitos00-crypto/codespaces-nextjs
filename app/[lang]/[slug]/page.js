@@ -54,11 +54,11 @@ function Check() {
   );
 }
 
-function Arch({ src }) {
+function Arch({ src, wide }) {
   return (
-    <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-t-full border border-champagne/50 bg-bordeaux-dark">
+    <div className={`relative mx-auto w-full overflow-hidden border border-champagne/50 bg-bordeaux-dark ${wide && src ? "aspect-[4/3] max-w-xl shadow-[0_40px_70px_-30px_rgba(0,0,0,0.8)]" : "aspect-[3/4] max-w-sm rounded-t-full"}`}>
       {src ? (
-        <Image src={src} alt="" fill priority sizes="(min-width: 1024px) 380px, 80vw" className="object-cover" />
+        <Image src={src} alt="" fill priority sizes="(min-width: 1024px) 560px, 90vw" className="object-cover" />
       ) : (
         <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMax slice" className="h-full w-full" aria-hidden="true" focusable="false">
           <defs>
@@ -77,6 +77,7 @@ function Arch({ src }) {
         </svg>
       )}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
+      {wide && src ? <div aria-hidden="true" className="pointer-events-none absolute inset-3 border border-champagne/30" /> : null}
     </div>
   );
 }
@@ -169,7 +170,7 @@ export default async function ServicePage({ params }) {
               </Link>
             </div>
           </div>
-          <Arch src={def.image} />
+          <Arch src={def.image} wide={slug === "car-rental-marrakech"} />
         </div>
       </section>
 
