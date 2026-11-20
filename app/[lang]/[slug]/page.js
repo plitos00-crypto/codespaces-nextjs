@@ -82,6 +82,27 @@ function Arch({ src, wide }) {
   );
 }
 
+function Showroom({ src, label, price, note }) {
+  const mask = "[mask-image:radial-gradient(ellipse_72%_68%_at_50%_50%,#000_42%,transparent_78%)] [-webkit-mask-image:radial-gradient(ellipse_72%_68%_at_50%_50%,#000_42%,transparent_78%)]";
+  return (
+    <div className="relative mx-auto w-full lg:-mr-16 lg:w-[calc(100%+4rem)]">
+      <div className={`relative aspect-[4/3] ${mask}`}>
+        <Image src={src} alt="" fill priority sizes="(min-width: 1024px) 640px, 92vw" className="object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 bg-bordeaux/35 mix-blend-multiply" />
+      </div>
+      {price ? (
+        <div className="absolute bottom-2 left-4 border border-champagne/50 bg-ink/70 px-5 py-3 text-white backdrop-blur-sm sm:left-10">
+          {label ? <p className="text-[10px] uppercase tracking-[0.35em] text-champagne/80">{label}</p> : null}
+          <p className="mt-1 flex items-baseline gap-2">
+            <span className="font-display text-3xl text-champagne">{price}</span>
+            <span className="text-[11px] uppercase tracking-[0.2em] text-white/70">{note}</span>
+          </p>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export default async function ServicePage({ params }) {
   const { lang, slug } = await params;
   const def = PAGES.find((p) => p.slug === slug);
@@ -97,6 +118,7 @@ export default async function ServicePage({ params }) {
   const priceLabel = def.sahara ? null : p.priceLabel;
   const message = `${dict.contact.message} ${p.title}`;
   const others = PAGES.filter((x) => x.slug !== slug);
+  const wideHero = slug === "car-rental-marrakech" && Boolean(def.image);
 
   const base = siteConfig.url.replace(/\/$/, "");
   const jsonLd = {
@@ -137,7 +159,7 @@ export default async function ServicePage({ params }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_30%,rgba(122,31,61,0.6),transparent_62%)]"
         />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className={`relative mx-auto grid max-w-6xl items-center gap-14 ${wideHero ? "lg:grid-cols-[0.9fr_1.1fr]" : "lg:grid-cols-[1.2fr_0.8fr]"}`}>
           <div>
             <nav aria-label="Breadcrumb" className="text-[11px] uppercase tracking-[0.25em] text-white/55">
               <ol className="flex flex-wrap items-center gap-2">
@@ -170,7 +192,11 @@ export default async function ServicePage({ params }) {
               </Link>
             </div>
           </div>
-          <Arch src={def.image} wide={slug === "car-rental-marrakech"} />
+          {wideHero ? (
+            <Showroom src={def.image} label={p.priceLabel} price={p.price} note={p.priceNote} />
+          ) : (
+            <Arch src={def.image} />
+          )}
         </div>
       </section>
 
