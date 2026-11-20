@@ -7,6 +7,7 @@ import { PAGES, getPageContent } from "../../../lib/pages";
 import CtaButton from "../../../components/CtaButton";
 import Reveal from "../../../components/Reveal";
 import Icon from "../../../components/Icons";
+import carHero from "../../../lib/car-hero.json";
 import FleetGrid from "../../../components/FleetGrid";
 import { FLEET } from "../../../lib/fleet";
 import { getFleetUi } from "../../../lib/fleet-ui";
@@ -82,16 +83,18 @@ function Arch({ src, wide }) {
   );
 }
 
-function Showroom({ src, label, price, note }) {
+function CarStage({ src, w, h, ghost, label, price, note }) {
   return (
-    <div className="relative mx-auto mb-8 w-full max-w-xl lg:max-w-none">
-      <div aria-hidden="true" className="absolute -bottom-4 -right-4 h-full w-full border border-champagne/60" />
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#d9d9d9]">
-        <Image src={src} alt="" fill priority sizes="(min-width: 1024px) 560px, 92vw" className="object-cover" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent" />
-      </div>
+    <div className="relative mx-auto w-full max-w-2xl pb-10 lg:-mr-12 lg:max-w-none">
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[46%] h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(ellipse_at_50%_50%,rgba(230,208,161,0.26)_0%,rgba(122,31,61,0.5)_38%,transparent_68%)]" />
+      <p aria-hidden="true" className="pointer-events-none absolute -top-2 left-0 select-none whitespace-nowrap font-display text-[clamp(3.5rem,9vw,8rem)] uppercase leading-none tracking-[0.04em] text-transparent [-webkit-text-stroke:1px_rgba(230,208,161,0.28)]">
+        {ghost}
+      </p>
+      <div aria-hidden="true" className="absolute bottom-[14%] left-[8%] right-[8%] h-8 rounded-[50%] bg-black/70 blur-2xl" />
+      <div aria-hidden="true" className="absolute bottom-[12%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-champagne/50 to-transparent" />
+      <Image src={src} alt="" width={w} height={h} priority sizes="(min-width: 1024px) 680px, 94vw" className="car-in relative h-auto w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]" />
       {price ? (
-        <div className="absolute -bottom-6 left-6 bg-bordeaux px-6 py-4 text-white shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)]">
+        <div className="absolute bottom-0 left-4 bg-bordeaux px-6 py-4 text-white shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)] sm:left-10">
           {label ? <p className="text-[10px] uppercase tracking-[0.35em] text-champagne/80">{label}</p> : null}
           <p className="mt-1 flex items-baseline gap-2">
             <span className="font-display text-3xl text-champagne">{price}</span>
@@ -118,7 +121,7 @@ export default async function ServicePage({ params }) {
   const priceLabel = def.sahara ? null : p.priceLabel;
   const message = `${dict.contact.message} ${p.title}`;
   const others = PAGES.filter((x) => x.slug !== slug);
-  const wideHero = slug === "car-rental-marrakech" && Boolean(def.image);
+  const wideHero = slug === "car-rental-marrakech" && Boolean(carHero.src);
 
   const base = siteConfig.url.replace(/\/$/, "");
   const jsonLd = {
@@ -193,7 +196,7 @@ export default async function ServicePage({ params }) {
             </div>
           </div>
           {wideHero ? (
-            <Showroom src={def.image} label={p.priceLabel} price={p.price} note={p.priceNote} />
+            <CarStage src={carHero.src} w={carHero.w} h={carHero.h} ghost={p.nav} label={p.priceLabel} price={p.price} note={p.priceNote} />
           ) : (
             <Arch src={def.image} />
           )}
