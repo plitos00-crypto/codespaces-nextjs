@@ -18,10 +18,11 @@ export default function HeaderBar({ lang, locales, nav, message }) {
   const [current, setCurrent] = useState("");
   const bar = useRef(null);
   const pathname = usePathname();
-  const hrefFor = (id) => (id === "events" ? `/${lang}/events` : pathname === `/${lang}` ? `#${id}` : `/${lang}#${id}`);
+  const hrefFor = (id) => (id === "events" || id === "experiences" ? `/${lang}/${id}` : pathname === `/${lang}` ? `#${id}` : `/${lang}#${id}`);
 
   const links = [
     ["events", nav.events],
+    ["experiences", nav.experiences],
     ["services", nav.services],
     ["sahara", nav.sahara],
     ["contact", nav.contact],
@@ -118,7 +119,7 @@ export default function HeaderBar({ lang, locales, nav, message }) {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-10 md:flex">
+          <nav className="hidden items-center gap-6 lg:gap-9 md:flex">
             {links.map(([id, label]) => (
               <a
                 key={id}

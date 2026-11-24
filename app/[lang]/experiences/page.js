@@ -5,7 +5,13 @@ import { siteConfig } from "../../../lib/config";
 import { EXCURSIONS } from "../../../lib/experiences-a";
 import { CITIES, CITIES_INTRO, CITIES_NOTE, DINING, DINING_NOTE, ACTIVITIES, ACTIVITIES_INTRO, PRACTICAL } from "../../../lib/experiences-b";
 import CtaButton from "../../../components/CtaButton";
+import Image from "next/image";
 import Reveal from "../../../components/Reveal";
+import { EXC_FR } from "../../../lib/exp-fr-a";
+import { FR_B } from "../../../lib/exp-fr-b";
+import { EXC_ES } from "../../../lib/exp-es-a";
+import { ES_B } from "../../../lib/exp-es-b";
+import expImages from "../../../lib/exp-images.json";
 
 const UI = {
   fr: { home: "Accueil", eyebrow: "Expériences", title: "Marrakech & Maroc : expériences sur mesure", intro: "Découvrez le Maroc à votre rythme, de la médina de Marrakech au Haut Atlas, de la côte atlantique aux quatre villes impériales. Les itinéraires ci-dessous sont des points de départ pour des expériences privées et sur mesure.", tabs: ["Excursions", "Villes impériales", "Tables", "À Marrakech"], exc: "Excursions depuis Marrakech", cities: "Les villes impériales, à votre façon", dining: "Restaurants par ville impériale", act: "Activités à Marrakech", ask: "Me renseigner", en: "Contenu détaillé disponible en anglais pour le moment.", ctaTitle: "Composons votre programme", ctaText: "Dites-nous vos dates et vos envies : nous revenons vers vous avec une proposition sur mesure.", cta: "Planifier mon voyage", form: "Remplir le formulaire", note: "Bon à savoir", options: "Sur demande" },
@@ -14,6 +20,7 @@ const UI = {
 };
 
 const pad = (n) => String(n).padStart(2, "0");
+const QUOTE = { fr: "Sur devis", en: "Quote on request", es: "A presupuestar" };
 const LOCALES = { fr: "fr_FR", en: "en_US", es: "es_ES" };
 const ANCHORS = ["excursions", "cities", "dining", "activities"];
 
@@ -30,8 +37,8 @@ export async function generateMetadata({ params }) {
     metadataBase: new URL(siteConfig.url),
     title,
     description,
-    robots: { index: lang === "en", follow: true },
-    alternates: { canonical: `/${lang}/experiences` },
+    robots: { index: true, follow: true },
+    alternates: { canonical: `/${lang}/experiences`, languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}/experiences`])), "x-default": "/fr/experiences" } },
     openGraph: { title, description, type: "website", siteName: "BE HERITAGE", url: `/${lang}/experiences`, locale: LOCALES[lang], images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
   };
 }
@@ -50,6 +57,25 @@ export default async function ExperiencesPage({ params }) {
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const u = UI[lang];
+  const T = lang === "fr" ? FR_B : lang === "es" ? ES_B : null;
+  const EXC = EXCURSIONS.map((x) => ({ ...x, ...((lang === "fr" ? EXC_FR : lang === "es" ? EXC_ES : {})[x.id] || {}) }));
+  const CIT = CITIES.map((c) => ({ ...c, ...(T ? T.cities[c.name] : {}) }));
+  const DIN = DINING.map((c) => ({ ...c, ...(T ? T.dining[c.name] : {}) }));
+  const ACT = ACTIVITIES.map((a) => ({ ...a, ...(T ? T.act[a.id] : {}) }));
+  const citiesIntro = T ? T.citiesIntro : CITIES_INTRO;
+  const citiesNote = T ? T.citiesNote : CITIES_NOTE;
+  const diningNote = T ? T.diningNote : DINING_NOTE;
+  const actIntro = T ? T.actIntro : ACTIVITIES_INTRO;
+  const practical = T ? T.practical : PRACTICAL;
+  const have = expImages.ids;
+  const photo = (id, cls = "") =>
+    have.includes(id) ? (
+      <Image src={`/images/exp/${id}.webp`} alt="" fill loading="lazy" sizes="(min-width: 1024px) 400px, 100vw" className={`object-cover ${cls}`} />
+    ) : (
+      <div className="absolute inset-0 bg-gradient-to-br from-bordeaux-dark via-bordeaux to-bordeaux-dark">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="h-full w-full opacity-30"><path d="M28 100V56a22 22 0 0 1 44 0v44" fill="none" stroke="#e6d0a1" strokeWidth="0.5" /><path d="M37 100V58a13 13 0 0 1 26 0v42" fill="none" stroke="#e6d0a1" strokeWidth="0.5" /></svg>
+      </div>
+    );
   const msg = (x) => `${dict.contact.message} ${x}`;
   const outline = "inline-flex min-h-12 w-full items-center justify-center border border-champagne px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] text-champagne transition-colors hover:bg-champagne hover:text-ink sm:w-auto";
 
@@ -67,7 +93,6 @@ export default async function ExperiencesPage({ params }) {
           </nav>
           <h1 className="mt-8 max-w-4xl font-display text-[length:clamp(2.2rem,5vw,4.6rem)] leading-[1.05] tracking-[-0.02em]">{u.title}</h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">{u.intro}</p>
-          {u.en ? <p className="mt-4 text-xs uppercase tracking-[0.2em] text-champagne/80">{u.en}</p> : null}
           <ul className="mt-10 flex flex-wrap gap-3">
             {u.tabs.map((t, i) => (
               <li key={t}>
@@ -78,21 +103,23 @@ export default async function ExperiencesPage({ params }) {
         </div>
       </section>
 
-      <section id="excursions" lang="en" className="scroll-mt-20 bg-white px-6 py-24">
+      <section id="excursions" className="scroll-mt-20 bg-white px-6 py-24">
         <div className="mx-auto max-w-4xl">
           <Reveal><h2 className="font-display text-3xl md:text-5xl">{u.exc}</h2></Reveal>
           <div className="mt-12 border-t border-champagne">
-            {EXCURSIONS.map((x, i) => (
+            {EXC.map((x, i) => (
               <details key={x.id} id={x.id} className="group scroll-mt-24 border-b border-champagne">
                 <summary className="flex cursor-pointer list-none items-center gap-5 py-7 marker:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux [&::-webkit-details-marker]:hidden">
                   <span className="font-display text-3xl text-bordeaux/30">{pad(i + 1)}</span>
                   <span className="flex-1">
                     <span className="block font-display text-2xl leading-snug md:text-3xl">{x.title}</span>
                     <span className="mt-1 block text-[11px] uppercase tracking-[0.22em] text-bordeaux">{x.tag}</span>
+                    <span className="mt-1 block text-[11px] uppercase tracking-[0.22em] text-ink/50">{QUOTE[lang]}</span>
                   </span>
                   <Plus />
                 </summary>
                 <div className="pb-10 pl-0 md:pl-14">
+                  <div className="relative mb-6 aspect-[16/9] overflow-hidden bg-bordeaux-dark">{photo(x.id)}</div>
                   <p className="leading-relaxed text-ink/75">{x.intro}</p>
                   {x.paras ? x.paras.map((p) => <p key={p} className="mt-4 leading-relaxed text-ink/70">{p}</p>) : null}
                   {x.steps ? (
@@ -118,15 +145,16 @@ export default async function ExperiencesPage({ params }) {
         </div>
       </section>
 
-      <section id="cities" lang="en" className="scroll-mt-20 bg-champagne-light/35 px-6 py-24">
+      <section id="cities" className="scroll-mt-20 bg-champagne-light/35 px-6 py-24">
         <div className="mx-auto max-w-6xl">
           <Reveal className="max-w-3xl">
             <h2 className="font-display text-3xl md:text-5xl">{u.cities}</h2>
-            <p className="mt-5 leading-relaxed text-ink/70">{CITIES_INTRO}</p>
+            <p className="mt-5 leading-relaxed text-ink/70">{citiesIntro}</p>
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {CITIES.map((c) => (
+            {CIT.map((c) => (
               <article key={c.name} className="border border-champagne/60 bg-white p-8">
+                <div className="relative -mx-8 -mt-8 mb-6 aspect-[16/9] overflow-hidden bg-bordeaux-dark">{photo(c.name.toLowerCase())}</div>
                 <h3 className="font-display text-3xl text-bordeaux">{c.name}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink/65">{c.intro}</p>
                 <ul className="mt-6 space-y-4 border-t border-champagne pt-6">
@@ -141,19 +169,19 @@ export default async function ExperiencesPage({ params }) {
               </article>
             ))}
           </div>
-          <p className="mt-8 max-w-3xl text-xs leading-relaxed text-ink/55">{CITIES_NOTE}</p>
+          <p className="mt-8 max-w-3xl text-xs leading-relaxed text-ink/55">{citiesNote}</p>
         </div>
       </section>
 
-      <section id="dining" lang="en" className="relative scroll-mt-20 overflow-hidden bg-ink px-6 py-24 text-white">
+      <section id="dining" className="relative scroll-mt-20 overflow-hidden bg-ink px-6 py-24 text-white">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(122,31,61,0.4),transparent_60%)]" />
         <div className="relative mx-auto max-w-6xl">
           <Reveal className="max-w-3xl">
             <h2 className="font-display text-3xl text-champagne md:text-5xl">{u.dining}</h2>
-            <p className="mt-5 text-sm leading-relaxed text-white/60">{DINING_NOTE}</p>
+            <p className="mt-5 text-sm leading-relaxed text-white/60">{diningNote}</p>
           </Reveal>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            {DINING.map((c) => (
+            {DIN.map((c) => (
               <article key={c.name} className="border border-champagne/25 bg-white/[0.03] p-8">
                 <h3 className="font-display text-3xl text-champagne">{c.name}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-white/60">{c.intro}</p>
@@ -172,15 +200,16 @@ export default async function ExperiencesPage({ params }) {
         </div>
       </section>
 
-      <section id="activities" lang="en" className="scroll-mt-20 bg-white px-6 py-24">
+      <section id="activities" className="scroll-mt-20 bg-white px-6 py-24">
         <div className="mx-auto max-w-6xl">
           <Reveal className="max-w-3xl">
             <h2 className="font-display text-3xl md:text-5xl">{u.act}</h2>
-            <p className="mt-5 leading-relaxed text-ink/70">{ACTIVITIES_INTRO}</p>
+            <p className="mt-5 leading-relaxed text-ink/70">{actIntro}</p>
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {ACTIVITIES.map((a, i) => (
+            {ACT.map((a, i) => (
               <article key={a.id} id={a.id} className="scroll-mt-24 flex flex-col border border-champagne/60 bg-white p-8 transition-shadow duration-500 hover:shadow-[0_28px_50px_-22px_rgba(122,31,61,0.35)]">
+                <div className="relative -mx-8 -mt-8 mb-6 aspect-[16/10] overflow-hidden bg-bordeaux-dark">{photo(a.id)}</div>
                 <span className="font-display text-4xl text-bordeaux/25">{pad(i + 1)}</span>
                 <h3 className="mt-4 font-display text-2xl">{a.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink/65">{a.text}</p>
@@ -193,7 +222,7 @@ export default async function ExperiencesPage({ params }) {
               </article>
             ))}
           </div>
-          <p lang="en" className="mt-10 max-w-3xl text-xs leading-relaxed text-ink/55">{PRACTICAL}</p>
+          <p className="mt-10 max-w-3xl text-xs leading-relaxed text-ink/55">{practical}</p>
         </div>
       </section>
 
