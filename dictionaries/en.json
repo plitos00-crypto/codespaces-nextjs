@@ -101,6 +101,11 @@
             "id": "tours",
             "name": "Guided city tours",
             "text": "Discover Marrakech and Morocco with a guide."
+          },
+          {
+            "id": "living",
+            "name": "Moroccan living",
+            "text": "Spa and hammam, cooking class, pottery and ceramic painting."
           }
         ]
       },

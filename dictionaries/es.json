@@ -101,6 +101,11 @@
             "id": "tours",
             "name": "Visitas guiadas por la ciudad",
             "text": "Descubra Marrakech y Marruecos con un guía."
+          },
+          {
+            "id": "living",
+            "name": "Arte de vivir marroquí",
+            "text": "Spa y hammam, clase de cocina, cerámica y pintura sobre cerámica."
           }
         ]
       },
