@@ -43,7 +43,8 @@ function Card({ item, number, dict, ask, lang }) {
   const src = IMAGES[item.id];
   const CARS = ["suv", "city", "vip", "drivers"];
   const carsHref = CARS.includes(item.id) ? `/${lang}/car-rental-marrakech#fleet` : null;
-  const eventsHref = item.id === "events" ? `/${lang}/events` : carsHref;
+  const expHref = { excursions: "experiences", tours: "experiences", agafay: "experiences#agafay" }[item.id];
+  const eventsHref = item.id === "events" ? `/${lang}/events` : carsHref || (expHref ? `/${lang}/${expHref}` : null);
   const href = eventsHref || whatsappLink(`${dict.contact.message} ${item.name}`);
   const external = !eventsHref && href.startsWith("http");
 

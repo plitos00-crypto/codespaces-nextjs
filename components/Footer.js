@@ -35,6 +35,11 @@ export default function Footer({ dict, lang }) {
                 {dict.nav.events}
               </Link>
             </li>
+            <li>
+              <Link href={`/${lang}/experiences`} className={link}>
+                {dict.nav.experiences}
+              </Link>
+            </li>
             {PAGES.map((pg) => (
               <li key={pg.slug}>
                 <Link href={`/${lang}/${pg.slug}`} className={link}>
