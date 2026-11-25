@@ -5,6 +5,17 @@ import partners from "../lib/partners-images.json";
 
 const have = (partners && partners.ids) || [];
 
+function Plate({ h }) {
+  return (
+    <span className={`flex h-full w-full flex-col items-center justify-center px-5 text-center ${h.dark ? "text-champagne" : "text-ink"}`}>
+      <span aria-hidden="true" className="h-px w-8 bg-current opacity-40" />
+      <span className="mt-3 font-display text-xl leading-tight md:text-2xl">{h.short}</span>
+      <span className="mt-2 text-[9px] uppercase tracking-[0.25em] opacity-60">{h.sub}</span>
+      <span aria-hidden="true" className="mt-3 h-px w-8 bg-current opacity-40" />
+    </span>
+  );
+}
+
 export default function Partners({ dict }) {
   const p = dict.partners;
   return (
@@ -42,13 +53,7 @@ export default function Partners({ dict }) {
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   ) : (
-                    <span
-                      className={`flex h-full w-full items-center justify-center px-6 text-center font-display text-base leading-snug md:text-lg ${
-                        h.dark ? "text-champagne" : "text-ink"
-                      }`}
-                    >
-                      {h.name}
-                    </span>
+                    <Plate h={h} />
                   )}
                 </div>
                 <span className="mt-4 text-[11px] uppercase tracking-[0.2em] text-ink/55">{h.name}</span>
