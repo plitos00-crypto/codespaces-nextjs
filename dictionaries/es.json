@@ -228,5 +228,11 @@
       }
     ],
     "cta": "Empezar mi solicitud"
+  },
+  "partners": {
+    "eyebrow": "Nuestros socios",
+    "title": "Colaboramos con los mejores",
+    "text": "Direcciones excepcionales, elegidas con cuidado para sus estancias y eventos.",
+    "hotels": "Hoteles"
   }
 }

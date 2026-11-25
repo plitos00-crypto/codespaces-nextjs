@@ -228,5 +228,11 @@
       }
     ],
     "cta": "Start my request"
+  },
+  "partners": {
+    "eyebrow": "Our partners",
+    "title": "Trusted by leading hotels",
+    "text": "Exceptional addresses, carefully chosen for your stays and events.",
+    "hotels": "Hotels"
   }
 }
