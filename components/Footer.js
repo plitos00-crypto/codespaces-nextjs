@@ -100,7 +100,8 @@ export default function Footer({ dict, lang }) {
 
       <div className="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-champagne/15 pt-6 text-xs text-white/45 md:flex-row">
         <p>
-          © {new Date().getFullYear()} BE HERITAGE · {siteConfig.owner}
+          © {new Date().getFullYear()} {siteConfig.legalName} · {siteConfig.owner}
+          <span className="block text-[11px] text-white/35 md:inline md:before:content-['·'] md:before:mx-2">RC {siteConfig.rc} · ICE {siteConfig.ice}</span>
         </p>
         <p>{dict.footer.rights}</p>
       </div>

@@ -7,6 +7,8 @@ export default function JsonLd() {
     name: c.name,
     url: c.url,
     telephone: c.phone,
+    email: c.email,
+    legalName: c.legalName,
     founder: { "@type": "Person", name: c.owner },
     address: {
       "@type": "PostalAddress",
