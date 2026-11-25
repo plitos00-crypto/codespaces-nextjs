@@ -233,6 +233,12 @@
     "eyebrow": "Nos partenaires",
     "title": "Ils collaborent avec nous",
     "text": "Des adresses d’exception, choisies avec soin pour vos séjours et vos événements.",
-    "hotels": "Hôtels"
+    "hotels": "Hôtels",
+    "embassies": "Ambassades"
+  },
+  "achievements": {
+    "eyebrow": "Nos réalisations",
+    "title": "Des événements qui ont marqué Marrakech",
+    "text": "Quelques-uns des grands rendez-vous auxquels nous avons contribué."
   }
 }

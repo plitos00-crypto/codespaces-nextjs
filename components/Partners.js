@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Reveal from "./Reveal";
-import { HOTELS } from "../lib/partners";
+import { HOTELS, EMBASSIES } from "../lib/partners";
 import partners from "../lib/partners-images.json";
 
 const have = (partners && partners.ids) || [];
@@ -16,7 +16,42 @@ function Plate({ h }) {
   );
 }
 
-export default function Partners({ dict }) {
+
+function Flag({ id }) {
+  const f = {
+    uae: (<><rect width="60" height="40" fill="#fff" /><rect width="60" height="13.4" fill="#00732f" /><rect y="26.6" width="60" height="13.4" fill="#000" /><rect width="15" height="40" fill="#ce1126" /></>),
+    qatar: (<><rect width="60" height="40" fill="#8a1538" /><path d="M0 0h18l-6 3.3 6 3.3-6 3.3 6 3.3-6 3.3 6 3.3-6 3.3 6 3.3-6 3.3 6 3.3L18 40H0z" fill="#fff" /></>),
+    ksa: (<><rect width="60" height="40" fill="#006c35" /><rect x="14" y="27" width="32" height="2" fill="#fff" /><rect x="16" y="12" width="28" height="3" fill="#fff" opacity=".85" /></>),
+    france: (<><rect width="20" height="40" fill="#0055a4" /><rect x="20" width="20" height="40" fill="#fff" /><rect x="40" width="20" height="40" fill="#ef4135" /></>),
+    usa: (<><rect width="60" height="40" fill="#fff" />{[0, 1, 2, 3, 4, 5, 6].map((i) => (<rect key={i} y={i * 6.15} width="60" height="3.08" fill="#b22234" />))}<rect width="26" height="21.5" fill="#3c3b6e" /></>),
+  };
+  return (
+    <svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="h-full w-full">{f[id]}</svg>
+  );
+}
+
+export function Embassies({ dict, lang }) {
+  return (
+    <Reveal delay={0.1}>
+      <h3 className="mt-20 flex items-center gap-5 text-[11px] font-medium uppercase tracking-[0.35em] text-bordeaux">
+        {dict.partners.embassies}
+        <span aria-hidden="true" className="h-px flex-1 bg-champagne" />
+      </h3>
+      <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 md:grid-cols-5">
+        {EMBASSIES.map((e) => (
+          <li key={e.id} className="flex flex-col items-center text-center">
+            <div className="aspect-square w-full max-w-[140px] overflow-hidden rounded-full ring-1 ring-champagne shadow-[0_18px_30px_-18px_rgba(122,31,61,0.45)]">
+              <Flag id={e.id} />
+            </div>
+            <span className="mt-4 font-display text-lg">{e.name[lang]}</span>
+          </li>
+        ))}
+      </ul>
+    </Reveal>
+  );
+}
+
+export default function Partners({ dict, lang }) {
   const p = dict.partners;
   return (
     <section className="relative overflow-hidden bg-champagne-light/35 px-6 py-24">
@@ -61,6 +96,7 @@ export default function Partners({ dict }) {
             ))}
           </ul>
         </Reveal>
+        <Embassies dict={dict} lang={lang} />
       </div>
     </section>
   );

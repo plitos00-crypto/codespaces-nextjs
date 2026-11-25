@@ -233,6 +233,12 @@
     "eyebrow": "Our partners",
     "title": "Trusted by leading hotels",
     "text": "Exceptional addresses, carefully chosen for your stays and events.",
-    "hotels": "Hotels"
+    "hotels": "Hotels",
+    "embassies": "Embassies"
+  },
+  "achievements": {
+    "eyebrow": "Our achievements",
+    "title": "Events that marked Marrakech",
+    "text": "A few of the major events we have contributed to."
   }
 }

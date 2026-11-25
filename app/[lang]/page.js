@@ -9,6 +9,7 @@ import Sahara from "../../components/Sahara";
 import Reviews from "../../components/Reviews";
 import HowItWorks from "../../components/HowItWorks";
 import Partners from "../../components/Partners";
+import Achievements from "../../components/Achievements";
 import Contact from "../../components/Contact";
 
 export default async function Home({ params }) {
@@ -26,7 +27,8 @@ export default async function Home({ params }) {
         <Sahara dict={dict} lang={lang} />
         <Reviews dict={dict} />
         <HowItWorks dict={dict} />
-        <Partners dict={dict} />
+        <Partners dict={dict} lang={lang} />
+        <Achievements dict={dict} />
         <Contact dict={dict} />
       </RoadTrip>
     </main>
