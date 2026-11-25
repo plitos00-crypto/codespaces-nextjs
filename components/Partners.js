@@ -17,16 +17,15 @@ function Plate({ h }) {
 }
 
 
+const FLAG_FILES = { uae: "ae", qatar: "qa", ksa: "sa", france: "fr", usa: "us" };
+
 function Flag({ id }) {
-  const f = {
-    uae: (<><rect width="60" height="40" fill="#fff" /><rect width="60" height="13.4" fill="#00732f" /><rect y="26.6" width="60" height="13.4" fill="#000" /><rect width="15" height="40" fill="#ce1126" /></>),
-    qatar: (<><rect width="60" height="40" fill="#8a1538" /><path d="M0 0h18l-6 3.3 6 3.3-6 3.3 6 3.3-6 3.3 6 3.3-6 3.3 6 3.3-6 3.3 6 3.3L18 40H0z" fill="#fff" /></>),
-    ksa: (<><rect width="60" height="40" fill="#006c35" /><rect x="14" y="27" width="32" height="2" fill="#fff" /><rect x="16" y="12" width="28" height="3" fill="#fff" opacity=".85" /></>),
-    france: (<><rect width="20" height="40" fill="#0055a4" /><rect x="20" width="20" height="40" fill="#fff" /><rect x="40" width="20" height="40" fill="#ef4135" /></>),
-    usa: (<><rect width="60" height="40" fill="#fff" />{[0, 1, 2, 3, 4, 5, 6].map((i) => (<rect key={i} y={i * 6.15} width="60" height="3.08" fill="#b22234" />))}<rect width="26" height="21.5" fill="#3c3b6e" /></>),
-  };
   return (
-    <svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="h-full w-full">{f[id]}</svg>
+    <span className="relative block h-full w-full">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/images/flags/${FLAG_FILES[id]}.svg`} alt="" loading="lazy" className="h-full w-full object-cover" />
+      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-white/25 via-transparent to-black/30" />
+    </span>
   );
 }
 
