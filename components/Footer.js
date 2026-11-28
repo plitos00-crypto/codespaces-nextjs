@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LIVING } from "../lib/living";
+import { LIFE } from "../lib/lifestyle";
 import { PAGES, getPageContent } from "../lib/pages";
 import logo from "../lib/logo.json";
 import { siteConfig } from "../lib/config";
@@ -44,6 +45,11 @@ export default function Footer({ dict, lang }) {
             <li>
               <Link href={`/${lang}/moroccan-living`} className={link}>
                 {LIVING[lang].nav}
+              </Link>
+            </li>
+            <li>
+              <Link href={`/${lang}/lifestyle-management`} className={link}>
+                {LIFE[lang].nav}
               </Link>
             </li>
             {PAGES.map((pg) => (
