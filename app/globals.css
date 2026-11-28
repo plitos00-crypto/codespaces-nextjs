@@ -58,3 +58,6 @@ html.lenis body {
 }
 .car-in { animation: car-in 1.4s cubic-bezier(.16,1,.3,1) both; }
 @media (prefers-reduced-motion: reduce) { .car-in { animation: none; } }
+
+/* Route derriere le contenu : les sections passent au-dessus de la couche du trace */
+.road-layer > section { position: relative; z-index: 2; }

@@ -205,7 +205,7 @@ export default function RoadTrip({ children }) {
   }, [geo]);
 
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className="road-layer relative">
       {children}
 
       {geo ? (
@@ -215,7 +215,7 @@ export default function RoadTrip({ children }) {
           width={geo.W}
           height={geo.H}
           viewBox={`0 0 ${geo.W} ${geo.H}`}
-          className="pointer-events-none absolute left-0 top-0 z-30"
+          className="pointer-events-none absolute left-0 top-0 z-[1]"
         >
           <path
             ref={baseRef}

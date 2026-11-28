@@ -20,7 +20,7 @@ export default async function Home({ params }) {
   return (
     <main>
       <RoadTrip>
-        <Hero dict={dict} />
+        <Hero dict={dict} lang={lang} />
         <MoroccoMap dict={dict} />
         <EventsTeaser dict={dict} lang={lang} />
         <Services dict={dict} lang={lang} />
