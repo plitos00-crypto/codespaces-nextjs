@@ -4,7 +4,7 @@ import { PAGES } from "../lib/pages";
 
 export default function sitemap() {
   const base = siteConfig.url.replace(/\/$/, "");
-  const suffixes = ["", "/events", "/moroccan-living", "/lifestyle-management", "/private-aviation", "/restaurants", ...PAGES.map((p) => `/${p.slug}`)];
+  const suffixes = ["", "/events", "/moroccan-living", "/lifestyle-management", "/private-aviation", "/restaurants", "/hotels", ...PAGES.map((p) => `/${p.slug}`)];
   return suffixes.flatMap((suffix) =>
     locales.map((lang) => ({
       url: `${base}/${lang}${suffix}`,
