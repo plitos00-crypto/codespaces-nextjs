@@ -6,6 +6,8 @@ import { whatsappLink } from "../lib/config";
 // Images des cartes : ajoutez "id-du-service": "/images/fichier.jpg"
 // ids : jets, charter, suv, city, vip, drivers, agafay, excursions, tours, hotels, restaurants, events, concierge
 const IMAGES = {
+  restaurants: "/images/resto/01-t.webp",
+
   jets: "/images/aviation/cabin1.webp",
   charter: "/images/aviation/ground.webp",
 
@@ -46,7 +48,7 @@ function Card({ item, number, dict, ask, lang }) {
   const src = IMAGES[item.id];
   const CARS = ["suv", "city", "vip", "drivers"];
   const carsHref = CARS.includes(item.id) ? `/${lang}/car-rental-marrakech#fleet` : null;
-  const expHref = { excursions: "experiences", tours: "experiences", agafay: "experiences#agafay", living: "moroccan-living", concierge: "lifestyle-management", jets: "private-aviation", charter: "private-aviation" }[item.id];
+  const expHref = { excursions: "experiences", tours: "experiences", agafay: "experiences#agafay", living: "moroccan-living", concierge: "lifestyle-management", restaurants: "restaurants", jets: "private-aviation", charter: "private-aviation" }[item.id];
   const eventsHref = item.id === "events" ? `/${lang}/events` : carsHref || (expHref ? `/${lang}/${expHref}` : null);
   const href = eventsHref || whatsappLink(`${dict.contact.message} ${item.name}`);
   const external = !eventsHref && href.startsWith("http");
