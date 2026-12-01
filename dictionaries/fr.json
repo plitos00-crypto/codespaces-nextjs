@@ -111,6 +111,11 @@
             "id": "hammam",
             "name": "Hammam et massage",
             "text": "Rituel de hammam traditionnel marocain suivi d’un massage apaisant."
+          },
+          {
+            "id": "balloon",
+            "name": "Vol en montgolfière",
+            "text": "Une expérience organisée de A à Z au-dessus des paysages de Marrakech."
           }
         ]
       },

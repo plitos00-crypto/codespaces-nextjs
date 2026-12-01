@@ -111,6 +111,11 @@
             "id": "hammam",
             "name": "Hammam y masaje",
             "text": "Un ritual de hammam marroquí tradicional seguido de un masaje relajante."
+          },
+          {
+            "id": "balloon",
+            "name": "Vuelo en globo",
+            "text": "Una experiencia organizada de principio a fin sobre los paisajes de Marrakech."
           }
         ]
       },

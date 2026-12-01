@@ -111,6 +111,11 @@
             "id": "hammam",
             "name": "Hammam & massage",
             "text": "A traditional Moroccan hammam ritual followed by a soothing massage."
+          },
+          {
+            "id": "balloon",
+            "name": "Hot air balloon flight",
+            "text": "An experience arranged from start to finish above the landscapes of Marrakech."
           }
         ]
       },
