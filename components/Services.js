@@ -11,6 +11,8 @@ const IMAGES = {
   tours: "/images/exp/medina.webp",
   agafay: "/images/exp/agafay.webp",
   hammam: "/images/hammam/01.webp",
+  living: "/images/living/hero.webp",
+  balloon: "/images/pages/balloon-card.webp",
   hotels: "/images/hotels/02-t.webp",
 
   restaurants: "/images/resto/01-t.webp",
