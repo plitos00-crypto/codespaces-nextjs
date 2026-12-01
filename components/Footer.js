@@ -5,6 +5,7 @@ import { LIFE } from "../lib/lifestyle";
 import { AV } from "../lib/aviation";
 import { RESTO } from "../lib/resto";
 import { HOTEL } from "../lib/hotels";
+import { HAMMAM } from "../lib/hammam";
 import { PAGES, getPageContent } from "../lib/pages";
 import logo from "../lib/logo.json";
 import { siteConfig } from "../lib/config";
@@ -68,6 +69,11 @@ export default function Footer({ dict, lang }) {
             <li>
               <Link href={`/${lang}/hotels`} className={link}>
                 {HOTEL[lang].nav}
+              </Link>
+            </li>
+            <li>
+              <Link href={`/${lang}/hammam`} className={link}>
+                {HAMMAM[lang].nav}
               </Link>
             </li>
             {PAGES.map((pg) => (

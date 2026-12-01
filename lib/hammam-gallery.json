@@ -1,0 +1,28 @@
+{
+ "items": [
+  {
+   "f": "/images/hammam/01.webp",
+   "t": "/images/hammam/01-t.webp",
+   "w": 1600,
+   "h": 1194,
+   "tw": 640,
+   "th": 478
+  },
+  {
+   "f": "/images/hammam/02.webp",
+   "t": "/images/hammam/02-t.webp",
+   "w": 1360,
+   "h": 906,
+   "tw": 640,
+   "th": 426
+  },
+  {
+   "f": "/images/hammam/03.webp",
+   "t": "/images/hammam/03-t.webp",
+   "w": 519,
+   "h": 345,
+   "tw": 519,
+   "th": 345
+  }
+ ]
+}
