@@ -41,7 +41,7 @@ export default function Hero({ dict, lang = "fr" }) {
     if (r) return;
     const ctx = gsap.context(() => {
       gsap.from("[data-hero-word]", { yPercent: 115, duration: 1.2, ease: "power4.out", stagger: 0.07, delay: 0.3 });
-      gsap.from("[data-hero-fade]", { y: 24, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.12, delay: 0.8 });
+      gsap.from("[data-hero-fade]", { y: 24, duration: 1, ease: "power3.out", stagger: 0.12, delay: 0.8 });
     }, root);
     return () => ctx.revert();
   }, []);
