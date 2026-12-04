@@ -7,6 +7,7 @@ import { AV } from "../lib/aviation";
 import { RESTO } from "../lib/resto";
 import { HOTEL } from "../lib/hotels";
 import { HAMMAM } from "../lib/hammam";
+import { LABELS } from "../lib/legal";
 
 const TITLES = {
   fr: ["Événements et art de vivre", "Voyages et transport", "Séjour et gastronomie"],
@@ -34,6 +35,7 @@ export default function Header({ lang, dict }) {
       { href: to("hotels"), label: HOTEL[lang].nav },
       { href: to("restaurants"), label: RESTO[lang].nav },
       { href: to("experiences"), label: dict.nav.experiences },
+      { href: to("about"), label: LABELS[lang].about },
     ] },
   ];
   return <HeaderBar lang={lang} locales={locales} nav={dict.nav} message={dict.contact.general} groups={groups} />;

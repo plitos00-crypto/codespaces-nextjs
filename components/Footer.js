@@ -6,6 +6,7 @@ import { AV } from "../lib/aviation";
 import { RESTO } from "../lib/resto";
 import { HOTEL } from "../lib/hotels";
 import { HAMMAM } from "../lib/hammam";
+import { LABELS } from "../lib/legal";
 import { PAGES, getPageContent } from "../lib/pages";
 import logo from "../lib/logo.json";
 import { siteConfig } from "../lib/config";
@@ -133,7 +134,12 @@ export default function Footer({ dict, lang }) {
           © {new Date().getFullYear()} {siteConfig.legalName} · {siteConfig.owner}
           <span className="block text-[11px] text-white/35 md:inline md:before:content-['·'] md:before:mx-2">RC {siteConfig.rc} · ICE {siteConfig.ice}</span>
         </p>
-        <p>{dict.footer.rights}</p>
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 md:justify-end">
+          <Link href={`/${lang}/about`} className={link}>{LABELS[lang].about}</Link>
+          <Link href={`/${lang}/privacy-policy`} className={link}>{LABELS[lang].privacy}</Link>
+          <Link href={`/${lang}/legal-notice`} className={link}>{LABELS[lang].notice}</Link>
+          <span>{dict.footer.rights}</span>
+        </div>
       </div>
     </footer>
   );
