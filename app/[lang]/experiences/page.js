@@ -153,11 +153,11 @@ export default async function ExperiencesPage({ params }) {
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {CIT.map((c) => (
-              <article key={c.name} className="border border-champagne/60 bg-white p-8">
+              <article key={c.name} className="flex h-full flex-col border border-champagne/60 bg-white p-8">
                 <div className="relative -mx-8 -mt-8 mb-6 aspect-[16/9] overflow-hidden bg-bordeaux-dark">{photo(c.name.toLowerCase())}</div>
                 <h3 className="font-display text-3xl text-bordeaux">{c.name}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink/65">{c.intro}</p>
-                <ul className="mt-6 space-y-4 border-t border-champagne pt-6">
+                <ul className="mt-6 flex-1 space-y-4 border-t border-champagne pt-6">
                   {c.items.map(([k, t]) => (
                     <li key={k} className="text-sm leading-relaxed text-ink/75">
                       <span className="block text-[11px] font-medium uppercase tracking-[0.22em] text-bordeaux">{k}</span>
@@ -208,16 +208,18 @@ export default async function ExperiencesPage({ params }) {
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {ACT.map((a, i) => (
-              <article key={a.id} id={a.id} className="scroll-mt-24 flex flex-col border border-champagne/60 bg-white p-8 transition-shadow duration-500 hover:shadow-[0_28px_50px_-22px_rgba(122,31,61,0.35)]">
+              <article key={a.id} id={a.id} className="scroll-mt-24 flex h-full flex-col border border-champagne/60 bg-white p-8 transition-shadow duration-500 hover:shadow-[0_28px_50px_-22px_rgba(122,31,61,0.35)]">
                 <div className="relative -mx-8 -mt-8 mb-6 aspect-[16/10] overflow-hidden bg-bordeaux-dark">{photo(a.id)}</div>
                 <span className="font-display text-4xl text-bordeaux/25">{pad(i + 1)}</span>
                 <h3 className="mt-4 font-display text-2xl">{a.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink/65">{a.text}</p>
+                <div className="flex-1" />
                 {a.list ? (
                   <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink/70">
                     {a.list.map((l) => <li key={l} className="flex gap-3"><span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 bg-bordeaux" /><span>{l}</span></li>)}
                   </ul>
                 ) : null}
+                <div className="flex-1" />
                 <CtaButton variant="dark" message={msg(a.title)} className="mt-6 min-h-12 w-full">{u.ask}</CtaButton>
               </article>
             ))}
