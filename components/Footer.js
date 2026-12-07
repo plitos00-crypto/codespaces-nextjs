@@ -11,6 +11,7 @@ import { PAGES, getPageContent } from "../lib/pages";
 import logo from "../lib/logo.json";
 import { siteConfig } from "../lib/config";
 import Icon from "./Icons";
+import FooterMobile from "./FooterMobile";
 
 const link = "transition-colors hover:text-champagne focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne";
 const social =
@@ -19,9 +20,17 @@ const social =
 export default function Footer({ dict, lang }) {
   const c = dict.contact;
   const { ui, pages } = getPageContent(lang);
+  const to = (x) => `/${lang}/${x}`;
+  const TT = { fr: ["Événements et art de vivre", "Voyages et transport", "Séjour et gastronomie"], en: ["Events & lifestyle", "Travel & transport", "Stay & dining"], es: ["Eventos y estilo de vida", "Viajes y transporte", "Estancia y gastronomía"] }[lang];
+  const groups = [
+    { title: TT[0], links: [{ href: to("events"), label: dict.nav.events }, { href: to("lifestyle-management"), label: LIFE[lang].nav }, { href: to("moroccan-living"), label: LIVING[lang].nav }, { href: to("hammam"), label: HAMMAM[lang].nav }] },
+    { title: TT[1], links: [{ href: to("private-aviation"), label: AV[lang].nav }, ...PAGES.map((pg) => ({ href: to(pg.slug), label: pages[pg.slug].nav }))] },
+    { title: TT[2], links: [{ href: to("hotels"), label: HOTEL[lang].nav }, { href: to("restaurants"), label: RESTO[lang].nav }, { href: to("experiences"), label: dict.nav.experiences }] },
+  ];
   return (
-    <footer className="border-t border-champagne/20 bg-ink px-6 pb-8 pt-16 text-sm text-white/60">
-      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
+    <footer className="border-t border-champagne/20 bg-ink px-6 pb-28 pt-12 text-sm text-white/60 md:pb-8 md:pt-16">
+      <FooterMobile dict={dict} lang={lang} groups={groups} />
+      <div className="mx-auto hidden max-w-6xl gap-12 md:grid md:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div className="text-center md:text-left">
           <Image
             src={logo.src}
@@ -129,7 +138,7 @@ export default function Footer({ dict, lang }) {
         </div>
       </div>
 
-      <div className="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-champagne/15 pt-6 text-xs text-white/45 md:flex-row">
+      <div className="mx-auto mt-14 hidden max-w-6xl md:flex flex-col items-center justify-between gap-2 border-t border-champagne/15 pt-6 text-xs text-white/45 md:flex-row">
         <p>
           © {new Date().getFullYear()} {siteConfig.legalName} · {siteConfig.owner}
           <span className="block text-[11px] text-white/35 md:inline md:before:content-['·'] md:before:mx-2">RC {siteConfig.rc} · ICE {siteConfig.ice}</span>
