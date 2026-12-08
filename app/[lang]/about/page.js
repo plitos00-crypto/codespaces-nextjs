@@ -15,6 +15,7 @@ import { getPageContent } from "../../../lib/pages";
 import CtaButton from "../../../components/CtaButton";
 import Reveal from "../../../components/Reveal";
 
+const hasFounder = fs.existsSync(path.join(process.cwd(), "public/images/founder.webp"));
 const hasPhoto = fs.existsSync(path.join(process.cwd(), "public/images/about.webp"));
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -79,6 +80,24 @@ export default async function AboutPage({ params }) {
           <Reveal delay={0.1}>{a.story.map((t) => <p key={t} className="mb-5 text-lg leading-relaxed text-ink/75">{t}</p>)}</Reveal>
         </div>
       </section>
+
+      {hasFounder ? (
+        <section className="bg-champagne-light/35 px-6 py-24">
+          <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+            <Reveal>
+              <div className="relative mx-auto aspect-[9/11] w-full max-w-sm overflow-hidden border border-champagne/60">
+                <Image src="/images/founder.webp" alt={c.owner} fill sizes="(min-width: 768px) 360px, 80vw" className="object-cover" />
+              </div>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="text-xs uppercase tracking-[0.4em] text-bordeaux">{a.founderCap}</p>
+              <h2 className="mt-4 font-display text-4xl md:text-5xl">{c.owner}</h2>
+              <p className="mt-3 font-display text-xl italic text-bordeaux">{a.founderRole}</p>
+              <p className="mt-6 leading-relaxed text-ink/75">{a.story[0]}</p>
+            </Reveal>
+          </div>
+        </section>
+      ) : null}
 
       <section className="bg-champagne-light/35 px-6 py-24">
         <div className="mx-auto max-w-6xl">
