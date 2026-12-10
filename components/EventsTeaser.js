@@ -6,7 +6,8 @@ import Icon from "./Icons";
 import { getEventsContent } from "../lib/events-content";
 import gallery from "../lib/events-gallery.json";
 
-const pics = ((gallery && gallery.items) || []).slice(0, 3);
+const all = (gallery && gallery.items) || [];
+const pics = [all[21], all[2], all[22]].filter(Boolean);
 const SIZES = ["aspect-[3/4]", "aspect-[3/4] md:mt-12", "aspect-[3/4]"];
 
 export default function EventsTeaser({ dict, lang }) {
