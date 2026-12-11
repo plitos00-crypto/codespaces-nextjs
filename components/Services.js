@@ -53,6 +53,35 @@ function Placeholder() {
   );
 }
 
+function WideCard({ item, number, dict, ask, lang }) {
+  const src = IMAGES[item.id];
+  const href = whatsappLink(`${dict.contact.message} ${item.name}`);
+  const internal = item.id === "concierge" ? `/${lang}/lifestyle-management` : null;
+  const link = internal || href;
+  const external = !internal && href.startsWith("http");
+  return (
+    <article className="group relative grid overflow-hidden bg-white ring-1 ring-champagne/60 transition-all duration-500 hover:shadow-[0_28px_50px_-22px_rgba(122,31,61,0.4)] hover:ring-bordeaux/40 md:grid-cols-2">
+      <div className="relative aspect-[4/3] overflow-hidden bg-bordeaux-dark md:aspect-auto md:min-h-[360px]">
+        {src ? (
+          <Image src={src} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-105" />
+        ) : null}
+        <span className="absolute left-5 top-4 font-display text-sm tracking-[0.2em] text-champagne">{number}</span>
+      </div>
+      <div className="flex flex-col justify-center p-8 md:p-14">
+        <h4 className="font-display text-3xl leading-snug md:text-4xl">{item.name}</h4>
+        <p className="mt-5 max-w-md leading-relaxed text-ink/70">{item.text}</p>
+        <a
+          href={link}
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-3 bg-bordeaux px-8 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white transition-colors after:absolute after:inset-0 after:content-[''] hover:bg-bordeaux-dark sm:w-auto"
+        >
+          {ask}
+        </a>
+      </div>
+    </article>
+  );
+}
+
 function Card({ item, number, dict, ask, lang }) {
   const src = IMAGES[item.id];
   const CARS = ["suv", "city", "vip", "drivers"];
@@ -151,7 +180,7 @@ export default function Services({ dict, lang }) {
             <div className={`mt-8 grid gap-6 ${COLS[group.items.length] || COLS[3]}`}>
               {group.items.map((item, idx) => (
                 <Reveal key={item.id} delay={(idx % 4) * 0.08} className="h-full">
-                  <Card item={item} number={pad(idx + 1)} dict={dict} ask={["suv", "city", "vip", "drivers"].includes(item.id) ? s.fleetCta : s.ask} lang={lang} />
+                  {group.items.length === 1 ? <WideCard item={item} number={pad(idx + 1)} dict={dict} ask={s.ask} lang={lang} /> : <Card item={item} number={pad(idx + 1)} dict={dict} ask={["suv", "city", "vip", "drivers"].includes(item.id) ? s.fleetCta : s.ask} lang={lang} />}
                 </Reveal>
               ))}
             </div>
