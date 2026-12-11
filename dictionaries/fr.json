@@ -26,13 +26,8 @@
     "groups": [
       {
         "id": "events",
-        "title": "Événements & conciergerie",
+        "title": "Conciergerie de luxe & Assistant Manager",
         "items": [
-          {
-            "id": "events",
-            "name": "BE Heritage Event Agency",
-            "text": "Des événements d'exception à Marrakech et au-delà, conçus et coordonnés du début à la fin."
-          },
           {
             "id": "concierge",
             "name": "Lifestyle management",
