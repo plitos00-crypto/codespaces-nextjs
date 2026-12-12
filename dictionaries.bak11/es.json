@@ -7,12 +7,14 @@
     "services": "Servicios",
     "sahara": "Sahara",
     "contact": "Contacto",
-    "book": "Reservar"
+    "book": "Reservar",
+    "events": "Eventos",
+    "experiences": "Experiencias"
   },
   "hero": {
-    "eyebrow": "La llave de la conserjería de lujo",
-    "title": "Lifestyle management y viajes de lujo en Marruecos",
-    "subtitle": "Jets privados, viajes VIP por el desierto, coches con chófer y estancias a medida, organizados con discreción.",
+    "eyebrow": "El arte de crear eventos excepcionales en Marrakech y más allá.",
+    "title": "Lifestyle Management y viajes de lujo en Marruecos",
+    "subtitle": "Jets privados, viajes VIP, transporte de lujo, chófer personal y estancias a medida organizadas con discreción.",
     "cta": "Planificar mi viaje",
     "cta2": "Descubrir nuestros servicios"
   },
@@ -22,6 +24,22 @@
     "intro": "De la pista de aterrizaje al desierto, un único equipo cuida cada detalle.",
     "ask": "Quiero más información",
     "groups": [
+      {
+        "id": "events",
+        "title": "Eventos y conserjería",
+        "items": [
+          {
+            "id": "events",
+            "name": "BE Heritage Event Agency",
+            "text": "Eventos excepcionales en Marrakech y más allá, diseñados y coordinados de principio a fin."
+          },
+          {
+            "id": "concierge",
+            "name": "Lifestyle management",
+            "text": "Una conserjería de lujo para cada petición, desde vuelos en globo hasta planes a medida."
+          }
+        ]
+      },
       {
         "id": "aviation",
         "title": "Aviación privada",
@@ -45,8 +63,8 @@
           {
             "id": "suv",
             "name": "Alquiler de SUV",
-            "text": "SUV de último modelo, como el Audi Q5.",
-            "price": "Desde 150 € / día"
+            "text": "SUV para todos los presupuestos, del Dacia Duster al Audi Q5.",
+            "price": "Desde 45 € / día"
           },
           {
             "id": "city",
@@ -83,6 +101,21 @@
             "id": "tours",
             "name": "Visitas guiadas por la ciudad",
             "text": "Descubra Marrakech y Marruecos con un guía."
+          },
+          {
+            "id": "living",
+            "name": "Arte de vivir marroquí",
+            "text": "Spa y hammam, clase de cocina, cerámica y pintura sobre cerámica."
+          },
+          {
+            "id": "hammam",
+            "name": "Hammam y masaje",
+            "text": "Un ritual de hammam marroquí tradicional seguido de un masaje relajante."
+          },
+          {
+            "id": "balloon",
+            "name": "Vuelo en globo",
+            "text": "Una experiencia organizada de principio a fin sobre los paisajes de Marrakech."
           }
         ]
       },
@@ -101,31 +134,17 @@
             "text": "Las mejores mesas de Marrakech, reservadas para usted."
           }
         ]
-      },
-      {
-        "id": "events",
-        "title": "Eventos y conserjería",
-        "items": [
-          {
-            "id": "events",
-            "name": "Eventos BE HERITAGE",
-            "text": "Recepciones y eventos privados en lugares excepcionales como el Palais Azalée."
-          },
-          {
-            "id": "concierge",
-            "name": "Lifestyle management",
-            "text": "Una conserjería de lujo para cada petición, desde vuelos en globo hasta planes a medida."
-          }
-        ]
       }
-    ]
+    ],
+    "moreCars": "Ver toda la flota (20)",
+    "fleetCta": "Ver precios"
   },
   "sahara": {
     "eyebrow": "Viaje exclusivo",
     "title": "Viaje VIP al Sahara",
     "subtitle": "Dunas doradas, todo incluido",
-    "price": "1.500 €",
-    "priceNote": "para 3 personas",
+    "price": "A presupuestar",
+    "priceNote": "De 3 a 17 personas",
     "includes": [
       "2 noches: casa de huéspedes y campamento de lujo en el desierto",
       "Almuerzo y cena con espectáculo en el desierto",
@@ -219,5 +238,17 @@
       }
     ],
     "cta": "Empezar mi solicitud"
+  },
+  "partners": {
+    "eyebrow": "Nuestros socios",
+    "title": "Colaboramos con los mejores",
+    "text": "Direcciones excepcionales, elegidas con cuidado para sus estancias y eventos.",
+    "hotels": "Hoteles",
+    "embassies": "Embajadas"
+  },
+  "achievements": {
+    "eyebrow": "Nuestros logros",
+    "title": "Eventos que marcaron Marrakech",
+    "text": "Algunos de los grandes eventos en los que hemos colaborado."
   }
 }

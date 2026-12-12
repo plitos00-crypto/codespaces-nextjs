@@ -8,12 +8,13 @@
     "sahara": "Sahara",
     "contact": "Contact",
     "book": "Réserver",
-    "events": "Événements"
+    "events": "Événements",
+    "experiences": "Expériences"
   },
   "hero": {
     "eyebrow": "L'art de créer des événements d'exception à Marrakech et au-delà.",
-    "title": "Lifestyle management et voyages de luxe au Maroc",
-    "subtitle": "Jets privés, voyages VIP dans le désert, voitures avec chauffeur et séjours sur mesure, organisés avec discrétion.",
+    "title": "Lifestyle Management & voyages de luxe au Maroc",
+    "subtitle": "Jets privés, voyages VIP, transport de luxe, chauffeur attitré, séjours sur mesure organisés avec discrétion.",
     "cta": "Organiser mon voyage",
     "cta2": "Découvrir nos services"
   },
@@ -62,8 +63,8 @@
           {
             "id": "suv",
             "name": "Location de SUV",
-            "text": "SUV neufs, comme l'Audi Q5.",
-            "price": "Dès 150 € / jour"
+            "text": "Des SUV pour tous les budgets, de la Dacia Duster à l'Audi Q5.",
+            "price": "Dès 45 € / jour"
           },
           {
             "id": "city",
@@ -100,6 +101,21 @@
             "id": "tours",
             "name": "Visites guidées de la ville",
             "text": "Découvrez Marrakech et le Maroc avec un guide."
+          },
+          {
+            "id": "living",
+            "name": "L’art de vivre marocain",
+            "text": "Spa et hammam, cours de cuisine, poterie et peinture sur céramique."
+          },
+          {
+            "id": "hammam",
+            "name": "Hammam et massage",
+            "text": "Rituel de hammam traditionnel marocain suivi d’un massage apaisant."
+          },
+          {
+            "id": "balloon",
+            "name": "Vol en montgolfière",
+            "text": "Une expérience organisée de A à Z au-dessus des paysages de Marrakech."
           }
         ]
       },
@@ -119,14 +135,16 @@
           }
         ]
       }
-    ]
+    ],
+    "moreCars": "Voir toute la flotte (20)",
+    "fleetCta": "Voir les tarifs"
   },
   "sahara": {
     "eyebrow": "Voyage signature",
     "title": "Voyage VIP au Sahara",
     "subtitle": "Dunes dorées, tout compris",
-    "price": "1 500 €",
-    "priceNote": "pour 3 personnes",
+    "price": "Sur devis",
+    "priceNote": "De 3 à 17 personnes",
     "includes": [
       "2 nuits : maison d'hôtes et camp de luxe dans le désert",
       "Déjeuner et dîner avec spectacle dans le désert",
@@ -220,5 +238,17 @@
       }
     ],
     "cta": "Commencer ma demande"
+  },
+  "partners": {
+    "eyebrow": "Nos partenaires",
+    "title": "Ils collaborent avec nous",
+    "text": "Des adresses d’exception, choisies avec soin pour vos séjours et vos événements.",
+    "hotels": "Hôtels",
+    "embassies": "Ambassades"
+  },
+  "achievements": {
+    "eyebrow": "Nos réalisations",
+    "title": "Des événements qui ont marqué Marrakech",
+    "text": "Quelques-uns des grands rendez-vous auxquels nous avons contribué."
   }
 }

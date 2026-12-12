@@ -29,7 +29,7 @@ const IMAGES = {
 };
 
 const COLS = {
-  1: "sm:grid-cols-1 sm:max-w-md",
+  1: "grid-cols-1",
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-2 lg:grid-cols-3",
   4: "sm:grid-cols-2 lg:grid-cols-4",
@@ -60,20 +60,21 @@ function WideCard({ item, number, dict, ask, lang }) {
   const link = internal || href;
   const external = !internal && href.startsWith("http");
   return (
-    <article className="group relative grid overflow-hidden bg-white ring-1 ring-champagne/60 transition-all duration-500 hover:shadow-[0_28px_50px_-22px_rgba(122,31,61,0.4)] hover:ring-bordeaux/40 md:grid-cols-2">
-      <div className="relative aspect-[4/3] overflow-hidden bg-bordeaux-dark md:aspect-auto md:min-h-[360px]">
+    <article className="group relative grid w-full overflow-hidden bg-white ring-1 ring-champagne/60 transition-shadow duration-500 hover:shadow-[0_28px_50px_-22px_rgba(122,31,61,0.4)] md:grid-cols-[5fr_7fr]">
+      <div className="relative aspect-[4/3] overflow-hidden bg-bordeaux-dark md:aspect-auto md:min-h-[420px]">
         {src ? (
-          <Image src={src} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-105" />
+          <Image src={src} alt="" fill sizes="(min-width: 768px) 42vw, 100vw" className="object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-105" />
         ) : null}
         <span className="absolute left-5 top-4 font-display text-sm tracking-[0.2em] text-champagne">{number}</span>
       </div>
-      <div className="flex flex-col justify-center p-8 md:p-14">
-        <h4 className="font-display text-3xl leading-snug md:text-4xl">{item.name}</h4>
-        <p className="mt-5 max-w-md leading-relaxed text-ink/70">{item.text}</p>
+      <div className="flex flex-col justify-center px-8 py-10 md:px-16 md:py-14">
+        <span aria-hidden="true" className="h-px w-12 bg-bordeaux" />
+        <h4 className="mt-6 font-display text-3xl leading-tight md:text-5xl">{item.name}</h4>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-ink/70 md:text-lg">{item.text}</p>
         <a
           href={link}
           {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-3 bg-bordeaux px-8 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white transition-colors after:absolute after:inset-0 after:content-[''] hover:bg-bordeaux-dark sm:w-auto"
+          className="mt-9 inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap bg-bordeaux px-9 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white transition-colors after:absolute after:inset-0 after:content-[''] hover:bg-bordeaux-dark sm:w-auto sm:self-start"
         >
           {ask}
         </a>

@@ -6,6 +6,25 @@ import { whatsappLink } from "../lib/config";
 // Images des cartes : ajoutez "id-du-service": "/images/fichier.jpg"
 // ids : jets, charter, suv, city, vip, drivers, agafay, excursions, tours, hotels, restaurants, events, concierge
 const IMAGES = {
+  concierge: "/images/lifestyle/bespoke.webp",
+  excursions: "/images/exp/ourika.webp",
+  tours: "/images/exp/medina.webp",
+  agafay: "/images/exp/agafay.webp",
+  hammam: "/images/hammam/01.webp",
+  living: "/images/living/hero.webp",
+  balloon: "/images/pages/balloon-card.webp",
+  hotels: "/images/hotels/02-t.webp",
+
+  restaurants: "/images/resto/01-t.webp",
+
+  jets: "/images/aviation/cabin1.webp",
+  charter: "/images/aviation/ground.webp",
+
+  suv: "/images/fleet/dacia-duster.webp",
+  city: "/images/fleet/fiat-500.webp",
+  vip: "/images/fleet/range-rover-vogue.webp",
+  drivers: "/images/fleet/range-rover-sport.webp",
+
   events: "/images/events/01-t.webp",
 };
 
@@ -34,9 +53,41 @@ function Placeholder() {
   );
 }
 
+function WideCard({ item, number, dict, ask, lang }) {
+  const src = IMAGES[item.id];
+  const href = whatsappLink(`${dict.contact.message} ${item.name}`);
+  const internal = item.id === "concierge" ? `/${lang}/lifestyle-management` : null;
+  const link = internal || href;
+  const external = !internal && href.startsWith("http");
+  return (
+    <article className="group relative grid overflow-hidden bg-white ring-1 ring-champagne/60 transition-all duration-500 hover:shadow-[0_28px_50px_-22px_rgba(122,31,61,0.4)] hover:ring-bordeaux/40 md:grid-cols-2">
+      <div className="relative aspect-[4/3] overflow-hidden bg-bordeaux-dark md:aspect-auto md:min-h-[360px]">
+        {src ? (
+          <Image src={src} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-105" />
+        ) : null}
+        <span className="absolute left-5 top-4 font-display text-sm tracking-[0.2em] text-champagne">{number}</span>
+      </div>
+      <div className="flex flex-col justify-center p-8 md:p-14">
+        <h4 className="font-display text-3xl leading-snug md:text-4xl">{item.name}</h4>
+        <p className="mt-5 max-w-md leading-relaxed text-ink/70">{item.text}</p>
+        <a
+          href={link}
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-3 bg-bordeaux px-8 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white transition-colors after:absolute after:inset-0 after:content-[''] hover:bg-bordeaux-dark sm:w-auto"
+        >
+          {ask}
+        </a>
+      </div>
+    </article>
+  );
+}
+
 function Card({ item, number, dict, ask, lang }) {
   const src = IMAGES[item.id];
-  const eventsHref = item.id === "events" ? `/${lang}/events` : null;
+  const CARS = ["suv", "city", "vip", "drivers"];
+  const carsHref = CARS.includes(item.id) ? `/${lang}/car-rental-marrakech#fleet` : null;
+  const expHref = { excursions: "experiences", tours: "experiences", agafay: "experiences#agafay", living: "moroccan-living", hammam: "hammam", balloon: "hot-air-balloon-marrakech", concierge: "lifestyle-management", restaurants: "restaurants", hotels: "hotels", jets: "private-aviation", charter: "private-aviation" }[item.id];
+  const eventsHref = item.id === "events" ? `/${lang}/events` : carsHref || (expHref ? `/${lang}/${expHref}` : null);
   const href = eventsHref || whatsappLink(`${dict.contact.message} ${item.name}`);
   const external = !eventsHref && href.startsWith("http");
 
@@ -109,16 +160,27 @@ export default function Services({ dict, lang }) {
         {s.groups.map((group, gi) => (
           <div key={group.id} data-station={group.title} className="mt-20 first-of-type:mt-16">
             <Reveal>
-              <div className="flex items-end gap-5 border-b border-champagne pb-4">
+              <div className="flex flex-wrap items-end gap-x-5 gap-y-3 border-b border-champagne pb-4">
                 <span className="font-display text-4xl leading-none text-bordeaux/25 md:text-5xl">{pad(gi + 1)}</span>
                 <h3 className="font-display text-2xl text-bordeaux md:text-3xl">{group.title}</h3>
+                {group.id === "cars" ? (
+                  <Link
+                    href={`/${lang}/car-rental-marrakech#fleet`}
+                    className="group/more ml-auto inline-flex items-center gap-3 pb-1 text-[11px] font-medium uppercase tracking-[0.22em] text-bordeaux focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux"
+                  >
+                    {s.moreCars}
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover/more:translate-x-1.5">
+                      <path d="M3 10h13M11 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </Link>
+                ) : null}
               </div>
             </Reveal>
 
             <div className={`mt-8 grid gap-6 ${COLS[group.items.length] || COLS[3]}`}>
               {group.items.map((item, idx) => (
                 <Reveal key={item.id} delay={(idx % 4) * 0.08} className="h-full">
-                  <Card item={item} number={pad(idx + 1)} dict={dict} ask={s.ask} lang={lang} />
+                  {group.items.length === 1 ? <WideCard item={item} number={pad(idx + 1)} dict={dict} ask={s.ask} lang={lang} /> : <Card item={item} number={pad(idx + 1)} dict={dict} ask={["suv", "city", "vip", "drivers"].includes(item.id) ? s.fleetCta : s.ask} lang={lang} />}
                 </Reveal>
               ))}
             </div>

@@ -8,12 +8,13 @@
     "sahara": "Sahara",
     "contact": "Contact",
     "book": "Book now",
-    "events": "Events"
+    "events": "Events",
+    "experiences": "Experiences"
   },
   "hero": {
     "eyebrow": "The art of creating exceptional events in Marrakech and beyond.",
-    "title": "Lifestyle management & luxury travel in Morocco",
-    "subtitle": "Private jets, VIP desert journeys, chauffeur-driven cars and tailor-made stays, arranged with discretion.",
+    "title": "Lifestyle Management & luxury travel in Morocco",
+    "subtitle": "Private jets, VIP journeys, luxury transport, dedicated chauffeur, tailor-made stays arranged with discretion.",
     "cta": "Plan my trip",
     "cta2": "Discover our services"
   },
@@ -62,7 +63,7 @@
           {
             "id": "suv",
             "name": "SUV car rental",
-            "text": "New-model SUVs, such as the Audi Q5.",
+            "text": "SUVs for every budget, from the Dacia Duster to the Audi Q5.",
             "price": "From €45 / day"
           },
           {
@@ -100,6 +101,21 @@
             "id": "tours",
             "name": "Guided city tours",
             "text": "Discover Marrakech and Morocco with a guide."
+          },
+          {
+            "id": "living",
+            "name": "Moroccan living",
+            "text": "Spa and hammam, cooking class, pottery and ceramic painting."
+          },
+          {
+            "id": "hammam",
+            "name": "Hammam & massage",
+            "text": "A traditional Moroccan hammam ritual followed by a soothing massage."
+          },
+          {
+            "id": "balloon",
+            "name": "Hot air balloon flight",
+            "text": "An experience arranged from start to finish above the landscapes of Marrakech."
           }
         ]
       },
@@ -119,14 +135,16 @@
           }
         ]
       }
-    ]
+    ],
+    "moreCars": "View the full fleet (20)",
+    "fleetCta": "See prices"
   },
   "sahara": {
     "eyebrow": "Signature trip",
     "title": "Sahara VIP Trip",
     "subtitle": "Golden dunes, all inclusive",
-    "price": "€1,500",
-    "priceNote": "for 3 persons",
+    "price": "Quote on request",
+    "priceNote": "From 3 to 17 people",
     "includes": [
       "2 nights: guest house and luxury desert camp",
       "Lunch and dinner with a show in the desert",
@@ -220,5 +238,17 @@
       }
     ],
     "cta": "Start my request"
+  },
+  "partners": {
+    "eyebrow": "Our partners",
+    "title": "Trusted by leading hotels",
+    "text": "Exceptional addresses, carefully chosen for your stays and events.",
+    "hotels": "Hotels",
+    "embassies": "Embassies"
+  },
+  "achievements": {
+    "eyebrow": "Our achievements",
+    "title": "Events that marked Marrakech",
+    "text": "A few of the major events we have contributed to."
   }
 }
