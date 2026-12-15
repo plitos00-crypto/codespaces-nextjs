@@ -6,7 +6,7 @@ import { whatsappLink } from "../lib/config";
 // Images des cartes : ajoutez "id-du-service": "/images/fichier.jpg"
 // ids : jets, charter, suv, city, vip, drivers, agafay, excursions, tours, hotels, restaurants, events, concierge
 const IMAGES = {
-  concierge: "/images/lifestyle/bespoke.webp",
+  concierge: "/images/lifestyle/concierge.webp?v=2",
   excursions: "/images/exp/ourika.webp",
   tours: "/images/exp/medina.webp",
   agafay: "/images/exp/agafay.webp",
