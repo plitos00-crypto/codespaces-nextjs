@@ -26,7 +26,7 @@
     "groups": [
       {
         "id": "events",
-        "title": "Conserjería de lujo y lifestyle management",
+        "title": "Conserjería de lujo y Gestión del estilo de vida",
         "items": [
           {
             "id": "concierge",
@@ -135,8 +135,8 @@
     "fleetCta": "Ver precios"
   },
   "sahara": {
-    "eyebrow": "Viaje exclusivo",
-    "title": "Viaje VIP al Sahara",
+    "eyebrow": "Viaje emblemático",
+    "title": "Viaje VIP al Sáhara",
     "subtitle": "Dunas doradas, todo incluido",
     "price": "Precio a consultar",
     "priceNote": "De 3 a 17 personas",
@@ -145,7 +145,7 @@
       "Almuerzo y cena con espectáculo en el desierto",
       "SUV 4x4 VIP con WiFi y agua a bordo",
       "Visita a los estudios de cine de Uarzazate",
-      "Chófer gentleman que habla español, francés e inglés",
+      "chófer cortés que habla español, francés e inglés",
       "Todo incluido"
     ],
     "cta": "Pedir detalles"
@@ -164,7 +164,7 @@
     "directions": "Cómo llegar"
   },
   "footer": {
-    "tagline": "Lifestyle management y servicio de viajes de lujo",
+    "tagline": "Servicios de conserjería y viajes de lujo",
     "rights": "Todos los derechos reservados."
   },
   "morocco": {
@@ -221,7 +221,7 @@
     "steps": [
       {
         "title": "Contáctenos",
-        "text": "Escríbanos por WhatsApp o con el formulario: sus fechas, sus deseos y el número de viajeros."
+        "text": "Escríbanos por WhatsApp o a través del formulario: sus fechas, sus deseos y el número de viajeros."
       },
       {
         "title": "Reciba su propuesta",

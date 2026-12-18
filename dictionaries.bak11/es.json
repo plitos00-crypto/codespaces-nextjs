@@ -141,7 +141,7 @@
   },
   "sahara": {
     "eyebrow": "Viaje exclusivo",
-    "title": "Viaje VIP al Sahara",
+    "title": "Viaje VIP al Sáhara",
     "subtitle": "Dunas doradas, todo incluido",
     "price": "A presupuestar",
     "priceNote": "De 3 a 17 personas",
@@ -158,7 +158,7 @@
   "contact": {
     "title": "Organicemos su estancia",
     "text": "Cuéntenos sus fechas y deseos. Le responderemos con una propuesta a medida.",
-    "whatsapp": "Escribir por WhatsApp",
+    "whatsapp": "Escríbanos por WhatsApp",
     "email": "Escribirnos",
     "soon": "Datos de contacto próximamente.",
     "message": "Hola BE HERITAGE, quisiera más información sobre:",
@@ -169,7 +169,7 @@
     "directions": "Cómo llegar"
   },
   "footer": {
-    "tagline": "Lifestyle management y servicio de viajes de lujo",
+    "tagline": "Servicios de gestión personal y de viajes de lujo",
     "rights": "Todos los derechos reservados."
   },
   "morocco": {
