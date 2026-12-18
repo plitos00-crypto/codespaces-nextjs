@@ -26,7 +26,7 @@
     "groups": [
       {
         "id": "events",
-        "title": "Luxury Concierge & Assistant Manager",
+        "title": "Luxury concierge & lifestyle management",
         "items": [
           {
             "id": "concierge",
@@ -73,7 +73,7 @@
           },
           {
             "id": "drivers",
-            "name": "Gentlemen drivers",
+            "name": "Professional chauffeurs",
             "text": "Professional chauffeurs at your service."
           }
         ]
@@ -185,7 +185,7 @@
   "reviews": {
     "eyebrow": "Guest reviews",
     "title": "Trusted by our guests",
-    "text": "Our rating on Google Maps, given by real travellers.",
+    "text": "Our Google Maps rating, based on reviews from real travellers.",
     "count": "reviews on Google",
     "read": "Read the reviews",
     "write": "Leave a review"
@@ -202,7 +202,7 @@
     "date": "Arrival date",
     "guests": "Travellers",
     "notes": "Details (optional)",
-    "notesPh": "Timings, flight, special wishes...",
+    "notesPh": "Schedule, flight details, special requests...",
     "submit": "Send on WhatsApp",
     "hint": "The message opens in WhatsApp, ready to send.",
     "less": "Fewer",
@@ -221,7 +221,7 @@
     "steps": [
       {
         "title": "Get in touch",
-        "text": "Message us on WhatsApp or through the form: your dates, your wishes and the number of travellers."
+        "text": "Message us on WhatsApp or through the form: your dates, your preferences and the number of travellers."
       },
       {
         "title": "Receive your proposal",
@@ -236,8 +236,8 @@
   },
   "partners": {
     "eyebrow": "Our partners",
-    "title": "Trusted by leading hotels",
-    "text": "Exceptional addresses, carefully chosen for your stays and events.",
+    "title": "Working with our partners",
+    "text": "Exceptional places, carefully chosen for your stays and events.",
     "hotels": "Hotels",
     "embassies": "Embassies"
   },

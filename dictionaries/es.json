@@ -26,12 +26,12 @@
     "groups": [
       {
         "id": "events",
-        "title": "Conserjería de lujo y Assistant Manager",
+        "title": "Conserjería de lujo y lifestyle management",
         "items": [
           {
             "id": "concierge",
             "name": "Lifestyle management",
-            "text": "Una conserjería de lujo para cada petición, desde vuelos en globo hasta planes a medida."
+            "text": "Un servicio de conserjería de lujo para todo tipo de solicitudes, desde vuelos en globo hasta planes a medida. "
           }
         ]
       },
@@ -73,7 +73,7 @@
           },
           {
             "id": "drivers",
-            "name": "Chóferes gentleman",
+            "name": "Chóferes profesionales",
             "text": "Chóferes profesionales a su servicio."
           }
         ]
@@ -84,7 +84,7 @@
         "items": [
           {
             "id": "agafay",
-            "name": "Paquete desierto de Agafay",
+            "name": "Paquete en el desierto de Agafay",
             "text": "Aventuras en quad y buggy en el desierto de Agafay."
           },
           {
@@ -138,7 +138,7 @@
     "eyebrow": "Viaje exclusivo",
     "title": "Viaje VIP al Sahara",
     "subtitle": "Dunas doradas, todo incluido",
-    "price": "A presupuestar",
+    "price": "Precio a consultar",
     "priceNote": "De 3 a 17 personas",
     "includes": [
       "2 noches: casa de huéspedes y campamento de lujo en el desierto",
@@ -152,7 +152,7 @@
   },
   "contact": {
     "title": "Organicemos su estancia",
-    "text": "Cuéntenos sus fechas y deseos. Le responderemos con una propuesta a medida.",
+    "text": "Cuéntenos sus fechas y preferencias. Le responderemos con una propuesta a medida.",
     "whatsapp": "Escribir por WhatsApp",
     "email": "Escribirnos",
     "soon": "Datos de contacto próximamente.",
@@ -185,7 +185,7 @@
   "reviews": {
     "eyebrow": "Opiniones",
     "title": "La confianza de nuestros viajeros",
-    "text": "Nuestra valoración en Google Maps, dada por viajeros reales.",
+    "text": "Nuestra valoración en Google Maps, basada en las opiniones de viajeros reales.",
     "count": "reseñas en Google",
     "read": "Leer las reseñas",
     "write": "Dejar una reseña"
@@ -202,7 +202,7 @@
     "date": "Fecha de llegada",
     "guests": "Viajeros",
     "notes": "Detalles (opcional)",
-    "notesPh": "Horarios, vuelo, deseos especiales...",
+    "notesPh": "Horarios, detalles del vuelo, solicitudes especiales...",
     "submit": "Enviar por WhatsApp",
     "hint": "El mensaje se abre en WhatsApp, listo para enviar.",
     "less": "Menos",
@@ -236,8 +236,8 @@
   },
   "partners": {
     "eyebrow": "Nuestros socios",
-    "title": "Colaboramos con los mejores",
-    "text": "Direcciones excepcionales, elegidas con cuidado para sus estancias y eventos.",
+    "title": "Colaboramos con nuestros socios",
+    "text": " Lugares excepcionales, seleccionados cuidadosamente para sus estancias y eventos.",
     "hotels": "Hoteles",
     "embassies": "Embajadas"
   },
