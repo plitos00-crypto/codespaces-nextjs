@@ -52,8 +52,8 @@ export default function BottomNav({ lang, nav, message }) {
     };
   }, []);
 
-  const href = whatsappLink(message);
-  const external = href.startsWith("http");
+  const href = `/${lang}#booking`;
+  const external = false;
 
   const item = (id) =>
     `flex flex-1 flex-col items-center justify-center gap-1 py-2 text-[10px] font-medium uppercase tracking-[0.14em] transition-colors ${
@@ -95,7 +95,7 @@ export default function BottomNav({ lang, nav, message }) {
             className="absolute -top-6 flex h-14 w-14 items-center justify-center rounded-full border-4 border-ink bg-champagne text-ink shadow-[0_6px_18px_rgba(0,0,0,0.5)] active:scale-95"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-6 w-6">
-              <path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l.9-4.1A8 8 0 1 1 20 12z" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
           <span className="mt-auto pb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-champagne">{nav.book}</span>

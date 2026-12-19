@@ -161,7 +161,7 @@ export default function HeaderBar({ lang, locales, nav, message, groups }) {
 
           <div className="flex items-center justify-end gap-3 sm:gap-4">
             <LanguageSwitcher lang={lang} locales={locales} />
-            <CtaButton message={message} className="hidden sm:inline-flex">{nav.book}</CtaButton>
+            <CtaButton href={`/${lang}#booking`} className="hidden sm:inline-flex">{nav.book}</CtaButton>
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
@@ -246,7 +246,7 @@ export default function HeaderBar({ lang, locales, nav, message, groups }) {
               </li>
             ))}
           </ul>
-          <CtaButton message={message} className="mt-10 w-full">{nav.book}</CtaButton>
+          <CtaButton href={`/${lang}#booking`} onClick={() => setOpen(false)} className="mt-10 w-full">{nav.book}</CtaButton>
         </div>
       </div>
     </>
