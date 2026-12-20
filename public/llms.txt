@@ -1,0 +1,29 @@
+# BE HERITAGE
+
+> BE HERITAGE (SARL AU) is a luxury travel and concierge agency based in Marrakech, Morocco. It arranges tailor-made trips, private aviation, hotels, restaurants, hammam, events and car rental, with a single point of contact. Site languages: French, English, Spanish.
+
+## Services
+- [VIP Sahara trip](https://www.be-heritage.com/en/sahara-vip-trip): two nights, VIP 4x4 with driver, desert camp
+- [Hot-air balloon Marrakech](https://www.be-heritage.com/en/hot-air-balloon-marrakech)
+- [Car rental Marrakech](https://www.be-heritage.com/en/car-rental-marrakech)
+- [Private aviation](https://www.be-heritage.com/en/private-aviation)
+- [Hotels](https://www.be-heritage.com/en/hotels)
+- [Restaurants](https://www.be-heritage.com/en/restaurants)
+- [Hammam](https://www.be-heritage.com/en/hammam)
+- [Events](https://www.be-heritage.com/en/events)
+- [Lifestyle management](https://www.be-heritage.com/en/lifestyle-management)
+- [Moroccan living](https://www.be-heritage.com/en/moroccan-living)
+
+## Company
+- [About](https://www.be-heritage.com/en/about)
+- [Legal notice](https://www.be-heritage.com/en/legal-notice)
+- [Privacy policy](https://www.be-heritage.com/en/privacy-policy)
+
+## Contact
+- Website: https://www.be-heritage.com
+- WhatsApp / phone: +212 634-314641
+- Instagram: https://www.instagram.com/be.heritage
+- Location: Marrakech, Morocco
+
+## Optional
+- [Sitemap](https://www.be-heritage.com/sitemap.xml)

@@ -134,7 +134,7 @@ export default async function ServicePage({ params }) {
         serviceType: p.nav,
         url: `${base}/${lang}/${slug}`,
         areaServed: { "@type": "City", name: "Marrakech" },
-        provider: { "@type": "TravelAgency", name: siteConfig.name, url: base, telephone: siteConfig.phone },
+        provider: { "@id": `${base}/#organization` },
       },
       {
         "@type": "BreadcrumbList",
@@ -143,6 +143,19 @@ export default async function ServicePage({ params }) {
           { "@type": "ListItem", position: 2, name: p.nav, item: `${base}/${lang}/${slug}` },
         ],
       },
+      ...(p.faq && p.faq.length
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${base}/${lang}/${slug}#faq`,
+              mainEntity: p.faq.map((item) => ({
+                "@type": "Question",
+                name: item.q,
+                acceptedAnswer: { "@type": "Answer", text: item.a },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 

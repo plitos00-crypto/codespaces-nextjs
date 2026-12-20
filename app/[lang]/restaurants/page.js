@@ -43,7 +43,7 @@ export default async function RestaurantsPage({ params }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: c.title, description: c.meta.description, serviceType: "Restaurant reservation assistance", url: `${base}/${lang}/${SLUG}`, areaServed: { "@type": "City", name: "Marrakech" }, provider: { "@type": "TravelAgency", name: siteConfig.name, url: base, telephone: siteConfig.phone } },
+      { "@type": "Service", name: c.title, description: c.meta.description, serviceType: "Restaurant reservation assistance", url: `${base}/${lang}/${SLUG}`, areaServed: { "@type": "City", name: "Marrakech" }, provider: { "@id": `${base}/#organization` } },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: c.ui.home, item: `${base}/${lang}` },
         { "@type": "ListItem", position: 2, name: c.nav, item: `${base}/${lang}/${SLUG}` },

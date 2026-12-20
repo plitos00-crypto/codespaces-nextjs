@@ -62,7 +62,7 @@ export default async function EventsPage({ params }) {
         serviceType: "Event planning",
         url: `${base}/${lang}/events`,
         areaServed: { "@type": "City", name: "Marrakech" },
-        provider: { "@type": "TravelAgency", name: siteConfig.name, url: base, telephone: siteConfig.phone },
+        provider: { "@id": `${base}/#organization` },
       },
       {
         "@type": "BreadcrumbList",
