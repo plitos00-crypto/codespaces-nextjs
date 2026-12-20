@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { siteConfig } from "../lib/config";
 import { locales } from "../lib/i18n";
 import { PAGES } from "../lib/pages";

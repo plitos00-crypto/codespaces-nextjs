@@ -58,3 +58,8 @@ resto-src/
 hotels-src/
 
 hammam-src/
+
+.open-next/
+.wrangler/
+.dev.vars
+out/

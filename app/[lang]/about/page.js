@@ -1,5 +1,3 @@
-import fs from "fs";
-import path from "path";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,8 +13,8 @@ import { getPageContent } from "../../../lib/pages";
 import CtaButton from "../../../components/CtaButton";
 import Reveal from "../../../components/Reveal";
 
-const hasFounder = fs.existsSync(path.join(process.cwd(), "public/images/founder.webp"));
-const hasPhoto = fs.existsSync(path.join(process.cwd(), "public/images/about.webp"));
+const hasFounder = true;
+const hasPhoto = true;
 const pad = (n) => String(n).padStart(2, "0");
 
 export function generateStaticParams() {
