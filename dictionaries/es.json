@@ -116,6 +116,11 @@
             "id": "vtt",
             "name": "Ruta en bicicleta de montaña por el Alto Atlas",
             "text": "Una jornada en bicicleta de montaña por valles, pistas y pueblos del Alto Atlas."
+          },
+          {
+            "id": "cheval",
+            "name": "Paseo a caballo por el desierto de Agafay",
+            "text": "Descubra los paisajes de Agafay en un paseo a caballo por el corazón del desierto de piedra, a las puertas de Marrakech."
           }
         ]
       },

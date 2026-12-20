@@ -116,6 +116,11 @@
             "id": "vtt",
             "name": "High Atlas mountain bike tour",
             "text": "A mountain bike day through High Atlas valleys, tracks and villages."
+          },
+          {
+            "id": "cheval",
+            "name": "Horse ride in the Agafay Desert",
+            "text": "Discover the landscapes of Agafay on a horse ride in the heart of the stone desert, at the gates of Marrakech."
           }
         ]
       },

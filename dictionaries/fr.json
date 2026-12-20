@@ -116,6 +116,11 @@
             "id": "vtt",
             "name": "Circuit VTT dans le Haut Atlas",
             "text": "Une journée à VTT à travers les vallées, pistes et villages du Haut Atlas."
+          },
+          {
+            "id": "cheval",
+            "name": "Balade à cheval dans le désert d’Agafay",
+            "text": "Découvrez les paysages d’Agafay lors d’une balade à cheval au cœur du désert de pierres, aux portes de Marrakech."
           }
         ]
       },

@@ -8,6 +8,7 @@ import { RESTO } from "../lib/resto";
 import { HOTEL } from "../lib/hotels";
 import { HAMMAM } from "../lib/hammam";
 import { VTT } from "../lib/vtt";
+import { CHEVAL } from "../lib/cheval";
 import { LABELS } from "../lib/legal";
 
 const TITLES = {
@@ -37,6 +38,7 @@ export default function Header({ lang, dict }) {
       { href: to("restaurants"), label: RESTO[lang].nav },
       { href: to("experiences"), label: dict.nav.experiences },
       { href: to("circuit-vtt-haut-atlas"), label: VTT[lang].nav },
+      { href: to("balade-cheval-agafay"), label: CHEVAL[lang].nav },
       { href: to("about"), label: LABELS[lang].about },
     ] },
   ];
