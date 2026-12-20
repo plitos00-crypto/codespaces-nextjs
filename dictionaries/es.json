@@ -111,6 +111,11 @@
             "id": "balloon",
             "name": "Vuelo en globo",
             "text": "Una experiencia organizada de principio a fin sobre los paisajes de Marrakech."
+          },
+          {
+            "id": "vtt",
+            "name": "Ruta en bicicleta de montaña por el Alto Atlas",
+            "text": "Una jornada en bicicleta de montaña por valles, pistas y pueblos del Alto Atlas."
           }
         ]
       },

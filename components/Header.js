@@ -7,6 +7,7 @@ import { AV } from "../lib/aviation";
 import { RESTO } from "../lib/resto";
 import { HOTEL } from "../lib/hotels";
 import { HAMMAM } from "../lib/hammam";
+import { VTT } from "../lib/vtt";
 import { LABELS } from "../lib/legal";
 
 const TITLES = {
@@ -35,6 +36,7 @@ export default function Header({ lang, dict }) {
       { href: to("hotels"), label: HOTEL[lang].nav },
       { href: to("restaurants"), label: RESTO[lang].nav },
       { href: to("experiences"), label: dict.nav.experiences },
+      { href: to("circuit-vtt-haut-atlas"), label: VTT[lang].nav },
       { href: to("about"), label: LABELS[lang].about },
     ] },
   ];

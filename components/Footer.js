@@ -6,6 +6,7 @@ import { AV } from "../lib/aviation";
 import { RESTO } from "../lib/resto";
 import { HOTEL } from "../lib/hotels";
 import { HAMMAM } from "../lib/hammam";
+import { VTT } from "../lib/vtt";
 import { LABELS } from "../lib/legal";
 import { PAGES, getPageContent } from "../lib/pages";
 import logo from "../lib/logo.json";
@@ -25,7 +26,7 @@ export default function Footer({ dict, lang }) {
   const groups = [
     { title: TT[0], links: [{ href: to("events"), label: dict.nav.events }, { href: to("lifestyle-management"), label: LIFE[lang].nav }, { href: to("moroccan-living"), label: LIVING[lang].nav }, { href: to("hammam"), label: HAMMAM[lang].nav }] },
     { title: TT[1], links: [{ href: to("private-aviation"), label: AV[lang].nav }, ...PAGES.map((pg) => ({ href: to(pg.slug), label: pages[pg.slug].nav }))] },
-    { title: TT[2], links: [{ href: to("hotels"), label: HOTEL[lang].nav }, { href: to("restaurants"), label: RESTO[lang].nav }, { href: to("experiences"), label: dict.nav.experiences }] },
+    { title: TT[2], links: [{ href: to("hotels"), label: HOTEL[lang].nav }, { href: to("restaurants"), label: RESTO[lang].nav }, { href: to("experiences"), label: dict.nav.experiences }, { href: to("circuit-vtt-haut-atlas"), label: VTT[lang].nav }] },
   ];
   return (
     <footer className="border-t border-champagne/20 bg-ink px-6 pb-28 pt-12 text-sm text-white/60 md:pb-8 md:pt-16">

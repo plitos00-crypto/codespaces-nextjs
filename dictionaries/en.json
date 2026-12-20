@@ -111,6 +111,11 @@
             "id": "balloon",
             "name": "Hot air balloon flight",
             "text": "An experience arranged from start to finish above the landscapes of Marrakech."
+          },
+          {
+            "id": "vtt",
+            "name": "High Atlas mountain bike tour",
+            "text": "A mountain bike day through High Atlas valleys, tracks and villages."
           }
         ]
       },

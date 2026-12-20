@@ -111,6 +111,11 @@
             "id": "balloon",
             "name": "Vol en montgolfière",
             "text": "Une expérience organisée de A à Z au-dessus des paysages de Marrakech."
+          },
+          {
+            "id": "vtt",
+            "name": "Circuit VTT dans le Haut Atlas",
+            "text": "Une journée à VTT à travers les vallées, pistes et villages du Haut Atlas."
           }
         ]
       },
