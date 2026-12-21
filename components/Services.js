@@ -13,7 +13,7 @@ const IMAGES = {
   vtt: "/images/exp/vtt-haut-atlas.webp",
   cheval: "/images/exp/cheval-agafay.webp",
   hammam: "/images/hammam/01.webp",
-  living: "/images/living/hero.webp",
+  living: "/images/living/living-2.webp",
   balloon: "/images/pages/balloon-card.webp",
   hotels: "/images/hotels/02-t.webp",
 
