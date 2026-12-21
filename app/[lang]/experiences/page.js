@@ -19,6 +19,21 @@ const UI = {
   es: { home: "Inicio", eyebrow: "Experiencias", title: "Marruecos, a su propio ritmo, con salida desde Marrakech", intro: "Haga de Marrakech el punto de partida de un viaje privado diseñado a su medida. Desde el ambiente vibrante de la Medina y los paisajes del Alto Atlas hasta las ciudades imperiales y la costa atlántica, descubra Marruecos según sus preferencias y a su propio ritmo. Diseñamos junto a usted un itinerario a medida, adaptado a sus intereses, a la duración de su estancia y a su forma de viajar. Ya sean excursiones, experiencias culturales o escapadas por todo el país, cada experiencia está cuidadosamente pensada para ofrecerle una estancia personal, fluida e inolvidable.", tabs: ["Excursiones", "Ciudades imperiales", "Restaurantes", "En Marrakech"], exc: "Excursiones desde Marrakech", cities: "Las ciudades imperiales, a su manera", dining: "Restaurantes por ciudad imperial", act: "Actividades en Marrakech", ask: "Quiero más información", en: "El contenido detallado está por ahora en inglés.", ctaTitle: "Diseñemos su programa", ctaText: "Indíquenos sus fechas y deseos y le respondemos con una propuesta a medida.", cta: "Planificar mi viaje", form: "Rellenar el formulario", note: "Conviene saber", options: "Bajo petición" },
 };
 
+const NEW_ACT = {
+  fr: [
+    {"id": "city-tour", "img": "visit-city", "title": "Visite de ville", "subtitle": "Découvrez le Maroc autrement avec Be Heritage.", "text": "De l’effervescence de Marrakech au charme de Rabat, de Fès et de Meknès, jusqu’à la lumière de Tanger, laissez-vous guider à travers les villes emblématiques du royaume. Notre agence de conciergerie de luxe imagine des expériences sur mesure, entre patrimoine, rencontres et art de vivre marocain, pour faire de chaque visite un souvenir inoubliable."},
+    {"id": "by-night", "img": "marrakech-night", "title": "Marrakech by night", "subtitle": "Marrakech by Night avec Be Heritage", "text": "À la tombée du jour, Marrakech révèle une autre magie. Laissez-vous guider à travers ses ruelles animées, ses places emblématiques et ses adresses confidentielles, puis savourez l’atmosphère envoûtante de la ville illuminée. Avec Be Heritage, chaque soirée devient une expérience élégante et sur mesure."},
+  ],
+  en: [
+    {"id": "city-tour", "img": "visit-city", "title": "City tours", "subtitle": "Discover Morocco differently with Be Heritage.", "text": "From the buzz of Marrakech to the charm of Rabat, Fez and Meknes, and on to the light of Tangier, let us guide you through the kingdom’s emblematic cities. Our luxury concierge agency creates bespoke experiences blending heritage, encounters and the Moroccan art of living, to make every visit an unforgettable memory."},
+    {"id": "by-night", "img": "marrakech-night", "title": "Marrakech by night", "subtitle": "Marrakech by Night with Be Heritage", "text": "As night falls, Marrakech reveals a different kind of magic. Let us guide you through its lively alleys, emblematic squares and hidden addresses, then enjoy the spellbinding atmosphere of the illuminated city. With Be Heritage, every evening becomes an elegant, tailor-made experience."},
+  ],
+  es: [
+    {"id": "city-tour", "img": "visit-city", "title": "Visita de ciudades", "subtitle": "Descubra Marruecos de otra manera con Be Heritage.", "text": "Desde la efervescencia de Marrakech hasta el encanto de Rabat, Fez y Mequinez, y hasta la luz de Tánger, déjese guiar por las ciudades emblemáticas del reino. Nuestra agencia de conserjería de lujo diseña experiencias a medida, entre patrimonio, encuentros y el arte de vivir marroquí, para convertir cada visita en un recuerdo inolvidable."},
+    {"id": "by-night", "img": "marrakech-night", "title": "Marrakech de noche", "subtitle": "Marrakech by Night con Be Heritage", "text": "Al caer el día, Marrakech revela otra magia. Déjese guiar por sus animadas callejuelas, sus plazas emblemáticas y sus direcciones más secretas, y disfrute del ambiente cautivador de la ciudad iluminada. Con Be Heritage, cada velada se convierte en una experiencia elegante y a medida."},
+  ],
+};
+
 const pad = (n) => String(n).padStart(2, "0");
 const QUOTE = { fr: "Sur devis", en: "Quote on request", es: "A presupuestar" };
 const LOCALES = { fr: "fr_FR", en: "en_US", es: "es_ES" };
@@ -61,7 +76,7 @@ export default async function ExperiencesPage({ params }) {
   const EXC = EXCURSIONS.map((x) => ({ ...x, ...((lang === "fr" ? EXC_FR : lang === "es" ? EXC_ES : {})[x.id] || {}) }));
   const CIT = CITIES.map((c) => ({ ...c, ...(T ? T.cities[c.name] : {}) }));
   const DIN = DINING.map((c) => ({ ...c, ...(T ? T.dining[c.name] : {}) }));
-  const ACT = ACTIVITIES.map((a) => ({ ...a, ...(T ? T.act[a.id] : {}) }));
+  const ACT = [...ACTIVITIES.filter((a) => a.id !== "hammam").map((a) => ({ ...a, ...(T ? T.act[a.id] : {}) })), ...NEW_ACT[lang]];
   const citiesIntro = T ? T.citiesIntro : CITIES_INTRO;
   const citiesNote = T ? T.citiesNote : CITIES_NOTE;
   const diningNote = T ? T.diningNote : DINING_NOTE;
@@ -208,10 +223,11 @@ export default async function ExperiencesPage({ params }) {
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {ACT.map((a, i) => (
-              <article key={a.id} id={a.id} className="scroll-mt-24 flex h-full flex-col border border-champagne/60 bg-white p-8 transition-shadow duration-500 hover:shadow-[0_28px_50px_-22px_rgba(122,31,61,0.35)]">
-                <div className="relative -mx-8 -mt-8 mb-6 aspect-[16/10] overflow-hidden bg-bordeaux-dark">{photo(a.id)}</div>
+              <article key={a.id} id={a.id} className={`scroll-mt-24 flex h-full flex-col border border-champagne/60 bg-white p-8 transition-shadow duration-500 hover:shadow-[0_28px_50px_-22px_rgba(122,31,61,0.35)] ${i === ACT.length - 1 && ACT.length % 3 === 1 ? "md:col-span-2 md:w-[calc(50%-0.75rem)] md:justify-self-center lg:col-span-1 lg:col-start-2 lg:w-full" : ""}`}>
+                <div className="relative -mx-8 -mt-8 mb-6 aspect-[16/10] overflow-hidden bg-bordeaux-dark">{photo(a.img || (a.id === "medina" ? "medina-2" : a.id))}</div>
                 <span className="font-display text-4xl text-bordeaux/25">{pad(i + 1)}</span>
                 <h3 className="mt-4 font-display text-2xl">{a.title}</h3>
+                {a.subtitle ? <p className="mt-2 text-sm font-medium text-bordeaux">{a.subtitle}</p> : null}
                 <p className="mt-3 text-sm leading-relaxed text-ink/65">{a.text}</p>
                 <div className="flex-1" />
                 {a.list ? (
