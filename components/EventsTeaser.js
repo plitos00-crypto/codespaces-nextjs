@@ -22,8 +22,8 @@ export default function EventsTeaser({ dict, lang }) {
             <span aria-hidden="true" className="h-px w-10 bg-bordeaux" />
             {c.eyebrow}
           </p>
-          <h2 className="mt-5 font-display text-4xl leading-[1.05] tracking-[-0.01em] md:text-6xl">{c.title}</h2>
-          <p className="mt-6 max-w-lg leading-relaxed text-ink/70">{c.intro}</p>
+          <h2 className="mt-5 font-display text-4xl leading-[1.05] tracking-[-0.01em] md:text-6xl">{c.homeTitle}</h2>
+          <div className="mt-6 max-w-lg space-y-4 leading-relaxed text-ink/70">{c.homeIntro.map((t) => <p key={t}>{t}</p>)}</div>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
             <Link
               href={`/${lang}/events`}
