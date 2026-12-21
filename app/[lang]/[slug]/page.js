@@ -216,6 +216,30 @@ export default async function ServicePage({ params }) {
         </div>
       </section>
 
+      {p.cards ? (
+        <section className="bg-champagne-light/35 px-6 py-24">
+          <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
+            {p.cards.map((c, i) => (
+              <Reveal key={c.id} delay={i * 0.1} className="h-full">
+                <article className="flex h-full flex-col border border-champagne/60 bg-white transition-shadow duration-500 hover:shadow-[0_28px_50px_-22px_rgba(122,31,61,0.35)]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-bordeaux-dark">
+                    <Image src={`/images/pages/${c.img}.webp`} alt="" fill loading="lazy" sizes="(min-width: 768px) 380px, 100vw" className="object-cover" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-8">
+                    <h3 className="font-display text-2xl">{c.title}</h3>
+                    <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-bordeaux">{c.tag}</p>
+                    <p className="mt-4 flex-1 text-sm leading-relaxed text-ink/65">{c.text}</p>
+                    <CtaButton variant="dark" message={`${dict.contact.message} ${c.title} - ${c.tag}`} className="mt-7 min-h-12 w-full">
+                      {ui.whatsapp}
+                    </CtaButton>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {/* Points forts */}
       <section className="bg-white px-6 py-24">
         <div className="mx-auto max-w-6xl">
