@@ -73,9 +73,12 @@ export default async function AboutPage({ params }) {
       </section>
 
       <section className="bg-white px-6 py-24">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-20">
           <Reveal><h2 className="font-display text-3xl md:text-5xl">{a.storyTitle}</h2></Reveal>
-          <Reveal delay={0.1}>{a.story.map((t) => <p key={t} className="mb-5 text-lg leading-relaxed text-ink/75">{t}</p>)}</Reveal>
+          <Reveal delay={0.1}>
+            {a.storyHead ? <p className="mb-6 font-display text-2xl italic text-bordeaux">{a.storyHead}</p> : null}
+            {(a.storyNew || a.story).map((t) => <p key={t} className="mb-5 text-lg leading-relaxed text-ink/75">{t}</p>)}
+          </Reveal>
         </div>
       </section>
 
