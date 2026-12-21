@@ -152,6 +152,7 @@ export default async function EventsPage({ params }) {
               <p className="mt-4 text-ink/65">{ui.galleryText}</p>
             </Reveal>
             <EventsGallery
+              rows
               items={items}
               labels={{ more: ui.more, close: ui.close, prev: ui.prev, next: ui.next, open: ui.open, alt: ui.alt, title: ui.gallery }}
             />

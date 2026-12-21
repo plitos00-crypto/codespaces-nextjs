@@ -6,7 +6,27 @@ const STEP = 9;
 const round =
   "flex h-12 w-12 items-center justify-center rounded-full border border-champagne/50 text-champagne transition-colors hover:bg-champagne hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne";
 
-export default function EventsGallery({ items, labels }) {
+function justify(list, size) {
+  const rows = [];
+  let row = [];
+  let wide = 0;
+  for (const it of list) {
+    row.push(it);
+    if (it.w > it.h) wide += 1;
+    if (wide === size) {
+      rows.push(row);
+      row = [];
+      wide = 0;
+    }
+  }
+  if (row.length) {
+    if (rows.length) rows[rows.length - 1].push(...row);
+    else rows.push(row);
+  }
+  return rows;
+}
+
+export default function EventsGallery({ items, labels, rows }) {
   const [shown, setShown] = useState(STEP);
   const [open, setOpen] = useState(-1);
   const total = items.length;
@@ -35,6 +55,36 @@ export default function EventsGallery({ items, labels }) {
 
   return (
     <>
+      {rows ? (
+        [
+          [2, "flex flex-col gap-3 md:hidden"],
+          [3, "hidden flex-col gap-4 md:flex"],
+        ].map(([size, cls]) => (
+          <div key={size} className={cls}>
+            {justify(items.slice(0, shown), size).map((row) => (
+              <div key={row[0].t} className="flex items-start gap-3 md:gap-4">
+                {row.map((it) => {
+                  const n = items.indexOf(it);
+                  return (
+                    <button
+                      key={it.t}
+                      type="button"
+                      onClick={() => setOpen(n)}
+                      aria-label={`${labels.open} ${n + 1} / ${total}`}
+                      style={{ flex: `${it.w / it.h} 1 0%` }}
+                      className="group relative block min-w-0 overflow-hidden bg-bordeaux-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={it.t} alt={`${labels.alt} ${n + 1}`} width={it.tw} height={it.th} loading="lazy" decoding="async" className="block h-auto w-full transition-transform duration-700 group-hover:scale-105" />
+                      <span aria-hidden="true" className="absolute inset-0 bg-bordeaux/0 transition-colors duration-500 group-hover:bg-bordeaux/20" />
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        ))
+      ) : (
       <div className="columns-2 gap-3 md:columns-3 md:gap-4">
         {items.slice(0, shown).map((it, i) => (
           <button
@@ -58,6 +108,7 @@ export default function EventsGallery({ items, labels }) {
           </button>
         ))}
       </div>
+      )}
 
       {shown < total ? (
         <div className="mt-10 text-center">
