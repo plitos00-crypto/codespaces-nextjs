@@ -209,7 +209,7 @@ export default async function ServicePage({ params }) {
             </div>
           </div>
           {wideHero ? (
-            <CarStage src={carHero.src} w={carHero.w} h={carHero.h} ghost={p.nav} label={p.priceLabel} price={p.price} note={p.priceNote} />
+            <CarStage src={carHero.src} w={carHero.w} h={carHero.h} ghost={p.nav} label={null} price={null} note={null} />
           ) : (
             <Arch src={def.image} />
           )}
