@@ -100,7 +100,7 @@ export default function Partners({ dict, lang }) {
             {p.agencies}
             <span aria-hidden="true" className="h-px flex-1 bg-champagne" />
           </h3>
-          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 md:grid-cols-4">
+          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 md:grid-cols-3">
             {AGENCIES.map((h) => (
               <li key={h.id} className="flex flex-col items-center text-center">
                 <div
