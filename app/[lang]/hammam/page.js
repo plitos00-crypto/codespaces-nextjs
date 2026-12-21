@@ -72,7 +72,7 @@ export default async function HammamPage({ params }) {
               {c.eyebrow}
             </p>
             <h1 className="mt-5 font-display text-[length:clamp(2.1rem,4.6vw,4.2rem)] leading-[1.05] tracking-[-0.02em]">{c.title}</h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">{c.intro}</p>
+            <div className="mt-6 max-w-xl space-y-4 text-base leading-relaxed text-white/80 md:text-lg">{c.intro.split("\n\n").map((t) => <p key={t}>{t}</p>)}</div>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
               <CtaButton message={msg} className="min-h-12 w-full whitespace-nowrap sm:w-auto">{c.cta}</CtaButton>
               <Link href={`/${lang}#booking`} className={outline}>{c.ui.form}</Link>
