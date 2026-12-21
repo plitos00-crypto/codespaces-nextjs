@@ -94,7 +94,7 @@ export default async function LivingPage({ params }) {
             </div>
           </div>
           <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-t-full border border-champagne/50 bg-bordeaux-dark">
-            <Photo id="hero" priority sizes="(min-width: 1024px) 380px, 80vw" />
+            <Photo id="living-arch" priority sizes="(min-width: 1024px) 380px, 80vw" />
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
           </div>
         </div>
