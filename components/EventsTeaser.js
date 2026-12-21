@@ -7,7 +7,7 @@ import { getEventsContent } from "../lib/events-content";
 import gallery from "../lib/events-gallery.json";
 
 const all = (gallery && gallery.items) || [];
-const pics = [all[21], all[2], all[22]].filter(Boolean);
+const pics = [{ t: "/images/events/teaser-left-t.webp" }, all[2], { t: "/images/events/teaser-right-t.webp" }].filter(Boolean);
 const SIZES = ["aspect-[3/4]", "aspect-[3/4] md:mt-12", "aspect-[3/4]"];
 
 export default function EventsTeaser({ dict, lang }) {
