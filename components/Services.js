@@ -14,7 +14,7 @@ const IMAGES = {
   cheval: "/images/exp/cheval-agafay.webp",
   hammam: "/images/hammam/01.webp",
   living: "/images/living/living-3.webp",
-  balloon: "/images/pages/balloon-card.webp",
+  balloon: "/images/pages/balloon-card-2.webp",
   hotels: "/images/hotels/02-t.webp",
 
   restaurants: "/images/resto/01-t.webp",
