@@ -17,7 +17,7 @@ function Plate({ h }) {
 }
 
 
-const FLAG_FILES = { uae: "ae", qatar: "qa", ksa: "sa", france: "fr", usa: "us" };
+const FLAG_FILES = { uae: "ae", qatar: "qa", ksa: "sa", france: "fr", usa: "us", hu: "hu" };
 
 function Flag({ id }) {
   return (
@@ -36,7 +36,7 @@ export function Embassies({ dict, lang }) {
         {dict.partners.embassies}
         <span aria-hidden="true" className="h-px flex-1 bg-champagne" />
       </h3>
-      <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 md:grid-cols-5">
+      <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 md:grid-cols-6">
         {EMBASSIES.map((e) => (
           <li key={e.id} className="flex flex-col items-center text-center">
             <div className="aspect-square w-full max-w-[140px] overflow-hidden rounded-full ring-1 ring-champagne shadow-[0_18px_30px_-18px_rgba(122,31,61,0.45)]">
