@@ -9,6 +9,7 @@ import SmoothScroll from "../../components/SmoothScroll";
 import JsonLd from "../../components/JsonLd";
 import FaviconAnimator from "../../components/FaviconAnimator";
 import BottomNav from "../../components/BottomNav";
+import CookieConsent from "../../components/CookieConsent";
 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -65,6 +66,7 @@ export default async function RootLayout({ children, params }) {
         {children}
         <Footer dict={dict} lang={lang} />
         <BottomNav lang={lang} nav={dict.nav} message={dict.contact.general} />
+        <CookieConsent lang={lang} />
       </body>
     </html>
   );
