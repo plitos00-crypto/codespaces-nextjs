@@ -58,8 +58,7 @@
           {
             "id": "suv",
             "name": "SUV car rental",
-            "text": "SUVs for every budget, from the Dacia Duster to the Audi Q5.",
-            "price": "From €45 / day"
+            "text": "SUVs for every budget, from the Dacia Duster to the Audi Q5."
           },
           {
             "id": "city",
@@ -70,11 +69,6 @@
             "id": "vip",
             "name": "Luxury transport & VIP transfers in Morocco",
             "text": "With BE HERITAGE, every journey is designed to be smooth, comfortable and perfectly coordinated. We offer high-end tourist transport services in Marrakech and across Morocco, tailored to your stays, events and business travel."
-          },
-          {
-            "id": "drivers",
-            "name": "Professional chauffeurs",
-            "text": "Professional chauffeurs at your service."
           }
         ]
       },

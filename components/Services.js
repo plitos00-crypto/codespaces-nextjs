@@ -23,10 +23,9 @@ const IMAGES = {
   jets: "/images/aviation/cabin1.webp",
   charter: "/images/aviation/ground.webp",
 
-  suv: "/images/fleet/dacia-duster.webp",
+  suv: "/images/fleet/suv-2.webp",
   city: "/images/fleet/fiat-500.webp",
   vip: "/images/pages/vip-card.webp",
-  drivers: "/images/fleet/range-rover-sport.webp",
 
   events: "/images/events/01-t.webp",
 };
@@ -89,7 +88,7 @@ function WideCard({ item, number, dict, ask, lang }) {
 
 function Card({ item, number, dict, ask, lang }) {
   const src = IMAGES[item.id];
-  const CARS = ["suv", "city", "vip", "drivers"];
+  const CARS = ["suv", "city", "vip"];
   const carsHref = CARS.includes(item.id) ? `/${lang}/car-rental-marrakech#fleet` : null;
   const expHref = { excursions: "excursions", tours: "imperial-cities-tour", agafay: "excursions#agafay", vtt: "circuit-vtt-haut-atlas", cheval: "balade-cheval-agafay", parapente: "parapente-marrakech", living: "moroccan-living", hammam: "hammam", balloon: "hot-air-balloon-marrakech", concierge: "lifestyle-management", restaurants: "restaurants", hotels: "hotels", jets: "private-aviation", charter: "private-aviation" }[item.id];
   const eventsHref = item.id === "events" ? `/${lang}/events` : item.id === "vip" ? `/${lang}/luxury-transport-morocco` : carsHref || (expHref ? `/${lang}/${expHref}` : null);
@@ -185,7 +184,7 @@ export default function Services({ dict, lang }) {
             <div className={`mt-8 grid gap-6 ${COLS[group.items.length] || COLS[3]}`}>
               {group.items.map((item, idx) => (
                 <Reveal key={item.id} delay={(idx % 4) * 0.08} className="h-full">
-                  {group.items.length === 1 ? <WideCard item={item} number={pad(idx + 1)} dict={dict} ask={s.ask} lang={lang} /> : <Card item={item} number={pad(idx + 1)} dict={dict} ask={["suv", "city", "vip", "drivers"].includes(item.id) ? s.fleetCta : s.ask} lang={lang} />}
+                  {group.items.length === 1 ? <WideCard item={item} number={pad(idx + 1)} dict={dict} ask={s.ask} lang={lang} /> : <Card item={item} number={pad(idx + 1)} dict={dict} ask={["suv", "city", "vip"].includes(item.id) ? s.fleetCta : s.ask} lang={lang} />}
                 </Reveal>
               ))}
             </div>

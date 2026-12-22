@@ -58,8 +58,7 @@
           {
             "id": "suv",
             "name": "Alquiler de SUV",
-            "text": "SUV para todos los presupuestos, del Dacia Duster al Audi Q5.",
-            "price": "Desde 45 € / día"
+            "text": "SUV para todos los presupuestos, del Dacia Duster al Audi Q5."
           },
           {
             "id": "city",
@@ -70,11 +69,6 @@
             "id": "vip",
             "name": "Transporte de lujo y traslados VIP en Marruecos",
             "text": "Con BE HERITAGE, cada desplazamiento está pensado para ser fluido, cómodo y perfectamente coordinado. Ofrecemos servicios de transporte turístico de alta gama en Marrakech y en todo Marruecos, adaptados a sus estancias, eventos y viajes profesionales."
-          },
-          {
-            "id": "drivers",
-            "name": "Chóferes profesionales",
-            "text": "Chóferes profesionales a su servicio."
           }
         ]
       },
