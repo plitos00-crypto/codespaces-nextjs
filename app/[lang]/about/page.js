@@ -46,7 +46,7 @@ export default async function AboutPage({ params }) {
   const links = [
     ["events", dict.nav.events], ["lifestyle-management", LIFE[lang].nav], ["private-aviation", AV[lang].nav],
     ["car-rental-marrakech", p["car-rental-marrakech"].nav], ["hotels", HOTEL[lang].nav], ["restaurants", RESTO[lang].nav],
-    ["hammam", HAMMAM[lang].nav], ["experiences", dict.nav.experiences],
+    ["hammam", HAMMAM[lang].nav], ["excursions", dict.nav.experiences],
   ];
   const outline = "inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap border border-champagne px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] text-champagne transition-colors hover:bg-champagne hover:text-ink sm:w-auto";
   return (

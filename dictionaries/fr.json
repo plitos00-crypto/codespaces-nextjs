@@ -9,7 +9,7 @@
     "contact": "Contact",
     "book": "Réserver",
     "events": "Événements",
-    "experiences": "Expériences"
+    "experiences": "Excursions"
   },
   "hero": {
     "eyebrow": "L'art de créer des événements d'exception à Marrakech et au-delà.",
@@ -80,7 +80,7 @@
       },
       {
         "id": "experiences",
-        "title": "Expériences & excursions",
+        "title": "Excursions",
         "items": [
           {
             "id": "agafay",

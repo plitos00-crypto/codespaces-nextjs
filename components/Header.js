@@ -37,7 +37,7 @@ export default function Header({ lang, dict }) {
     { title: TITLES[lang][2], links: [
       { href: to("hotels"), label: HOTEL[lang].nav },
       { href: to("restaurants"), label: RESTO[lang].nav },
-      { href: to("experiences"), label: dict.nav.experiences },
+      { href: to("excursions"), label: dict.nav.experiences },
       { href: to("circuit-vtt-haut-atlas"), label: VTT[lang].nav },
       { href: to("balade-cheval-agafay"), label: CHEVAL[lang].nav },
       { href: to("parapente-marrakech"), label: PARAPENTE[lang].nav },

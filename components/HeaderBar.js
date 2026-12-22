@@ -30,7 +30,7 @@ export default function HeaderBar({ lang, locales, nav, message, groups }) {
 
   const top = [
     { id: "events", href: `/${lang}/events`, label: nav.events },
-    { id: "experiences", href: `/${lang}/experiences`, label: nav.experiences },
+    { id: "experiences", href: `/${lang}/excursions`, label: nav.experiences },
     { id: "services", href: anchor("services"), label: nav.services },
     { id: "contact", href: anchor("contact"), label: nav.contact },
   ];

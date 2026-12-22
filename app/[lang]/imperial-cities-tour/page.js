@@ -57,7 +57,7 @@ export default async function ImperialCitiesPage({ params }) {
       { "@type": "Service", name: u.title, description: u.meta.description, serviceType: "Guided city tours", url: `${base}/${lang}/${SLUG}`, areaServed: CITIES.map((c) => ({ "@type": "City", name: c.name })), provider: { "@id": `${base}/#organization` } },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: u.home, item: `${base}/${lang}` },
-        { "@type": "ListItem", position: 2, name: u.exp, item: `${base}/${lang}/experiences` },
+        { "@type": "ListItem", position: 2, name: u.exp, item: `${base}/${lang}/excursions` },
         { "@type": "ListItem", position: 3, name: u.nav, item: `${base}/${lang}/${SLUG}` },
       ] },
     ],
@@ -75,7 +75,7 @@ export default async function ImperialCitiesPage({ params }) {
             <ol className="flex flex-wrap items-center gap-2">
               <li><Link href={`/${lang}`} className="transition-colors hover:text-champagne">{u.home}</Link></li>
               <li aria-hidden="true">/</li>
-              <li><Link href={`/${lang}/experiences`} className="transition-colors hover:text-champagne">{u.exp}</Link></li>
+              <li><Link href={`/${lang}/excursions`} className="transition-colors hover:text-champagne">{u.exp}</Link></li>
               <li aria-hidden="true">/</li>
               <li aria-current="page" className="text-champagne">{u.nav}</li>
             </ol>
