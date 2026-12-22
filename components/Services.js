@@ -25,7 +25,7 @@ const IMAGES = {
 
   suv: "/images/fleet/dacia-duster.webp",
   city: "/images/fleet/fiat-500.webp",
-  vip: "/images/fleet/range-rover-vogue.webp",
+  vip: "/images/pages/vip-card.webp",
   drivers: "/images/fleet/range-rover-sport.webp",
 
   events: "/images/events/01-t.webp",
@@ -38,6 +38,7 @@ const COLS = {
   4: "sm:grid-cols-2 lg:grid-cols-4",
 };
 
+const MORE = { fr: "Voir plus", en: "Read more", es: "Ver más" };
 const pad = (n) => String(n).padStart(2, "0");
 
 function Placeholder() {
@@ -91,7 +92,7 @@ function Card({ item, number, dict, ask, lang }) {
   const CARS = ["suv", "city", "vip", "drivers"];
   const carsHref = CARS.includes(item.id) ? `/${lang}/car-rental-marrakech#fleet` : null;
   const expHref = { excursions: "excursions", tours: "imperial-cities-tour", agafay: "excursions#agafay", vtt: "circuit-vtt-haut-atlas", cheval: "balade-cheval-agafay", parapente: "parapente-marrakech", living: "moroccan-living", hammam: "hammam", balloon: "hot-air-balloon-marrakech", concierge: "lifestyle-management", restaurants: "restaurants", hotels: "hotels", jets: "private-aviation", charter: "private-aviation" }[item.id];
-  const eventsHref = item.id === "events" ? `/${lang}/events` : carsHref || (expHref ? `/${lang}/${expHref}` : null);
+  const eventsHref = item.id === "events" ? `/${lang}/events` : item.id === "vip" ? `/${lang}/luxury-transport-morocco` : carsHref || (expHref ? `/${lang}/${expHref}` : null);
   const href = eventsHref || whatsappLink(`${dict.contact.message} ${item.name}`);
   const external = !eventsHref && href.startsWith("http");
 
@@ -120,13 +121,13 @@ function Card({ item, number, dict, ask, lang }) {
 
       <div className="flex flex-1 flex-col p-6">
         <h4 className="font-display text-xl leading-snug">{item.name}</h4>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/65">{item.text}</p>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/65" style={item.id === "vip" ? { display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" } : undefined}>{item.text}</p>
         <a
           href={href}
           {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className="mt-6 flex items-center justify-between gap-3 border-t border-champagne/70 pt-4 text-[11px] font-medium uppercase tracking-[0.22em] text-bordeaux after:absolute after:inset-0 after:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux"
         >
-          <span>{ask}</span>
+          <span>{item.id === "vip" ? MORE[lang] : ask}</span>
           <svg
             viewBox="0 0 20 20"
             fill="none"
