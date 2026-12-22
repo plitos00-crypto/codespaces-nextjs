@@ -121,6 +121,11 @@
             "id": "cheval",
             "name": "Balade à cheval dans le désert d’Agafay",
             "text": "Découvrez les paysages d’Agafay lors d’une balade à cheval au cœur du désert de pierres, aux portes de Marrakech."
+          },
+          {
+            "id": "parapente",
+            "name": "Vivez le parapente à Marrakech",
+            "text": "Offrez-vous une expérience inoubliable au-dessus des paysages de Marrakech !"
           }
         ]
       },

@@ -121,6 +121,11 @@
             "id": "cheval",
             "name": "Horse ride in the Agafay Desert",
             "text": "Discover the landscapes of Agafay on a horse ride in the heart of the stone desert, at the gates of Marrakech."
+          },
+          {
+            "id": "parapente",
+            "name": "Experience paragliding in Marrakech",
+            "text": "Treat yourself to an unforgettable experience above the landscapes of Marrakech!"
           }
         ]
       },

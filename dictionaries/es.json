@@ -121,6 +121,11 @@
             "id": "cheval",
             "name": "Paseo a caballo por el desierto de Agafay",
             "text": "Descubra los paisajes de Agafay en un paseo a caballo por el corazón del desierto de piedra, a las puertas de Marrakech."
+          },
+          {
+            "id": "parapente",
+            "name": "Viva el parapente en Marrakech",
+            "text": "¡Regálese una experiencia inolvidable sobre los paisajes de Marrakech!"
           }
         ]
       },

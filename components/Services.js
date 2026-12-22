@@ -12,6 +12,7 @@ const IMAGES = {
   agafay: "/images/exp/agafay.webp",
   vtt: "/images/exp/vtt-haut-atlas.webp",
   cheval: "/images/exp/cheval-agafay.webp",
+  parapente: "/images/exp/parapente.webp",
   hammam: "/images/hammam/01.webp",
   living: "/images/living/living-3.webp",
   balloon: "/images/pages/balloon-card-2.webp",
@@ -89,7 +90,7 @@ function Card({ item, number, dict, ask, lang }) {
   const src = IMAGES[item.id];
   const CARS = ["suv", "city", "vip", "drivers"];
   const carsHref = CARS.includes(item.id) ? `/${lang}/car-rental-marrakech#fleet` : null;
-  const expHref = { excursions: "experiences", tours: "experiences", agafay: "experiences#agafay", vtt: "circuit-vtt-haut-atlas", cheval: "balade-cheval-agafay", living: "moroccan-living", hammam: "hammam", balloon: "hot-air-balloon-marrakech", concierge: "lifestyle-management", restaurants: "restaurants", hotels: "hotels", jets: "private-aviation", charter: "private-aviation" }[item.id];
+  const expHref = { excursions: "experiences", tours: "experiences", agafay: "experiences#agafay", vtt: "circuit-vtt-haut-atlas", cheval: "balade-cheval-agafay", parapente: "parapente-marrakech", living: "moroccan-living", hammam: "hammam", balloon: "hot-air-balloon-marrakech", concierge: "lifestyle-management", restaurants: "restaurants", hotels: "hotels", jets: "private-aviation", charter: "private-aviation" }[item.id];
   const eventsHref = item.id === "events" ? `/${lang}/events` : carsHref || (expHref ? `/${lang}/${expHref}` : null);
   const href = eventsHref || whatsappLink(`${dict.contact.message} ${item.name}`);
   const external = !eventsHref && href.startsWith("http");
