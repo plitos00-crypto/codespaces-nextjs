@@ -111,7 +111,7 @@ export default async function ExperiencesPage({ params }) {
           <ul className="mt-10 flex flex-wrap gap-3">
             {u.tabs.map((t, i) => (
               <li key={t}>
-                <a href={`#${ANCHORS[i]}`} className="inline-flex min-h-11 items-center border border-champagne/50 px-5 text-[11px] font-medium uppercase tracking-[0.2em] text-champagne transition-colors hover:bg-champagne hover:text-ink">{t}</a>
+                <a href={i === 1 ? `/${lang}/imperial-cities-tour` : `#${ANCHORS[i]}`} className="inline-flex min-h-11 items-center border border-champagne/50 px-5 text-[11px] font-medium uppercase tracking-[0.2em] text-champagne transition-colors hover:bg-champagne hover:text-ink">{t}</a>
               </li>
             ))}
           </ul>
@@ -157,34 +157,6 @@ export default async function ExperiencesPage({ params }) {
               </details>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section id="cities" className="scroll-mt-20 bg-champagne-light/35 px-6 py-24">
-        <div className="mx-auto max-w-6xl">
-          <Reveal className="max-w-3xl">
-            <h2 className="font-display text-3xl md:text-5xl">{u.cities}</h2>
-            <p className="mt-5 leading-relaxed text-ink/70">{citiesIntro}</p>
-          </Reveal>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {CIT.map((c) => (
-              <article key={c.name} className="flex h-full flex-col border border-champagne/60 bg-white p-8">
-                <div className="relative -mx-8 -mt-8 mb-6 aspect-[16/9] overflow-hidden bg-bordeaux-dark">{photo(c.name.toLowerCase())}</div>
-                <h3 className="font-display text-3xl text-bordeaux">{c.name}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink/65">{c.intro}</p>
-                <ul className="mt-6 flex-1 space-y-4 border-t border-champagne pt-6">
-                  {c.items.map(([k, t]) => (
-                    <li key={k} className="text-sm leading-relaxed text-ink/75">
-                      <span className="block text-[11px] font-medium uppercase tracking-[0.22em] text-bordeaux">{k}</span>
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <CtaButton variant="dark" message={msg(`${u.cities}: ${c.name}`)} className="mt-7 min-h-12 w-full sm:w-auto">{u.ask}</CtaButton>
-              </article>
-            ))}
-          </div>
-          <p className="mt-8 max-w-3xl text-xs leading-relaxed text-ink/55">{citiesNote}</p>
         </div>
       </section>
 
