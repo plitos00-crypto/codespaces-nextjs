@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { whatsappLink } from "../lib/config";
 
@@ -18,6 +18,12 @@ function Placeholder() {
 
 export default function FleetGrid({ cars, have, ui, lang, message }) {
   const [cat, setCat] = useState("all");
+  useEffect(() => {
+    try {
+      const c = new URLSearchParams(window.location.search).get("cat");
+      if (CATS.includes(c)) setCat(c);
+    } catch (e) {}
+  }, []);
   const list = cars.filter((c) => cat === "all" || c.cat === cat).sort((a, b) => a.price - b.price);
   const money = (p) => (ui.cur === "before" ? `€${p}` : `${p} €`);
 

@@ -24,7 +24,7 @@ const IMAGES = {
   charter: "/images/aviation/ground.webp",
 
   suv: "/images/fleet/suv-2.webp",
-  city: "/images/fleet/fiat-500.webp",
+  city: "/images/fleet/city-2.webp",
   vip: "/images/pages/vip-card.webp",
 
   events: "/images/events/01-t.webp",
@@ -89,7 +89,7 @@ function WideCard({ item, number, dict, ask, lang }) {
 function Card({ item, number, dict, ask, lang }) {
   const src = IMAGES[item.id];
   const CARS = ["suv", "city", "vip"];
-  const carsHref = CARS.includes(item.id) ? `/${lang}/car-rental-marrakech#fleet` : null;
+  const carsHref = CARS.includes(item.id) ? `/${lang}/car-rental-marrakech${item.id === "suv" ? "?cat=suv" : item.id === "city" ? "?cat=city" : ""}#fleet` : null;
   const expHref = { excursions: "excursions", tours: "imperial-cities-tour", agafay: "excursions#agafay", vtt: "circuit-vtt-haut-atlas", cheval: "balade-cheval-agafay", parapente: "parapente-marrakech", living: "moroccan-living", hammam: "hammam", balloon: "hot-air-balloon-marrakech", concierge: "lifestyle-management", restaurants: "restaurants", hotels: "hotels", jets: "private-aviation", charter: "private-aviation" }[item.id];
   const eventsHref = item.id === "events" ? `/${lang}/events` : item.id === "vip" ? `/${lang}/luxury-transport-morocco` : carsHref || (expHref ? `/${lang}/${expHref}` : null);
   const href = eventsHref || whatsappLink(`${dict.contact.message} ${item.name}`);
