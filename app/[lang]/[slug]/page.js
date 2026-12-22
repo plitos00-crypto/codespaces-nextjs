@@ -91,8 +91,14 @@ function CarStage({ src, w, h, ghost, label, price, note }) {
         {ghost}
       </p>
       <div aria-hidden="true" className="absolute bottom-[14%] left-[8%] right-[8%] h-8 rounded-[50%] bg-black/70 blur-2xl" />
-      <div aria-hidden="true" className="absolute bottom-[12%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-champagne/50 to-transparent" />
-      <Image src={src} alt="" width={w} height={h} priority sizes="(min-width: 1024px) 680px, 94vw" className="car-in relative h-auto w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]" />
+      <div aria-hidden="true" className="absolute bottom-[2%] left-[0%] right-[0%] h-[26%] rounded-[50%] bg-[radial-gradient(ellipse_at_50%_50%,rgba(230,208,161,0.26),rgba(122,31,61,0.28)_45%,transparent_72%)]" />
+      <div aria-hidden="true" className="absolute bottom-[12.5%] left-[13%] right-[13%] h-3 rounded-[50%] bg-black/90 blur-md" />
+      <div className="relative">
+        <div aria-hidden="true" className="car-reflect pointer-events-none absolute left-0 top-full w-full opacity-60 blur-[1.5px]" style={{ transform: "scaleY(-1)", WebkitMaskImage: "linear-gradient(to bottom, transparent 58%, rgba(0,0,0,0.4))", maskImage: "linear-gradient(to bottom, transparent 58%, rgba(0,0,0,0.4))" }}>
+          <Image src={src} alt="" width={w} height={h} loading="lazy" sizes="(min-width: 1024px) 680px, 94vw" className="h-auto w-full" />
+        </div>
+        <Image src={src} alt="" width={w} height={h} priority sizes="(min-width: 1024px) 680px, 94vw" className="car-in relative h-auto w-full" style={{ filter: "drop-shadow(0 -1px 1px rgba(230,208,161,0.4)) drop-shadow(0 30px 40px rgba(0,0,0,0.55))" }} />
+      </div>
       {price ? (
         <div className="absolute bottom-0 left-4 bg-bordeaux px-6 py-4 text-white shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)] sm:left-10">
           {label ? <p className="text-[10px] uppercase tracking-[0.35em] text-champagne/80">{label}</p> : null}
