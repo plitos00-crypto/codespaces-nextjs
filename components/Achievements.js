@@ -4,8 +4,8 @@ import { ACHIEVEMENTS } from "../lib/partners";
 import partners from "../lib/partners-images.json";
 
 const have = (partners && partners.ids) || [];
-const BG = { caftan: "#0a0a0a", cop22: "#ffffff", fifm: "#14060d", "du-rire": "#ffffff" };
-const SHORT = { caftan: "Caftan", cop22: "COP22", fifm: "FIFM", "du-rire": "Du Rire" };
+const BG = { caftan: "#0a0a0a", cop22: "#ffffff", fifm: "#14060d", gitex: "#ffffff" };
+const SHORT = { caftan: "Caftan", cop22: "COP22", fifm: "FIFM", gitex: "GITEX" };
 
 export default function Achievements({ dict }) {
   const a = dict.achievements;
