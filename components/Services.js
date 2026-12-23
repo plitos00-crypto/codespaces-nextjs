@@ -23,8 +23,8 @@ const IMAGES = {
   jets: "/images/aviation/cabin1.webp",
   charter: "/images/aviation/ground.webp",
 
-  suv: "/images/fleet/suv-2.webp",
-  city: "/images/fleet/city-2.webp",
+  suv: "/images/fleet/dacia-duster.webp",
+  city: "/images/fleet/fiat-500.webp",
   vip: "/images/pages/vip-card.webp",
 
   events: "/images/events/01-t.webp",
