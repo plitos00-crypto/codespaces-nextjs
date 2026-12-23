@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 import { whatsappLink } from "../lib/config";
 
 // Images des cartes : ajoutez "id-du-service": "/images/fichier.jpg"
-// ids : jets, charter, suv, city, vip, drivers, agafay, excursions, tours, hotels, restaurants, events, concierge
+// ids : jets, suv, city, vip, drivers, agafay, excursions, tours, hotels, restaurants, events, concierge
 const IMAGES = {
   concierge: "/images/lifestyle/concierge.webp?v=2",
   excursions: "/images/exp/ourika.webp",
@@ -21,7 +21,6 @@ const IMAGES = {
   restaurants: "/images/resto/01-t.webp",
 
   jets: "/images/aviation/cabin1.webp",
-  charter: "/images/aviation/ground.webp",
 
   suv: "/images/fleet/dacia-duster.webp",
   city: "/images/fleet/fiat-500.webp",

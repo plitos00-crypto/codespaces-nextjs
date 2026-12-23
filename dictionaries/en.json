@@ -43,11 +43,6 @@
             "id": "jets",
             "name": "Private jet flights",
             "text": "Access to over 3,000 jets around the world."
-          },
-          {
-            "id": "charter",
-            "name": "Morocco jet charter",
-            "text": "Private jet departures from Morocco."
           }
         ]
       },

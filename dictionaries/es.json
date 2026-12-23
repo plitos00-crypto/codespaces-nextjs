@@ -43,11 +43,6 @@
             "id": "jets",
             "name": "Vuelos en jet privado",
             "text": "Acceso a más de 3.000 jets en todo el mundo."
-          },
-          {
-            "id": "charter",
-            "name": "Chárter de jets en Marruecos",
-            "text": "Salidas en jet privado desde Marruecos."
           }
         ]
       },
