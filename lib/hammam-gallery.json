@@ -23,6 +23,70 @@
    "h": 345,
    "tw": 519,
    "th": 345
+  },
+  {
+   "f": "/images/hammam/h04.webp",
+   "t": "/images/hammam/h04-t.webp",
+   "w": 853,
+   "h": 1280,
+   "tw": 426,
+   "th": 640
+  },
+  {
+   "f": "/images/hammam/h05.webp",
+   "t": "/images/hammam/h05-t.webp",
+   "w": 853,
+   "h": 1280,
+   "tw": 426,
+   "th": 640
+  },
+  {
+   "f": "/images/hammam/h06.webp",
+   "t": "/images/hammam/h06-t.webp",
+   "w": 853,
+   "h": 1280,
+   "tw": 426,
+   "th": 640
+  },
+  {
+   "f": "/images/hammam/h07.webp",
+   "t": "/images/hammam/h07-t.webp",
+   "w": 853,
+   "h": 1280,
+   "tw": 426,
+   "th": 640
+  },
+  {
+   "f": "/images/hammam/h08.webp",
+   "t": "/images/hammam/h08-t.webp",
+   "w": 853,
+   "h": 1280,
+   "tw": 426,
+   "th": 640
+  },
+  {
+   "f": "/images/hammam/h09.webp",
+   "t": "/images/hammam/h09-t.webp",
+   "w": 853,
+   "h": 1280,
+   "tw": 426,
+   "th": 640
+  },
+  {
+   "f": "/images/hammam/h10.webp",
+   "t": "/images/hammam/h10-t.webp",
+   "w": 1280,
+   "h": 853,
+   "tw": 640,
+   "th": 427
+  },
+  {
+   "f": "/images/hammam/h11.webp",
+   "t": "/images/hammam/h11-t.webp",
+   "w": 853,
+   "h": 1280,
+   "tw": 426,
+   "th": 640
   }
  ]
 }

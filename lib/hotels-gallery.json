@@ -1,44 +1,68 @@
 {
  "items": [
   {
-   "f": "/images/hotels/01.webp",
-   "t": "/images/hotels/01-t.webp",
-   "w": 900,
-   "h": 1600,
-   "tw": 360,
-   "th": 640
-  },
-  {
-   "f": "/images/hotels/02.webp",
-   "t": "/images/hotels/02-t.webp",
-   "w": 627,
-   "h": 310,
-   "tw": 627,
-   "th": 310
-  },
-  {
-   "f": "/images/hotels/03.webp",
-   "t": "/images/hotels/03-t.webp",
-   "w": 623,
-   "h": 307,
-   "tw": 623,
-   "th": 307
-  },
-  {
-   "f": "/images/hotels/04.webp",
-   "t": "/images/hotels/04-t.webp",
-   "w": 829,
-   "h": 405,
+   "f": "/images/hotels/h01.webp",
+   "t": "/images/hotels/h01-t.webp",
+   "w": 1600,
+   "h": 1067,
    "tw": 640,
-   "th": 313
+   "th": 427
   },
   {
-   "f": "/images/hotels/05.webp",
-   "t": "/images/hotels/05-t.webp",
-   "w": 714,
-   "h": 408,
+   "f": "/images/hotels/h02.webp",
+   "t": "/images/hotels/h02-t.webp",
+   "w": 1600,
+   "h": 900,
    "tw": 640,
-   "th": 366
+   "th": 360
+  },
+  {
+   "f": "/images/hotels/h03.webp",
+   "t": "/images/hotels/h03-t.webp",
+   "w": 1536,
+   "h": 1024,
+   "tw": 640,
+   "th": 427
+  },
+  {
+   "f": "/images/hotels/h04.webp",
+   "t": "/images/hotels/h04-t.webp",
+   "w": 1024,
+   "h": 683,
+   "tw": 640,
+   "th": 427
+  },
+  {
+   "f": "/images/hotels/h05.webp",
+   "t": "/images/hotels/h05-t.webp",
+   "w": 1024,
+   "h": 683,
+   "tw": 640,
+   "th": 427
+  },
+  {
+   "f": "/images/hotels/h06.webp",
+   "t": "/images/hotels/h06-t.webp",
+   "w": 1024,
+   "h": 711,
+   "tw": 640,
+   "th": 444
+  },
+  {
+   "f": "/images/hotels/h07.webp",
+   "t": "/images/hotels/h07-t.webp",
+   "w": 1600,
+   "h": 900,
+   "tw": 640,
+   "th": 360
+  },
+  {
+   "f": "/images/hotels/h08.webp",
+   "t": "/images/hotels/h08-t.webp",
+   "w": 1024,
+   "h": 683,
+   "tw": 640,
+   "th": 427
   }
  ]
 }

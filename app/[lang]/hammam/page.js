@@ -103,7 +103,7 @@ export default async function HammamPage({ params }) {
         <section id="gallery" className="scroll-mt-20 bg-champagne-light/35 px-6 py-24">
           <div className="mx-auto max-w-6xl">
             <Reveal className="mb-12 max-w-2xl"><h2 className="font-display text-3xl md:text-5xl">{c.galleryTitle}</h2></Reveal>
-            <EventsGallery items={items} labels={{ more: c.ui.more, close: c.ui.close, prev: c.ui.prev, next: c.ui.next, open: c.ui.open, alt: c.ui.alt, title: c.galleryTitle }} />
+            <EventsGallery rows fit items={items} labels={{ more: c.ui.more, close: c.ui.close, prev: c.ui.prev, next: c.ui.next, open: c.ui.open, alt: c.ui.alt, title: c.galleryTitle }} />
           </div>
         </section>
       ) : null}

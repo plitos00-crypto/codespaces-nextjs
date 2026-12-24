@@ -26,7 +26,24 @@ function justify(list, size) {
   return rows;
 }
 
-export default function EventsGallery({ items, labels, rows }) {
+function justifyFit(list, min, max) {
+  const rows = [];
+  let row = [];
+  let sum = 0;
+  for (const it of list) {
+    row.push(it);
+    sum += it.w / it.h;
+    if (sum >= min || row.length >= max) {
+      rows.push(row);
+      row = [];
+      sum = 0;
+    }
+  }
+  if (row.length) rows.push(row);
+  return rows;
+}
+
+export default function EventsGallery({ items, labels, rows, fit }) {
   const [shown, setShown] = useState(STEP);
   const [open, setOpen] = useState(-1);
   const total = items.length;
@@ -61,7 +78,7 @@ export default function EventsGallery({ items, labels, rows }) {
           [3, "hidden flex-col gap-4 md:flex"],
         ].map(([size, cls]) => (
           <div key={size} className={cls}>
-            {justify(items.slice(0, shown), size).map((row) => (
+            {(fit ? justifyFit(items.slice(0, shown), size === 2 ? 2.6 : 4.2, size === 2 ? 2 : 3) : justify(items.slice(0, shown), size)).map((row) => (
               <div key={row[0].t} className="flex items-start gap-3 md:gap-4">
                 {row.map((it) => {
                   const n = items.indexOf(it);

@@ -109,7 +109,7 @@ export default async function HotelsPage({ params }) {
               <h2 className="font-display text-3xl md:text-5xl">{c.galleryTitle}</h2>
               <p className="mt-4 text-ink/65">{c.galleryText}</p>
             </Reveal>
-            <EventsGallery items={items} labels={{ more: c.ui.more, close: c.ui.close, prev: c.ui.prev, next: c.ui.next, open: c.ui.open, alt: c.ui.alt, title: c.galleryTitle }} />
+            <EventsGallery rows fit items={items} labels={{ more: c.ui.more, close: c.ui.close, prev: c.ui.prev, next: c.ui.next, open: c.ui.open, alt: c.ui.alt, title: c.galleryTitle }} />
           </div>
         </section>
       ) : null}
