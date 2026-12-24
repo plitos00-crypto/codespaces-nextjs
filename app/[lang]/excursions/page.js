@@ -200,7 +200,7 @@ export default async function ExcursionsPage({ params }) {
                 <span className="font-display text-4xl text-bordeaux/25">{pad(i + 1)}</span>
                 <h3 className="mt-4 font-display text-2xl">{a.title}</h3>
                 {a.subtitle ? <p className="mt-2 text-sm font-medium text-bordeaux">{a.subtitle}</p> : null}
-                <p className="mt-3 text-sm leading-relaxed text-ink/65">{a.text}</p>
+                {String(a.text).split("\n\n").map((t) => <p key={t} className="mt-3 text-sm leading-relaxed text-ink/65">{t}</p>)}
                 <div className="flex-1" />
                 {a.list ? (
                   <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink/70">
