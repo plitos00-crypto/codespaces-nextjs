@@ -9,7 +9,7 @@ import Reveal from "../../../components/Reveal";
 
 const SLUG = "luxury-transport-morocco";
 const LOCALES = { fr: "fr_FR", en: "en_US", es: "es_ES" };
-const PICS = ["vip-1", "vip-2", "vip-3", "vip-4", "vip-5"];
+const PICS = ["vip-1b", "vip-2", "vip-3b", "vip-4", "vip-5"];
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
