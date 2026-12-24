@@ -16,7 +16,7 @@ const IMAGES = {
   hammam: "/images/hammam/01.webp",
   living: "/images/living/living-3.webp",
   balloon: "/images/pages/balloon-card-2.webp",
-  hotels: "/images/hotels/02-t.webp",
+  hotels: "/images/pages/home-hotels-2.webp",
 
   restaurants: "/images/resto/01-t.webp",
 
