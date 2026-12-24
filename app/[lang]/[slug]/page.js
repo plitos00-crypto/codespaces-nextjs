@@ -122,9 +122,10 @@ export default async function ServicePage({ params }) {
   const p = pages[slug];
 
   const included = def.sahara ? dict.sahara.includes : p.includes;
-  const price = def.sahara ? dict.sahara.price : p.price;
+  const noPrice = slug === "car-rental-marrakech";
+  const price = noPrice ? null : def.sahara ? dict.sahara.price : p.price;
   const priceNote = def.sahara ? dict.sahara.priceNote : p.priceNote;
-  const priceLabel = def.sahara ? null : p.priceLabel;
+  const priceLabel = def.sahara || noPrice ? null : p.priceLabel;
   const message = `${dict.contact.message} ${p.title}`;
   const others = PAGES.filter((x) => x.slug !== slug);
   const wideHero = slug === "car-rental-marrakech" && Boolean(carHero.src);
@@ -310,7 +311,7 @@ export default async function ServicePage({ params }) {
                     <p className="mt-4 text-xs uppercase tracking-[0.3em] text-white/70">{priceNote}</p>
                   </>
                 ) : (
-                  <p className="font-display text-3xl text-champagne">{ui.onRequest}</p>
+                  noPrice ? null : <p className="font-display text-3xl text-champagne">{ui.onRequest}</p>
                 )}
                 <CtaButton message={message} className="mt-9 min-h-12 w-full">
                   {ui.whatsapp}

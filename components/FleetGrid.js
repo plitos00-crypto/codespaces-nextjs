@@ -57,7 +57,7 @@ export default function FleetGrid({ cars, have, ui, lang, message }) {
               <div className="relative aspect-[4/3] overflow-hidden bg-bordeaux-dark">
                 {have.includes(c.id) ? (
                   <Image
-                    src={`/images/fleet/${c.id}.webp`}
+                    src={`/images/fleet/${c.id}-2.webp`}
                     alt={c.name}
                     fill
                     loading="lazy"
@@ -75,10 +75,6 @@ export default function FleetGrid({ cars, have, ui, lang, message }) {
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="font-display text-xl leading-snug">{c.name}</h3>
-                <p className="mt-3 flex items-baseline gap-2">
-                  <span className="font-display text-3xl text-bordeaux">{money(c.price)}</span>
-                  <span className="text-xs uppercase tracking-[0.2em] text-ink/55">{ui.perDay}</span>
-                </p>
                 <a
                   href={href}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
