@@ -22,9 +22,9 @@ const IMAGES = {
 
   jets: "/images/aviation/cabin1.webp",
 
-  suv: "/images/fleet/dacia-duster.webp",
-  city: "/images/fleet/fiat-500.webp",
-  vip: "/images/pages/vip-card.webp",
+  suv: "/images/pages/home-suv-2.webp",
+  city: "/images/pages/home-city-2.webp",
+  vip: "/images/pages/home-vip-2.webp",
 
   events: "/images/events/01-t.webp",
 };
